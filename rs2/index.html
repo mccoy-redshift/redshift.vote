@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red Shift</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/logo.webp">
+<style>html,body{margin:0;height:100%;background:#EEF1F6}iframe{border:0;width:100%;height:100%;display:block}</style></head>
+<body>
+<!-- 15 Dec 2026: Red Shift 2.0's Home for the Owner, where the pit stop's CONTINUE now goes (Rich, 14 Dec: "can we point the continue button at the
+     redshift 2 codebase ?"; "we need the same exact landing screen. dashboard, my books , and new books"; "everything works except we dont do any
+     writes"; claude/RS2_LANDING_REQUIREMENTS.md). The page is the 2.0 web app's ?page=landing (88 landing.js), which only Rich's Google account can
+     open. Chrome and Edge show it here, as redshift.vote/testing does. Safari and Firefox block or partition a framed site's cookies, so a framed
+     Google page there does not see the Google sign-in, and every iPhone browser runs on Safari's engine: those open the page itself. -->
+<iframe id="f" title="Red Shift"></iframe>
+<script>
+var APP_URL = 'https://script.google.com/macros/s/AKfycbwhn2JuQWtx20rfosr5BCL3hzBP_BjcxPGghpDpEWLvJKlhdWBs0MO-UIfo7XaGkggd/exec';
+var u = new URL(APP_URL); u.searchParams.set('page', 'landing');
+var ua = navigator.userAgent, whole = /iPhone|iPad|iPod/.test(ua) || /Firefox\//.test(ua) || (/Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua));
+if (whole) location.replace(u.toString()); else document.getElementById('f').src = u.toString();
+</script>
+</body></html>
