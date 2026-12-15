@@ -599,7 +599,10 @@ function pit(o){window.RST.mark("pit stop");var p=$("pit");if(!p||!o||!o.html)re
  var rg=$("lnd-rg");if(rg){if(PASS)rg.parentNode.removeChild(rg);else rg.onclick=regTap;}
  [["lnd-k",o.n&&o.n.doors],["lnd-kc",o.n&&o.n.calls],["lnd-kt",o.n&&o.n.texts]].forEach(function(a){var e=$(a[0]);if(e)e.textContent=Math.max(0,Math.round(Number(a[1])||0)).toLocaleString("en-US");});
  [].forEach.call(p.querySelectorAll("script"),function(s){var n=document.createElement("script");n.text=s.text;s.parentNode.replaceChild(n,s);});
- /* 23 Nov (Rich: "i want all access to redshift except for my login to stop at the pitstop page.  do not provide the continue button."): no way on from the pit stop but the Owner's */if(!o.own)["lnd-vt","lnd-rg"].forEach(function(id){var e=$(id);if(e&&e.parentNode)e.parentNode.removeChild(e);});pitMe(o);pitLoop();
+ /* 23 Nov (Rich: "i want all access to redshift except for my login to stop at the pitstop page.  do not provide the continue button."): no way on from the pit stop but the Owner's.
+    14 Dec (Rich: "i want it to look like it did originally, and you can route it to the google login"): CONTINUE stays; for a browser the pit stop does not know as the Owner's it opens Google's sign-in (pitSign), and the server still lets only the Owner on. REGISTER stays away (the inquiry button has its place); the poster held up (/pitstop) has no CONTINUE */
+ if(!o.own){var rg0=$("lnd-rg");if(rg0&&rg0.parentNode)rg0.parentNode.removeChild(rg0);var vt0=$("lnd-vt");if(vt0){if(W.pit||PITNO)vt0.parentNode.removeChild(vt0);else vt0.onclick=pitSign;}}
+ var ps0=$("lnd-ps");if(ps0)ps0.onclick=inqSend;pitMe(o);pitLoop();
  try{if(!window.PITMO){window.PITMO=new MutationObserver(function(){if(document.getElementById("lnd"))return;document.body.classList.remove("pitup");var de0=document.documentElement.style,bd0=document.body.style;if(!de0.background&&!bd0.background&&!bd0.height)return;de0.overflow="";de0.background="";bd0.overflow="";bd0.background="";bd0.height="";});window.PITMO.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});}}catch(e){}}
 // ---- Google sign-in on the volunteer pages (Rich, 20 Oct: the front door): no live pass -> the browser's Google account, the same check as /admin
 var CID="40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com",GSIQ=null,GSIDONE=null;
@@ -718,6 +721,19 @@ function pitGone(cb){if(!$("lnd"))return cb();var mo=new MutationObserver(functi
 // REGISTER on the pit stop (6 Nov): the pit stop goes, and the app step opens the person's own register link or their pre-approved form
 var REGWANT=0,REGAPP=0;
 function regTap(){if(!REGAPP){location.href=(S&&S.regUrl)||("/register/"+(REF0?"?ref="+REF0:""));return;}REGWANT=1;var v=$("lnd-vt");if(v)v.click();}
+// 14 Dec: CONTINUE on a browser the pit stop does not know as the Owner's: the pit stop goes, Google's sign-in comes up, and the pit stop is asked
+// again with the new pass; the Owner goes on to the address's end, anyone else is back at the pit stop without CONTINUE
+var PITNO=0;
+function pitSign(){var l=$("lnd");if(l&&l.parentNode)l.parentNode.removeChild(l);signIn(function(){pitAsk().then(function(f){if(f&&f.own)return again();PITNO=1;if(f)pit(f);},function(){PITNO=1;location.reload();});});}
+// 14 Dec (Rich: "i want the iquiry button on the pitstp sacren and it should goto mccoy.migop@gmail.com"): the inquiry page's SEND INQUIRY (the
+// poster opens and closes the page; the server keeps the inquiry and mails it to Rich: rpc pitInquiry)
+function inqSend(){var m=$("lnd-pm"),b=$("lnd-ps"),v=function(id){var e=$(id);return e?e.value:"";},ids=["lnd-y","lnd-e","lnd-ph","lnd-o","lnd-ty","lnd-co","lnd-nt"],
+  x={name:v("lnd-y"),email:v("lnd-e"),phone:v("lnd-ph"),org:v("lnd-o"),type:v("lnd-ty"),county:v("lnd-co"),note:v("lnd-nt"),w:v("lnd-w")};
+ if(!x.org.trim()){m.className="err";m.textContent="Add your team's name.";return;}
+ if(!x.email.trim()&&!x.phone.trim()){m.className="err";m.textContent="Add your email or phone.";return;}
+ m.className="";m.textContent="Sending...";b.disabled=true;
+ call("pitInquiry",[x]).then(function(r){b.disabled=false;m.className=r&&r.ok?"":"err";m.textContent=(r&&r.msg)||"Sent.";if(r&&r.ok){ids.forEach(function(id){var e=$(id);if(e)e.value="";});setTimeout(function(){var p=$("lnd-pt");if(p)p.hidden=true;m.textContent="";},2200);}},
+  function(e){b.disabled=false;m.className="err";m.textContent=String(e&&e.message||e);});}
 // REGISTER from a sheet (a refused book or give-back)
 function regGo(){shut();if(S&&S.prereg)return preReg(S.prereg);location.href=(S&&S.regUrl)||"/register/";}
 function regSheet(t){BUSY=0;sheet('<p style="text-align:center">'+esc(t)+'</p><button class="btn" id="rgo">REGISTER</button><button class="btn alt" id="rgx">Not now</button>');$("rgo").onclick=regGo;$("rgx").onclick=shut;}
@@ -727,7 +743,7 @@ var STEP={
  // the phone's kept copy at once, else the server's answer (at most 8 s, else no pit stop); hold = kept up (/pitstop)
  pit:function(hold){var a=null;return {prep:function(){a=pitAsk();},
   run:function(next){var k=pitKept(),fail=function(){splashOff();if(hold||!OWN())return frame('<div class="note bad">The pit stop could not be reached. Reload.</div>');next();};
-   var draw=function(o){if(!o)return fail();pit(o);splashOff();if(hold)return;if(o.own)return pitGone(next);a.then(function(f){if(f&&f.own){if(!$("lnd-vt"))pit(f);pitGone(next);}},function(){});};
+   var draw=function(o){if(!o)return fail();pit(o);splashOff();if(hold)return;if(o.own)return pitGone(next);a.then(function(f){if(f&&f.own){var v=$("lnd-vt");if(!v||v.onclick===pitSign)pit(f);pitGone(next);}},function(){});};
    if(k){draw(k);a.then(pitFresh,function(){});return;}
    var t=setTimeout(function(){t=0;fail();},hold?60000:8000);
    a.then(function(o){if(!t)return pitFresh(o);clearTimeout(t);draw(o);},function(){if(t){clearTimeout(t);fail();}});}};},
