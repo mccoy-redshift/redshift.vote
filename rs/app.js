@@ -709,9 +709,15 @@ function entry(){
  if(BOOKQ)return [STEP.splash(),STEP.pit(),STEP.book()];       // a book link
  if(ISQR&&!CODE&&PASS&&OWN())return [STEP.tv()];                       // the Owner's event code (a tool)
  if(Q0.get("lab")!==null&&PASS&&OWN())return [STEP.lab()];             // the Owner's Perf Lab
- if(W.home)return OWN()?[STEP.app()]:[STEP.pit(),STEP.app()];                                 // /home: the home screen alone (Rich, 25 Oct)
- return [STEP.splash(),STEP.pit(),STEP.app()];                  // redshift.vote and its pages; a QR code ends on New Books
+ if(W.home){if(OWN())return [STEP.app()];RS2ON=1;return [STEP.pit(),STEP.app()];}                                 // /home: the home screen alone (Rich, 25 Oct)
+ RS2ON=1;return [STEP.splash(),STEP.pit(),STEP.app()];          // redshift.vote and its pages; a QR code ends on New Books
 }
+// 15 Dec (Rich, 14 Dec: "can we point the continue button at the redshift 2 codebase ?"; "we need the same exact landing screen. dashboard, my books , and new books";
+// "everything works except we dont do any writes"; claude/RS2_LANDING_REQUIREMENTS.md): the Owner's CONTINUE on the pit stop, and his Google sign-in from it,
+// go to 2.0's Home (redshift.vote/rs2/, the 2.0 web app's landing page, which writes nothing) instead of 1.0's; a book link still opens its book
+var RS2ON=0;
+function rs2Open(){["app","tb"].forEach(function(id){var e=$(id);if(e)e.style.visibility="hidden";});location.assign("/rs2/");}
+function rs2Go(next){return function(){if(RS2ON)return rs2Open();next();};}
 // the runner: every step's prep starts now; the steps then play in order, each calling next when it is done
 function play(L){L.forEach(function(s){if(s.prep)s.prep();});var i=0;(function next(){var s=L[i++];if(s)s.run(next);})();}
 // after a sign-in or a registration: the address's end again (no splash, no pit stop)
@@ -724,7 +730,7 @@ function regTap(){if(!REGAPP){location.href=(S&&S.regUrl)||("/register/"+(REF0?"
 // 14 Dec: CONTINUE on a browser the pit stop does not know as the Owner's: the pit stop goes, Google's sign-in comes up, and the pit stop is asked
 // again with the new pass; the Owner goes on to the address's end, anyone else is back at the pit stop without CONTINUE
 var PITNO=0;
-function pitSign(){var l=$("lnd");if(l&&l.parentNode)l.parentNode.removeChild(l);signIn(function(){pitAsk().then(function(f){if(f&&f.own)return again();PITNO=1;if(f)pit(f);},function(){PITNO=1;location.reload();});});}
+function pitSign(){var l=$("lnd");if(l&&l.parentNode)l.parentNode.removeChild(l);signIn(function(){pitAsk().then(function(f){if(f&&f.own)return RS2ON?rs2Open():again();PITNO=1;if(f)pit(f);},function(){PITNO=1;location.reload();});});}
 // 14 Dec (Rich: "i want the iquiry button on the pitstp sacren and it should goto mccoy.migop@gmail.com"): the inquiry page's SEND INQUIRY (the
 // poster opens and closes the page; the server keeps the inquiry and mails it to Rich: rpc pitInquiry)
 function inqSend(){var m=$("lnd-pm"),b=$("lnd-ps"),v=function(id){var e=$(id);return e?e.value:"";},ids=["lnd-y","lnd-e","lnd-ph","lnd-o","lnd-ty","lnd-co","lnd-nt"],
@@ -743,7 +749,7 @@ var STEP={
  // the phone's kept copy at once, else the server's answer (at most 8 s, else no pit stop); hold = kept up (/pitstop)
  pit:function(hold){var a=null;return {prep:function(){a=pitAsk();},
   run:function(next){var k=pitKept(),fail=function(){splashOff();if(hold||!OWN())return frame('<div class="note bad">The pit stop could not be reached. Reload.</div>');next();};
-   var draw=function(o){if(!o)return fail();pit(o);splashOff();if(hold)return;if(o.own)return pitGone(next);a.then(function(f){if(f&&f.own){var v=$("lnd-vt");if(!v||v.onclick===pitSign)pit(f);pitGone(next);}},function(){});};
+   var draw=function(o){if(!o)return fail();pit(o);splashOff();if(hold)return;if(o.own)return pitGone(rs2Go(next));a.then(function(f){if(f&&f.own){var v=$("lnd-vt");if(!v||v.onclick===pitSign)pit(f);pitGone(rs2Go(next));}},function(){});};
    if(k){draw(k);a.then(pitFresh,function(){});return;}
    var t=setTimeout(function(){t=0;fail();},hold?60000:8000);
    a.then(function(o){if(!t)return pitFresh(o);clearTimeout(t);draw(o);},function(){if(t){clearTimeout(t);fail();}});}};},
