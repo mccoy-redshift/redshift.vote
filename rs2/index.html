@@ -1,18 +1,761 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Red Shift</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/logo.webp">
-<style>html,body{margin:0;height:100%;background:#EEF1F6}iframe{border:0;width:100%;height:100%;display:block}</style></head>
-<body>
-<!-- 15 Dec 2026: Red Shift 2.0's Home for the Owner, where the pit stop's CONTINUE now goes (Rich, 14 Dec: "can we point the continue button at the
-     redshift 2 codebase ?"; "we need the same exact landing screen. dashboard, my books , and new books"; "everything works except we dont do any
-     writes"; claude/RS2_LANDING_REQUIREMENTS.md). The page is the 2.0 web app's ?page=landing (88 landing.js), which only Rich's Google account can
-     open. Chrome and Edge show it here, as redshift.vote/testing does. Safari and Firefox block or partition a framed site's cookies, so a framed
-     Google page there does not see the Google sign-in, and every iPhone browser runs on Safari's engine: those open the page itself. -->
-<iframe id="f" title="Red Shift"></iframe>
-<script>
-var APP_URL = 'https://script.google.com/macros/s/AKfycbwhn2JuQWtx20rfosr5BCL3hzBP_BjcxPGghpDpEWLvJKlhdWBs0MO-UIfo7XaGkggd/exec';
-var u = new URL(APP_URL); u.searchParams.set('page', 'landing');
-var ua = navigator.userAgent, whole = /iPhone|iPad|iPod/.test(ua) || /Firefox\//.test(ua) || (/Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua));
-if (whole) location.replace(u.toString()); else document.getElementById('f').src = u.toString();
-</script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Red Shift 2.0 2.1.67: the 2.0 web app's landing page (88 landing.js), served on redshift.vote; built by site_rs2.js --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Red Shift</title><script>/* redshift.vote/rs2/ (15 Dec 2026): the page's one server call goes through the 1.0 server (rs2Demo), with the Owner's pass */(function(){var P="",O="";try{P=localStorage.getItem("rsPass")||"";O=localStorage.getItem("rsOwn")||"";}catch(e){}if(!P||O!=="1"){location.replace("/");return;}var A="https://script.google.com/macros/s/AKfycby2obxweLHic-kW3KuLjCF3aMjoR5-X5qFcR16vc3-geiIdK6RjO3M5E6xXSYySJ2Gc/exec";var run=function(ok,no){return{withSuccessHandler:function(f){return run(f,no);},withFailureHandler:function(f){return run(ok,f);},api:function(fn,args){if(fn!=="demo"){if(no)no(new Error("not on this page: "+fn));return;}fetch(A,{method:"POST",body:JSON.stringify({fn:"rs2Demo",args:args||[],p:P}),credentials:"omit"}).then(function(r){return r.text();}).then(function(t){var j;try{j=JSON.parse(t);}catch(e){throw new Error("Red Shift is busy. Please try again.");}if(!j.ok)throw new Error(j.error||"Server error");if(ok)ok(j.result);}).catch(function(e){if(no)no(e);});}};};window.google={script:{run:run(null,null)}};})();</script><link rel="icon" href="https://redshift.vote/logo.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://redshift.vote/rs/app.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><style>#ph{position:relative;max-width:560px;margin:0 auto;height:calc(var(--H,100vh) - 66px - env(safe-area-inset-bottom))}#ph[hidden],#app[hidden]{display:none}.lnd2h{margin-top:10px}table.lbt td:not(:first-child),table.lbt th:not(:first-child){text-align:right}body.wide table.lbt{width:88%;margin-left:6%;margin-right:6%}.rp{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f2f2f7;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.rp *{box-sizing:border-box}.rp button{font:inherit;cursor:pointer}
+.rp.tb .rp-top,.rp.tb .rp-pit{display:none}.rp.tb .rp-main{background:#fff}
+.rp-top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#b3121b;color:#fff}.rp-title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#3c3}.rp-dot.yellow{background:#fc0}.rp-dot.red{background:#f33}
+.rp-back{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 6px}.rp-badge{font-size:12px;background:rgba(255,255,255,.2);border-radius:10px;padding:2px 8px}.rp-badge.wait{background:#ffd60a;color:#000}
+.rp-pit{font-size:12px;text-align:center;background:#fff;padding:3px;color:#555}.rp-pit:empty{display:none}
+.rp-main{flex:1;overflow:auto;display:flex;flex-direction:column}
+.rp-note{padding:24px;text-align:center;color:#666}
+.rp-tile{display:flex;gap:12px;align-items:center;text-align:left;margin:8px 10px 0;padding:12px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.rp-why{margin:10px 0 0;padding:10px;border-radius:10px;background:#fff3cd;color:#5c4400}
+.rp-hint{font-size:12px;color:#666;margin:6px 2px 0}.rp-ord{opacity:.55;cursor:default}.rp-ord.no{opacity:1;background:#fff3cd;color:#5c4400}
+.rp-ban{position:absolute;left:10px;right:10px;top:52px;z-index:40;padding:10px 12px;border-radius:12px;background:#1d1d1f;color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rp-ban[hidden]{display:none}
+.rp-tw{display:flex;align-items:center}.rp-tw .rp-tile{flex:1}.rp-gb{margin:8px 10px 0 0;width:36px;height:36px;border:0;border-radius:18px;background:#eee;color:#666;font-size:20px}
+.rp-nb{display:block;flex:0 0 auto;width:calc(100% - 20px);margin:16px 10px}.rp-nbk{padding:4px 10px 16px}.rp-nbk h4{margin:14px 0 6px;font-size:14px;color:#444}
+.rp-seg{display:flex;gap:6px;flex-wrap:wrap}.rp-seg button{flex:1;min-width:48px;padding:10px 6px;border:1px solid #ccc;border-radius:10px;background:#fff}.rp-seg button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.rp-ic{font-size:24px}.rp-tt{display:flex;flex-direction:column}.rp-tt small{color:#666}
+.rp-map{flex:1;min-height:220px;background:#e5e5ea}.rp-plot{width:100%;height:100%}.rp-g circle{fill:#8e8e93;stroke:#fff;stroke-width:2}.rp-g text{fill:#fff;font-size:10px;text-anchor:middle;font-weight:700}
+.rp-g.talk circle{fill:#34c759}.rp-g.lit circle{fill:#0a84ff}.rp-g.nh circle{fill:#ff9f0a}.rp-g.note circle{fill:#5e5ce6}.rp-g.on circle{stroke:#b3121b;stroke-width:4}
+.rp-pin{width:26px;height:26px;border-radius:50%;background:#8e8e93;color:#fff;font:700 11px/22px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.rp-pin.talk{background:#34c759}.rp-pin.lit{background:#0a84ff}.rp-pin.nh{background:#ff9f0a}.rp-pin.note{background:#5e5ce6}.rp-pin.on{border-color:#b3121b;border-width:3px;transform:scale(1.2)}
+.rp-stop{background:#fff;padding:8px 10px;border-top:1px solid #ddd}.rp-sn,.rp-sh{display:flex;align-items:center;gap:8px}.rp-sn span,.rp-sh span{flex:1;display:flex;flex-direction:column}.rp-sn small,.rp-sh small{color:#666}
+.rp-arrow{border:0;background:#e5e5ea;border-radius:8px;width:40px;height:36px}
+.rp-row{display:flex;gap:8px;margin-top:8px}.rp-btn{flex:1;border:0;border-radius:10px;padding:10px;background:#b3121b;color:#fff;font-weight:600}.rp-btn.alt{background:#e5e5ea;color:#1d1d1f}.rp-btn.sm{flex:0 0 auto;padding:6px 12px}
+.rp-prog{font-size:12px;color:#666;text-align:center;margin-top:6px}
+.rp-list{position:absolute;left:0;right:0;top:44px;bottom:150px;overflow:auto;background:#fff;z-index:500}.rp-li{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:10px}
+.rp-li.talk{border-left:5px solid #34c759}.rp-li.lit{border-left:5px solid #0a84ff}.rp-li.nh{border-left:5px solid #ff9f0a}
+.rp-sheet{position:absolute;inset:0;background:#f2f2f7;overflow:auto;z-index:1000;padding-bottom:30px}.rp-sh{position:sticky;top:0;background:#fff;padding:8px 10px;border-bottom:1px solid #ddd;z-index:2}
+.rp-box{background:#fff;margin:8px 10px 0;border-radius:12px;padding:10px}.rp-p.on{outline:2px solid #34c759}
+.rp-nh,.rp-yn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rp-nh button,.rp-yn button,.rp-five button{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:6px 8px}
+.rp-nh button.on,.rp-yn button.on,.rp-five button.on{background:#b3121b;border-color:#b3121b;color:#fff}.rp-five button.z.on{background:#8e8e93;border-color:#8e8e93}
+.rp-ck{display:flex;gap:10px;align-items:flex-start}.rp-ck input{width:22px;height:22px;margin-top:2px}.rp-ck span{display:flex;flex-direction:column}.rp-ck small{color:#666}
+.rp-hd{background:#3a3a3c;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;text-align:center;padding:6px 10px;border-radius:8px;margin:10px 0 6px}.rp-flag{color:#b3121b}.rp-q{margin-top:10px}.rp-q.off{opacity:.6}.rp-qt{font-weight:600;margin-bottom:4px}.rp-five{display:flex;flex-wrap:wrap;gap:4px}.rp-five button{flex:1 1 30%;font-size:13px}
+.rp-note-in{width:100%;min-height:60px;border:1px solid #c7c7cc;border-radius:8px;padding:8px;font:inherit}.rp-msg{color:#b3121b;margin:8px 12px;font-weight:600}
+.rp-sw{display:flex;gap:10px;align-items:center;font-weight:600}.rp-sw input{width:22px;height:22px}
+.rp-num{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.rp-call{border:0;background:#34c759;color:#fff;border-radius:8px;padding:6px 10px}.rp-dot{font-size:12px;color:#666}.rp-dot.w{color:#b3121b}
+.rp-mini{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
+.rp-lst{padding-bottom:20px}.rp-script{background:#fff;margin:8px 10px;border-radius:12px;padding:10px}.rp-script summary{font-weight:600}.rp-script p{margin:8px 0 0;font-size:14px}
+.rp-hh{display:flex;align-items:center;gap:8px;background:#fff;margin:6px 10px 0;border-radius:12px;padding:10px}.rp-hh.talk{border-left:5px solid #34c759}.rp-hh.nh,.rp-hh.lit{border-left:5px solid #ff9f0a}
+.rp-hha{flex:1;display:flex;flex-direction:column}.rp-hha small{color:#666}.rp-sent{color:#34c759;font-weight:600}
+.rp-modal{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:2000}.rp-modal[hidden]{display:none}
+.rp-card{background:#fff;border-radius:14px;padding:16px;width:86%;display:flex;flex-direction:column;gap:8px}.rp-card h3{margin:0 0 4px;font-size:16px}
+.rp-in{border:1px solid #c7c7cc;border-radius:8px;padding:10px;font:inherit}
+.rp-btn.rp-nb{flex:0 0 auto}</style></head><body><div id="app"></div><div id="ph" hidden></div><nav id="tb" hidden></nav><script>var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url) {
+    var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: 'include' }).then(ok); },
+      post: function (fn, a) { return fetch(url, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: a || [] }) }).then(ok); } };
+  }};function RS2_PHONE(root, env) {
+  'use strict';
+  // the share cards a text's link shows (what Messages shows for redshift.vote/s/...)
+  var PHONE_CARDS = { '/s/bc/': ['Please return your absentee ballot.', "Mail, drop box, clerk's office, or in person", 'https://redshift.vote/s/bc/vg-front.jpg'],
+  '/s/vr/': ['Vote Red. Save Michigan.', 'Vote early or on Nov 3', 'https://redshift.vote/s/bc/vg-front.jpg'], '/s/gr/': ['Please return your absentee ballot.', "Mail, drop box, clerk's office, or in person", 'https://redshift.vote/share-card.png'] };
+// 1.0's Text Blast stylesheet, carried as it is (97q hhlist.js CSS; the side stripes held inside the screen instead of the browser window)
+  var HL_CSS = ".hl:before,.hl:after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:22px;z-index:6;pointer-events:none;background:linear-gradient(90deg,#d61628 0 25%,#fff 25% 37%,#0a1a6e 37% 62%,#1ec8e0 62% 75%,#fff 75% 82%,#1a4aff 82%)}.hl:after{left:auto;right:0;transform:scaleX(-1)}.hl{position:relative;background:#fff;color:#16181c;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;margin-top:8px;overflow-x:clip}.hlband{position:sticky;top:0;z-index:5;background:#16181c;color:#f1ece3;padding:10px 34px 12px}.hlin{position:absolute;left:0;right:0;top:100%;margin:0!important;flex-direction:column;align-items:center;pointer-events:none}.hlin>*{pointer-events:auto}.hlin .hlinx{margin:0;padding:10px 16px 12px 36px;background:#16181c;max-width:560px;box-sizing:border-box}.hlband+*{margin-top:44px}.hlck{display:inline-flex;align-items:center;gap:8px;margin:0 12px 0 0;font-size:14px;color:#fff;cursor:pointer}.hlck b{font-weight:600}.hlck input{width:20px;height:20px;margin:0;accent-color:#ff2b3d}.hlband.fold .hlbs,.hlband.fold .hlin,.hlband.fold .hlinx{display:none!important}.hlbs{display:flex;align-items:stretch;gap:8px}.hlin{display:flex;justify-content:center;margin-top:8px}.hlinb{width:230px;height:40px;margin:0;padding:0 0 10px;border:0;border-radius:0;background:#f1ece3;color:#16181c;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%)}.hlinb.up{padding:10px 0 0;clip-path:polygon(50% 0,100% 36%,100% 100%,0 100%,0 36%)}.hlinx{margin:10px 0 2px;padding-left:22px;font-size:16px;line-height:1.45;color:#fff}.hlinx li{margin:4px 0}.hltb.tb{justify-content:space-between}.hltb.tb .rk b{opacity:1}.hlatb{width:auto;margin:0;padding:10px 20px;border:0;border-radius:22px;background:#0b5d2a;color:#fff;font-size:16px;font-weight:700}.hlatb:disabled{opacity:.4}.hlatb.stop{background:#b3121f;margin-left:8px}.hltb.tb .hlatb:first-of-type{margin-left:auto}.hli.tbk{gap:10px;cursor:pointer}.hli.tbk input{-webkit-appearance:none;appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border:2px solid #fff;border-radius:4px;background:transparent;position:relative}.hli.tbk input:checked{background:#fff}.hli.tbk input:checked:after{content:\"\";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid #0b5d2a;border-width:0 3px 3px 0;transform:rotate(45deg)}.hltb{display:flex;justify-content:flex-end;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #3a3f49;font-size:14px;color:#fff}.hltb{flex-wrap:wrap;row-gap:6px}.hltb .rk+.rk{margin-left:22px}.hltb .rk b{white-space:nowrap}.hltb .rk+.rk:before{content:\"\";display:inline-block;width:1px;height:20px;background:#3a3f49;margin-right:22px}.hltb .rk{margin:0}.hltb .rkw{gap:8px}.hlci{position:relative;flex:none;width:20px;height:20px;margin:0 0 0 4px;padding:0;border:0;border-radius:50%;background:#1565c0;color:#fff;font:700 13px/20px Georgia,serif;text-align:center;cursor:pointer}.hlci::after{content:attr(data-si);display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:max-content;max-width:240px;padding:6px 9px;border-radius:8px;background:#fff;color:#16181c;font:400 13px/1.35 Arial,Helvetica,sans-serif;text-align:left;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.4)}.hlci:hover::after,.hlci.on::after{display:block}.hltb .rkb{width:auto;margin:0;padding:4px 2px;border:0;background:none;color:#fff;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}.hltb .rkw.pc .rkb.c,.hltb .rkw:not(.pc) .rkb.p{opacity:.45}.hltb .rkt{display:inline-flex;cursor:pointer;position:relative;flex:0 0 50px;width:50px;height:28px}.rkt i{display:block;flex:0 0 50px;width:50px;height:28px}.rkw .rkb{flex:0 0 auto}.hlnl{display:block;width:140px;margin:0 0 -4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0b5d2a}.hlnl.ll{color:#b3121f}.hli.num{background:#fff;color:#0b5d2a;border:2px solid #0b5d2a;font-size:15px}.hli.num.ll{background:#fff;color:#b3121f;border-color:#b3121f}.hlbtr{display:flex;align-items:center;gap:10px;margin:0 0 8px}.hllogo{flex:0 0 64px;width:64px;height:64px;border-radius:10px}.hlnav{flex:0 0 auto;display:flex;gap:6px}.hlnav .hlhome{display:none;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #5a6478;border-radius:50%;color:#fff;font-size:22px;line-height:1;text-decoration:none}.hlnav button{width:36px;height:36px;margin:0;padding:0;border:1px solid #5a6478;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1}.hlbt{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;font:700 clamp(17px,5vw,28px)/1.2 Arial,Helvetica,sans-serif;color:#fff;margin:0}.hlst{flex:1 1 0;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}.hlst i{display:block;font-style:normal;font-size:clamp(9px,2.4vw,14px);font-weight:700;letter-spacing:0;text-transform:uppercase;color:#b0b6c0;white-space:normal;line-height:1.15;overflow-wrap:break-word}.hln .bugi{vertical-align:middle;margin-left:4px;color:#9aa1ad}.hlst b{display:block;font-size:clamp(22px,7.5vw,38px);line-height:1.1}.hlband .bugi{align-self:center;margin-left:6px}.hl .hhr{flex-wrap:wrap}.hl .hhr button{flex:1 1 auto;white-space:nowrap;padding:9px 8px;font-size:13px}.hlpv{display:flex;flex-direction:column;width:100%;margin:8px 0 14px;padding:0;border:1px solid #c9ccd3;border-radius:14px;overflow:hidden;background:#e9eaee;text-align:left;cursor:pointer}.hlpv img{display:block;width:100%;max-height:220px;object-fit:cover}.hlpvt{display:block;padding:9px 12px 10px;color:#16181c;font:14px/1.35 system-ui,-apple-system,sans-serif}.hlpvt b{display:block;font-size:15px}.hlpvt span{display:block;color:#3a3f49}.hlpvt i{display:block;font-style:normal;color:#6b717c;font-size:12px;margin-top:3px}.hlpvo{position:fixed;inset:0;z-index:2147483000;background:rgba(0,8,30,.75);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.hlpvb{position:relative;width:min(420px,100%);height:min(780px,92vh);background:#fff;border-radius:18px;overflow:hidden}.hlpvs{position:absolute;inset:0}.hlpvs iframe{display:block;width:100%;height:100%;border:0}.hlopt{color:#3a3f49;font-size:15px;margin:0 0 14px}.hlpvx{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#16181c;color:#fff;font-size:24px;line-height:40px;cursor:pointer}.hlpend{margin:14px 0 4px;padding:12px 14px;border:2px solid #9aa1ad;border-radius:8px;background:#ecebe7;color:#3a3f49;font-size:15px;font-weight:700;line-height:1.35;text-align:center}.hlh{position:relative;border-bottom:2px solid #16181c;padding:28px 40px 30px;scroll-margin-top:72px}.hlhn{text-align:center;font-size:24px;font-weight:700;letter-spacing:.01em;margin-bottom:2px}.hlexp{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:2;width:104px;height:46px;margin:0;padding:0 0 12px;border:0;border-radius:0;background:#16181c;color:#f1ece3;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%)}.hlexp.up{padding:12px 0 0;clip-path:polygon(50% 0,100% 36%,100% 100%,0 100%,0 36%)}.hlexp.l{left:calc(50% - 60px);width:116px}.hlexp.r{left:calc(50% + 60px);width:116px}.hlh.lk{opacity:.3;pointer-events:none}.hlm{padding:14px 0}.hlm+.hlm{border-top:1px solid #9aa1ad}.hln{font-size:21px;font-weight:700;line-height:1.2}.hlat{font-size:16px;color:#3a3f49;margin:6px 0 0;padding-left:20px;line-height:1.5}.hlat li{margin:0}.hlmt{display:flex;align-items:flex-start;gap:10px}.hlmt>div:first-child{flex:1 1 0;min-width:0;overflow-wrap:break-word}.hlmt>div:first-child{flex:1;min-width:0}.hlic{display:flex;flex-direction:column;gap:8px;flex:0 1 auto;min-width:0;max-width:62%}.hli0{display:block;width:140px;height:42px}.hlp{display:flex;align-items:center;gap:12px;min-height:56px;font-size:18px}.hlp>span{flex:1}.hlp small{font-size:13px;color:#5a6478;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}.hlcs{margin:8px 0 0;padding:6px 12px;border-radius:8px;background:#ecebe7;color:#3a3f49;font-size:14px;font-weight:700}.hlhc{display:inline-flex;align-items:center;gap:6px;font-size:14px}.hlpd{display:block;width:24px;height:4px;margin:6px 0 0;border-radius:2px;background:#1a73e8;box-shadow:0 0 6px 2px rgba(26,115,232,.75);animation:hlpdg 1.6s ease-in-out infinite}.hlpd[hidden]{display:none}@keyframes hlpdg{0%,100%{opacity:.55;box-shadow:0 0 3px 1px rgba(26,115,232,.5)}50%{opacity:1;box-shadow:0 0 10px 4px rgba(26,115,232,.9)}}.hlhcl{margin-right:8px}.hltxd{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:21px;background:#d9dbe0;color:#333;font-size:15px;font-weight:700;margin-right:6px}.hli{display:flex;align-items:center;justify-content:center;width:140px;height:42px;box-sizing:border-box;border-radius:21px;background:#0b5d2a;color:#fff;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}.hli.ll{background:#b3121f}.hlrs{border:1px solid #b3121f;background:#fff;color:#b3121f;border-radius:16px;padding:6px 12px;font-weight:700;font-size:14px}.hlrsd{color:#2e7d32;font-weight:700;font-size:14px}.hlop{display:flex;align-items:center;justify-content:space-between;gap:8px;width:140px;max-width:100%;box-sizing:border-box;font-size:13px;color:#3a3f49;white-space:normal}.hlop span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.hlop input{flex:0 0 18px}.hlop input{width:18px;height:18px;margin:0}.hlnt{display:flex;align-items:center;justify-content:center;text-align:center;width:140px;min-height:42px;box-sizing:border-box;padding:6px 10px;border-radius:21px;background:#ecebe7;color:#3a3f49;font-size:14px;font-weight:700;line-height:1.2}.hlopl{margin:12px 40px 18px;padding:14px;border:2px solid #16181c;border-radius:10px;background:#fff}.hloptabs{display:flex;gap:8px;margin:0 0 10px}.hloptab{flex:1 1 0;width:auto;margin:0;padding:9px 0;border:1.5px solid #16181c;border-radius:18px;background:#fff;color:#16181c;font-size:15px;font-weight:700}.hloptab.on{background:#16181c;color:#fff}.hlopr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #d9dbe0;font-size:16px;color:#16181c}.hlopr span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}.hlopr b{letter-spacing:.5px;margin-right:6px}.hlopr input{flex:0 0 22px;width:22px;height:22px;margin:0}.hlopdone{display:block;width:100%;margin:12px 0 0;padding:12px;border:0;border-radius:22px;background:#0b5d2a;color:#fff;font-size:17px;font-weight:700}.hli.on{outline:3px solid #16181c;outline-offset:2px}.hlx{position:relative;box-sizing:border-box;padding:30px 40px 34px;border-bottom:2px solid #16181c}.hlsx{font-size:17px;line-height:1.5;white-space:pre-wrap;margin:10px 0}.hlx textarea{width:100%;box-sizing:border-box;padding:12px;font-size:17px;line-height:1.45;background:#fff;color:#16181c;border:1px solid #9aa1ad;border-radius:6px;overflow:hidden;resize:none;font-family:Arial,Helvetica,sans-serif}.hlbar{display:flex;gap:10px;margin:10px 0}.hlbtn{width:auto;margin:0;padding:12px 22px;background:#16181c;color:#f1ece3;border:1.5px solid #16181c;border-radius:24px;font-size:16px}.hlbtn.ghost{background:transparent;color:#16181c}.hlend{padding:28px 18px;font-size:18px;text-align:center}.hl .hhd{background:#061149;margin:8px 0}.hl .hhd{color:#fff;padding:0 16px 14px 16px}.hl .hhd>summary{margin:0 -16px;padding-left:52px}.hl .hhsv{border-top:1px solid rgba(255,255,255,.18)}.hl .hhsvn{color:#fff;font-weight:700}.hl .hhq,.hl .hhq>div{color:#fff;font-size:16px}.hl .hhd .pick{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:400}.hl .hhd .pick input{accent-color:#c62828}.hl .hhr button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:8px 1px;font-size:12px;line-height:1.15}.hl .hhr button.on{background:#c62828;border-color:#c62828}.hl .hhd textarea{background:#fff;color:#16181c;border:1px solid #9aa1ad;border-radius:6px;padding:8px;font-size:16px}.hl .hhok{background:#c62828;color:#fff;border:0;border-radius:20px;padding:10px 24px;font-weight:700}.hl .hhph{color:#fff}.hl .hhd:not([open]){padding-bottom:0}.hlx+.hlh{padding-top:38px}";
+  var FIVE = ['Did not ask', 'No', 'Probably No', 'Not Sure', 'Probably', 'For Sure'];
+  var NH = [['lit', 'Lit Drop Only'], ['nolit', 'No Lit Drop'], ['aband', 'Abandoned'], ['bad', 'Bad Address']];
+  var LINK = { 'bc-body': 'https://redshift.vote/s/bc/', 'pg-ret': 'https://redshift.vote/s/bc/', 'pg-rec': 'https://redshift.vote/s/bc/', 'gr-body': 'https://redshift.vote/s/gr/', 'gr-ret': 'https://redshift.vote/s/gr/', 'gr-rec': 'https://redshift.vote/s/gr/' };
+  var VOTE_LINK = 'https://redshift.vote/s/vr/';
+  var S = { books: [], book: null, at: 0, view: 'home', sheet: null, seq: 0, pit: null, net: '', ans: {} };
+  var later = env.later || function (f, ms) { return setTimeout(f, ms); };   // the platform's timer (a background test tab keeps its pace with it)
+  var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // ---------- the network: one adapter (proxy) between the app and its transport ----------
+  // (2.1.15, Rich 14 Nov 14:17: "use the adapter/proxy pattern on the client so you can switch implementations") Every call names its HTTP verb
+  // (13:31: "use the right message for the purpose they were designed for"): GET only reads; POST changes the server. The app calls net.get or
+  // net.post and never a transport itself; env.net is the adapter it is handed (RS2_NET below: Google's own channel, google.script.run, today;
+  // HTTP GET/POST to the web app address; Cloudflare later). With no env.net, Google's channel through env.api.
+  var VERB = { register: 'POST', turn: 'POST', leave: 'POST', newbook: 'POST', work: 'POST', build: 'POST', openBook: 'GET', books: 'GET', lists: 'GET' };
+  var NET = env.net || RS2_NET.gas(env.api);
+  var call = function (fn, args) { return VERB[fn] === 'GET' ? NET.get(fn, args) : NET.post(fn, args); };
+  var J = function (k, d) { try { var v = env.get(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  var put = function (k, v) { try { env.set(k, JSON.stringify(v)); } catch (e) {} };
+  var day = function () { var d = new Date(env.now()); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  var me = function () { return J('rs2_me', null); };
+  // ---------- the outbox, its storage, and the save turns ----------
+  var pid = J('rs2_pid', null); if (!pid) { pid = 'p' + Math.random().toString(36).slice(2, 12); put('rs2_pid', pid); }
+  // (11 Nov 11:20) timing runs on real elapsed time (env.ms), never the phone's shown clock (env.now: the test bench sets it to each 1.0 record's date)
+  function rt() { return env.ms ? env.ms() : Date.now(); }
+  // (2.1.15; docs: HTTP pipes and tokens, section 7; Rich, 14 Nov 13:52: "the key is to not have the phone lose its outbox. that is the absolute kiss
+  // of death") The outbox lives in the phone's database (env.db: IndexedDB on a phone, with the browser asked to keep it), written in order, one write
+  // at a time. A record is queued at once (the volunteer keeps canvassing); it shows saved on the phone when its write has finished. A write that fails
+  // is never ignored: the outbox health turns red, the phone says so, and its next turn asks for help (an emergency slot). Records leave the outbox only
+  // when the server's answer confirms them ("through #n"); sending twice is safe (the server takes each record once by phone and number).
+  var DB = env.db || { get: function (k) { return Promise.resolve(J(k, null)); }, put: function (k, v) { return new Promise(function (ok, no) { try { env.set(k, JSON.stringify(v)); ok(); } catch (e) { no(e); } }); } };
+  var OB = { n: 0, row: 0, items: [] }, OBready = false, wq = Promise.resolve(), stored = 0;
+  var H = { level: 'green', why: '', failed: '', est: null, kept: null, at: 0 };   // the outbox health (7.2)
+  var OBKEY = 'rs2_out';   // (an outbox that could not be read is never written over: the phone then keeps its outbox under a new key, and is red)
+  var keep = function () { var snap = JSON.parse(JSON.stringify(OB)), n = OB.n, key = OBKEY;
+    wq = wq.then(function () { return DB.put(key, snap); }).then(function () { stored = Math.max(stored, n); if (H.failed) { H.failed = ''; } health(); badge(); },
+      function (e) { H.failed = 'Not saved on this phone: ' + String(e && e.message || e || 'storage refused'); health(); badge(); }); return wq; };
+  // the outbox health (7.2): green, yellow (storage over 80%, the oldest record older than 10 min, or the browser not keeping our data), red (a write
+  // failed, or storage over 95%); checked after every record and at every turn, and sent with every turn
+  function health() {
+    var u = H.est && H.est.quota ? H.est.usage / H.est.quota : 0, old = OB.items.length && OB.items[0].t ? rt() - OB.items[0].t : 0, w = [];
+    if (H.failed) w.push(H.failed); if (u > 0.95) w.push('phone storage ' + Math.round(u * 100) + '% full');
+    var lv = w.length ? 'red' : '';
+    if (!lv) { if (u > 0.8) w.push('phone storage ' + Math.round(u * 100) + '% full'); if (old > 600000) w.push('oldest unsent ' + Math.round(old / 60000) + ' min'); if (H.kept === false) w.push('the browser may clear this phone\'s data'); lv = w.length ? 'yellow' : 'green'; }
+    H.level = lv; H.why = w.join('; ');
+    if (lv === 'red' && !T.inflight && T.place !== null && rt() - (T.helpAt || 0) > 2000) { T.helpAt = rt(); later(function () { turn(); }, 0); }   // a cry for help: the next emergency slot, not its regular turn
+  }
+  function sizeCheck() { if (!env.storage) return; env.storage.estimate().then(function (e) { H.est = e; health(); badge(); }, function () {}); }
+  // a book given back (Rich 11:18: through the pipe, like a save): the pipe worker marks it released after this phone's last saves
+  function giveBack(h) { queue('giveback', { book: h }); }
+  function queue(k, r) { r.at = new Date(env.now()).toISOString(); r.day = day(); var m = me(); r.who = m ? m.name : ''; OB.n++; OB.items.push({ n: OB.n, k: k, r: r, t: rt() }); T.lastRec = rt(); keep(); badge();
+    if (T.left) { T.left = false; register(); } }   // (2.1.16) out of the rotation: a record brings the phone back in
+  // the save turns (section 6): register once, then one call a turn: the whole outbox (at most cap records), empty or full. The answer confirms the
+  // records and says when the next turn is; out of turn, it says when; no answer, the phone tries again a little later (its records stay)
+  var T = { place: null, cap: 200, gen: 0, inflight: 0, regs: 0, left: false, lastRec: 0 };
+  // (2.1.16, Rich 14 Nov 15:35-15:37) a phone with nothing to send for 2 minutes, or whose work is all done (the test bench's quiet), leaves the
+  // rotation, so the others' turns come round sooner; its next record brings it back (register)
+  var IDLE = function () { return env.idleMs || 120000; };   // (env.idleMs: a test's shorter wait)
+  function leave() { if (T.left || T.place === null) return; T.left = true; T.place = null; ++T.gen; call('leave', ['phone:' + pid]).then(null, function () {}); }
+  function at(ms) { var g = ++T.gen; later(function () { if (g === T.gen) turn(); }, Math.max(0, ms)); }
+  function confirmed(thru) { if (!(thru > 0)) return; var n0 = OB.items.length; OB.items = OB.items.filter(function (x) { return x.n > thru; }); if (OB.items.length !== n0) keep(); }
+  function register() {
+    T.regs++; T.regIn = 1; T.lastReg = rt(); call('register', ['phone:' + pid]).then(function (r) { T.regIn = 0;
+      if (!r || !r.ok) { S.net = (r && r.msg) || 'not signed up yet'; badge(); return later(register, r && r.busy ? 3000 : 15000); }
+      // (its records are not taken off here even if the server already has them: the first turn sends them again and its answer confirms them, so
+      // every record leaves the outbox the same way; the server takes each record once)
+      OB.row = r.row; T.place = r.place; T.cap = r.cap || T.cap; T.left = false; if (!T.lastRec) T.lastRec = rt(); keep(); at(r.next || 0);
+    }, function () { T.regIn = 0; S.net = 'No signal. Saved on this phone; it goes when the signal is back.'; badge(); later(register, 15000); });
+  }
+  // (2.1.21, run 42: the waiting phones had no turn coming, out of the rotation with books on order) a check every 5 s: a phone with records to
+  // send or books on order and no turn coming comes back (registers again, or takes its turn)
+  (function hb() { later(hb, 5000); if (!OBready || T.inflight) return; var need = OB.items.length || pending().length;
+    if (need && (T.left || T.place === null) && !T.regIn && T.regs && rt() - (T.lastReg || 0) > 10000) { T.left = false; return register(); }
+    if (need && T.place !== null && rt() - (T.lastTurn || 0) > 15000) turn(); })();
+  function turn() {
+    if (T.place === null || T.inflight || T.left) return;
+    T.lastTurn = rt();
+    var ord = pending();   // (2.1.18) books on order: the turns bring the news, so the phone stays in the rotation while it has any
+    // (2.1.18, Rich 17:13, run 41: "books in client 21 and only 1 book is shown in the client rows") a phone leaves only once its records are in the
+    // voter book (a status says the pipe worker applied the pipe past its last record), not just taken: else the news that its last saves are in
+    // the voter book never reaches it (its turns are what bring the statuses)
+    var inVB = (T.applied || 0) >= (T.upto || 0);
+    // (2.1.31, Rich 15 Nov 10:11: "a phone should not unregister from the registry if it has pipe work pending") nor while a book asked for with
+    // Make this book (rs2_ask, kept until its answer) is open: that is pipe work too
+    var asking = J('rs2_ask', null);
+    if (!OB.items.length && !ord.length && !asking && inVB && ((env.quiet && env.quiet()) || (T.lastRec && rt() - T.lastRec > IDLE()))) return leave();   // nothing to send: out of the rotation
+    var help = H.level === 'red', now0 = rt(), ag = 0, list = OB.items.slice(0, T.cap).map(function (x) { ag += Math.max(0, now0 - (Number(x.t) || now0)); return { n: x.n, k: x.k, r: x.r }; });
+    // (2.1.26) ag: how long the records in this turn have waited on the phone, summed (ms): what the Performance Bot measures
+    T.inflight = 1; sizeCheck();
+    call('turn', [{ row: OB.row, key: 'phone:' + pid, place: T.place, list: list, help: help, seq: S.seq, health: H.level, orders: ord.length ? ord : undefined, ag: Math.round(ag), who: (me() || {}).name || undefined }]).then(function (r) {
+      T.inflight = 0;
+      if (!r) return at(3000);
+      if (r.cancelled) { OB.items = []; keep(); S.net = ''; badge(); return; }   // the test these saves belong to was stopped: dropped, never sent again
+      if (r.status) status(r.status);
+      // (2.1.59, run 75: 56 answers that came back busy carried the volunteer's built book, 30 its built orders; the phone stopped at busy and dropped
+      // them, and Victory Woodall opened his book at 234 s, handed it first at 137 s) books and orders are taken from every answer, busy or not
+      if (r.orders) orderNews(r.orders); if (r.mine) gotBooks(r.mine);
+      if (r.gone) { T.place = null; return register(); }   // not in the rotation (swept out after a silence): in again
+      if (r.place !== undefined) T.place = r.place;   // (a place emptied is filled by the last phone: the server's place is the phone's)
+      if (r.turn === false) return at(r.next);   // out of turn (a stale schedule, or it just woke up)
+      if (r.ok === false) { S.net = r.msg || 'not saved yet'; badge(); return at(r.next || 3000); }
+      if (r.cap > 0) T.cap = r.cap;   // (2.1.22: the payload as the server tunes it)
+      confirmed(r.thru); if (r.out && r.out[0] && r.out[0].took > 0) T.upto = Math.max(T.upto || 0, Number(r.out[0].upto) || 0);   // (how far the pipe must be applied for its records)
+      if (r.wake) work();
+      S.net = ''; badge(); at(r.next);
+    }, function () { T.inflight = 0; S.net = 'No signal. Saved on this phone; it goes when the signal is back.'; badge(); at(3000); });
+  }
+  // the save queued its records and no worker was running: this phone wakes one (a call it does not wait for; the call is the worker, and it works
+  // the queue to the end — 9 Nov, Rich: "the pipe worker should loop, complete, and then be woken up by a new save")
+  // ---------- books on order (2.1.18, Rich 14 Nov 15:49-15:55, 17:05; docs: HTTP pipes and tokens, section 10a) ----------
+  // New Books' Notify me: Order this book sends the request and goes back (the server does not wait for the book); the order is kept on the phone
+  // (rs2_orders) and shows in My Books as a tile being made; each turn carries the orders not answered, and its answer says which are built (the
+  // tile turns live, a banner says so) or why none could be made (the tile says why, with a dismiss)
+  // (2.1.28, Rich 23:25: "the book que needs to feed the client stacks to keep them full and working") books built for this volunteer, come with a
+  // save turn: into My Books (after those it has), unless it has them or gave them back
+  function gotBooks(L) { var gone = J('rs2_gone', {}), B = (J('rs2_books', null) || S.books || []).filter(function (b) { return !gone[b.handle]; }), n = 0;
+    L.forEach(function (x) { if (!x || !x.h || !x.tile || gone[x.h] || B.some(function (b) { return b.handle === x.h; })) return; B.push(x.tile); n++; });
+    if (!n) return; S.books = B; put('rs2_books', B); if (S.scr === 'mine') tiles(); }
+  function orders() { return J('rs2_orders', []); }
+  function pending() { return orders().filter(function (x) { return !x.why; }).map(function (x) { return x.req; }); }
+  function orderNews(o) { var got = o.got || {}, O = orders(), changed = false, ready = null;
+    O = O.filter(function (x) { var g = got[x.req]; if (!g || x.why) return true; changed = true;
+      if (g.h) { var t = g.tile || { handle: g.h, mode: x.mode, nickname: g.h, doors: 0, people: 0 }; t.req = x.req; var gone = J('rs2_gone', {});
+        S.books = (J('rs2_books', null) || S.books || []).filter(function (b) { return b.handle !== g.h && !gone[b.handle]; }); S.books.push(t); put('rs2_books', S.books); ready = ready || t; return false; }
+      x.why = g.why || 'No book was made.'; banner('No book: ' + x.why, null); return true; });
+    if (changed) { put('rs2_orders', O); if (ready) banner('Your book is ready: ' + (ready.nickname || ready.handle), ready.handle); if (S.scr === 'mine') tiles(); }
+    if (o.wake) build(0, o.wake); }
+  // a banner across the top for 6 s (a book ready: tapping it opens the book); not over a Door or Call Score in progress
+  function banner(t, h) { if (root.querySelector('.rp-sheet:not([hidden])')) return; var b = root.querySelector('.rp-ban'); if (!b) { b = document.createElement('div'); b.className = 'rp-ban'; root.querySelector('.rp').appendChild(b); }
+    b.textContent = t; b.hidden = false; b.setAttribute('data-ban', h || ''); b.onclick = function () { b.hidden = true; if (h && S.scr === 'mine') go('opening', h); };
+    var g = (banner.g = (banner.g || 0) + 1); later(function () { if (banner.g === g) b.hidden = true; }, 6000); }
+  var working = 0;
+  // (10 Nov 23:19, Rich: "the code must be arranged so that a pipe is not left un-drained"): a pipe worker that ends with the pipe not seen empty says
+  // more, and this calls it again; an answer that does not come back (or an error in the run) is tried again after 3 s, 5 times in a row at most.
+  // A second call while one is running finds the update lock taken (busy) and ends.
+  function work(k) { if (working) return; working = 1; k = k || 0;
+    call('work', [270000]).then(function (w) { working = 0; if (w && w.more) { if (!w.err) work(0); else if (k < 5) later(function () { work(k + 1); }, 3000); } },
+      function () { working = 0; if (k < 5) later(function () { work(k + 1); }, 3000); }); }
+  // ---------- status: from every turn's answer ----------
+  function status(list) { (list || []).forEach(function (s) { if (s && s.pipe && s.pipe.applied > (T.applied || 0)) T.applied = Number(s.pipe.applied); if (s.seq > S.seq) { S.seq = s.seq; S.pit = s.pit; var m = me(), n = m && String(m.name).toLowerCase();
+    S.mine = (s.users || []).filter(function (u) { return String(u.who).toLowerCase() === n; })[0] || S.mine;
+    } });
+    paintPit(); }
+  var building = 0;
+  // (2.1.45) bid: the builder's bit the server set for the builder this phone wakes (the builder takes no script lock); a run ending at its time hands
+  // it back for the next call
+  function build(k, bid) { if (building) return; building = 1; bid = typeof bid === 'string' ? bid : '';
+    call('build', [270000, bid, 'phone']).then(function (w) { building = 0; if (w && w.more) { if (!w.err) build(0, w.bid || ''); else if (k < 5) later(function () { build(k + 1, w.bid || ''); }, 3000); } },
+      function () { building = 0; if (k < 5) later(function () { build(k + 1, bid); }, 3000); }); }
+  // the outbox from the phone's database, before anything can be queued (an outbox kept by an earlier version in localStorage is taken over once)
+  function loadOutbox(then) {
+    DB.get('rs2_out').then(function (o) {
+      if (!o && env.db) { var old = J('rs2_out', null); if (old && old.items) o = old; }
+      if (o && o.items) { OB = o; OB.items.forEach(function (x) { if (!x.t) x.t = rt(); }); stored = OB.n; }
+      OBready = true; if (env.persist) env.persist().then(function (k) { H.kept = !!k; health(); badge(); }, function () {});
+      sizeCheck(); keep(); then();
+    }, function (e) { H.failed = 'This phone\'s saved records could not be read: ' + String(e && e.message || e); OBKEY = 'rs2_out:' + Date.now(); health(); OBready = true; then(); });
+  }
+  env.onShow(function () { S.side = null; });   // back from a call or a text: no script beside the phone
+  // ---------- the frame ----------
+  root.innerHTML = '<div class="rp"><header class="rp-top"><button class="rp-back" hidden>&#8249;</button><div class="rp-title">Red Shift</div><div class="rp-badge"></div></header>' +
+    '<div class="rp-pit"></div><main class="rp-main"></main><div class="rp-sheet" hidden></div><div class="rp-modal" hidden></div></div>';
+  var $ = function (q) { return root.querySelector(q); };
+  $('.rp-back').onclick = function () { go('books'); };   // a book, New Books, or a book not there: back to My Books (the arrow is hidden while a screen waits for an answer)
+  // the badge: records still to send (or saved), and the outbox health as a dot (7.2); its title says why
+  function badge() { var n = OB.items.length, b = $('.rp-badge'); if (!b) return; b.innerHTML = '<i class="rp-dot ' + H.level + '" data-health="' + H.level + '"></i>' + (n ? n + ' to send' : 'saved');
+    b.className = 'rp-badge' + (n ? ' wait' : ''); b.title = [H.why, S.net].filter(Boolean).join(' · '); }
+  // the volunteer's own totals and the team's (the pit stop), from the latest status
+  function paintPit() {
+    var p = S.pit, u = S.mine, e = $('.rp-pit'), f = function (n) { return '<b>' + Number(n || 0).toLocaleString() + '</b>'; }; if (!p) { e.textContent = ''; return; }
+    e.innerHTML = (u ? 'You ' + f(u.doors) + ' doors &middot; ' + f(u.calls) + ' calls &middot; ' + f(u.texts) + ' texts &nbsp;|&nbsp; ' : '') + 'Team ' + f(p.doors) + ' &middot; ' + f(p.calls) + ' &middot; ' + f(p.texts);
+  }
+  // ---------- the volunteer's name (asked once; the results carry it) ----------
+  function askName(then) {
+    if (me()) return then();
+    var m = $('.rp-modal'); m.hidden = false;
+    m.innerHTML = '<div class="rp-card"><h3>Please provide your first name and last 4 of your phone #</h3><input class="rp-in" data-f="name" placeholder="First name" autocomplete="given-name">' +
+      '<input class="rp-in" data-f="p4" placeholder="Last 4 of phone #" inputmode="numeric" maxlength="4"><button class="rp-btn" data-act="name-ok">OK</button></div>';
+    m.querySelector('[data-act="name-ok"]').onclick = function () {
+      var n = m.querySelector('[data-f="name"]').value.trim(), p4 = m.querySelector('[data-f="p4"]').value.replace(/\D/g, '');
+      if (!n || p4.length !== 4) return; put('rs2_me', { name: n, p4: p4 }); m.hidden = true; then();
+    };
+  }
+  // ---------- the screens ----------
+  // (2.1.13, Rich 14 Nov 02:05-02:22: "ask for a book and wait for it to come back or deal with an http error"; "why doesnt the code control the
+  // bot"; "we spoke about not patching") One function, go(), moves the phone from screen to screen. A screen that needs the server has one
+  // request out at a time. While it is out, the screen says what it is waiting for and has nothing to tap (no back arrow either), and only that
+  // request's answer moves the phone on. An answer that comes after its screen has gone is dropped (step). No answer, or the server failed: the
+  // screen says so, and the same screen asks again after 4 s.
+  //   books    "Loading your books…"      books(by)         -> mine
+  //   mine     My Books: the volunteer's books (Made By), each with its give-back X; New Books. No request
+  //   lists    "Loading the lists…"       lists             -> form
+  //   form     New Books: the kind of book, its size, the list, the area; what the last request was refused with. Get this book -> asking
+  //   asking   "Asking for your book…", then "Building your book…"   newbook(req): the book built -> books (it is in My Books); the voter book
+  //            had nothing for it (why), or no test is running -> form, saying so; still being built -> the same request again after 4 s
+  //   opening  "Opening…"                 openBook(h)       -> book; the book is not there -> saying so, and the back arrow
+  //   book     the walk book, the call list or the Text Blast; its saves go in the outbox (in the background: they never move a screen)
+  // The request being asked for is kept on the phone (rs2_ask): a phone opened again carries on waiting for it.
+  var step = 0, reqN = 0;
+  // make and open, timed from the tap to the answer on screen (targets: 5 s each); for the wall
+  S.gt = { make: { n: 0, ms: 0, max: 0 }, open: { n: 0, ms: 0, max: 0 } };
+  function gt(k, t0) { if (!t0) return; var d = rt() - t0, g = S.gt[k]; g.n++; g.ms += d; g.max = Math.max(g.max, d); }
+  function go(name, a) {
+    var n = ++step, main = $('.rp-main'), live = function () { return n === step; }, asks = { books: 1, lists: 1, asking: 1, opening: 1, ordering: 1 };
+    S.scr = name; S.view = name === 'book' ? 'book' : name === 'lists' || name === 'form' || name === 'asking' || name === 'ordering' ? 'new' : 'home';
+    if (name !== 'book') S.book = null;
+    $('.rp-back').hidden = name === 'mine' || !!asks[name];
+    $('.rp-title').textContent = S.book ? (S.book.nickname || S.book.key) : S.view === 'new' ? 'New Books' : 'My Books';
+    root.querySelector('.rp').classList.toggle('tb', name === 'book' && S.book.mode === 'text');   // the Text Blast has 1.0's own header (its band)
+    badge();
+    var note = function (t, w) { main.innerHTML = '<div class="rp-note" data-wait="' + (w || name) + '">' + t + '</div>'; };
+    var again = function (r) { note(r && r.msg ? 'The server said: ' + esc(r.msg) + '. Trying again&hellip;' : 'No signal. Trying again&hellip;', 'again');
+      later(function () { if (live()) go(name, a); }, 4000); };
+    // this screen's one request: its answer goes on only while this screen is in front
+    var ask = function (fn, args, then) { call(fn, args).then(function (r) { if (live()) then(r); }, function () { if (live()) again(); }); };
+    // (2.1.15, Rich 13:25: "my books could be cached") My Books is kept on the phone: from the server once (or when a made book came without its
+    // tile), then from the make answers' tiles; a request only when the phone has none (a = 'fresh': asked again)
+    if (name === 'books') { var cb = J('rs2_books', null); if (cb && a !== 'fresh') { S.books = cb; return go('mine'); }
+      note('Loading your books&hellip;'); var m = me();
+      return ask('books', [{ by: m ? m.name : '-' }], function (r) { if (!r || !r.books) return again(r); S.books = r.books; put('rs2_books', r.books); go('mine'); }); }
+    if (name === 'mine') return tiles();
+    if (name === 'lists') { note('Loading the lists&hellip;');
+      return ask('lists', [], function (L) { if (!L || !L.ok) return again(L); S.lists = L; put('rs2_lists', L); go('form', a); }); }
+    if (name === 'form') { S.lists = S.lists || J('rs2_lists', null); return S.lists ? newBooks(a) : go('lists', a); }   // (2.1.16: the lists kept on the phone)
+    if (name === 'asking') { var m2 = me(); S.nb = S.nb || { mode: a.mode, size: a.size, campaign: a.campaign, area: a.area };   // (opened again: New Books keeps what was asked for)
+      // (2.1.15) make a book (POST): the server waits for the book (up to 20 s) and answers with its handle and tile; the tile goes into My Books
+      note('Making your book&hellip;', a.sent ? 'building' : 'asking');
+      return ask('newbook', [{ req: a.req, who: m2 ? m2.name : '', mode: a.mode, size: a.size, campaign: a.campaign, area: a.area }], function (r) {
+        if (r && r.wait) { note('Making your book&hellip;', 'building'); return later(function () { if (live()) go('asking', a); }, r.wait); }   // no get token free yet
+        if (!r || (r.ok === false && !r.norun)) return again(r);
+        if (r.norun || r.h || r.why) put('rs2_ask', null);
+        if (r.norun) return go('form', 'Not taken: ' + (r.msg || 'no test running') + '.');
+        if (r.why) return go('form', r.why);
+        if (r.h) { gt('make', a.t0); if (r.tile) { var gone = J('rs2_gone', {}); S.books = (J('rs2_books', null) || S.books || []).filter(function (b) { return b.handle !== r.h && !gone[b.handle]; }); S.books.unshift(r.tile); put('rs2_books', S.books); return go('mine'); }
+          return go('books', 'fresh'); }
+        if (r.wake) build(0, r.wake);   // (no book builder running: this phone starts one, and does not wait for it)
+        a.sent = 1; put('rs2_ask', a); note('Making your book&hellip;', 'building'); later(function () { if (live()) go('asking', a); }, r.wake ? 300 : 1000); }); }
+    // (2.1.18) order a book (POST, Notify me): the server answers at once; the order goes in My Books as a tile being made
+    if (name === 'ordering') { var m3 = me(); note('Ordering your book&hellip;', 'ordering');
+      var rq = a.reqs && a.reqs.length ? a.reqs : [a.req];
+      return ask('newbook', [{ req: a.req, reqs: rq.length > 1 ? rq : undefined, who: m3 ? m3.name : '', mode: a.mode, size: a.size, campaign: a.campaign, area: a.area, notify: true }], function (r) {
+        if (r && r.wait) return later(function () { if (live()) go('ordering', a); }, r.wait);   // no get token free yet
+        if (!r || (r.ok === false && !r.norun)) return again(r);
+        put('rs2_ask', null);
+        if (r.norun) return go('form', 'Not taken: ' + (r.msg || 'no test running') + '.');
+        var O = orders().filter(function (x) { return rq.indexOf(x.req) < 0; }), got = {}, ans = r.reqs || (function () { var g = {}; g[a.req] = r; return g; })();
+        rq.forEach(function (q) { O.push({ req: q, mode: a.mode, size: a.size, campaign: a.campaign, area: a.area, at: rt() }); var x = ans[q]; if (x && (x.h || x.why)) got[q] = { h: x.h, why: x.why, tile: x.tile }; });
+        put('rs2_orders', O); if (Object.keys(got).length) orderNews({ got: got });
+        if (r.wake) build(0, r.wake); if (T.left) { T.left = false; register(); }
+        go('mine'); }); }
+    // (2.1.15) open a book (GET): from the server the first time, then kept on the phone (later opens make no call)
+    if (name === 'opening') { note('Opening&hellip;'); var t0 = rt(), show = function (b) { S.book = b; S.at = 0; S.ans = J('rs2_ans:' + a, {}); go('book'); };
+      var fetch = function () { ask('openBook', [a], function (b) {
+        if (b && b.wait) return later(function () { if (live()) go('opening', a); }, b.wait);   // no get token free yet
+        if (b && b.gone) { $('.rp-back').hidden = false; return note(esc(b.msg || 'This book is not there any more.'), 'gone'); }
+        if (!b || b.ok === false) return again(b);
+        gt('open', t0); DB.put('book:' + a, b).then(null, function () {}); show(b); }); };
+      return DB.get('book:' + a).then(function (cb) { if (!live()) return; if (cb && cb.handle) return show(cb); fetch(); }, function () { if (live()) fetch(); }); }
+    if (S.book.mode === 'walk') walk(); else if (S.book.mode === 'call') list('call'); else blast();
+  }
+  // My Books' tiles: this volunteer's books, each with its give-back X; and New Books
+  function tiles() {
+    var main = $('.rp-main'), ic = { walk: '&#128682;', call: '&#128222;', text: '&#128172;' };
+    var gone = J('rs2_gone', {}), B = (S.books || []).filter(function (b) { return !gone[b.handle]; });
+    var h = B.map(function (b) {
+      return '<div class="rp-tw"><button class="rp-tile" data-book="' + esc(b.handle) + '"' + (b.req ? ' data-req="' + esc(b.req) + '"' : '') + '><span class="rp-ic">' + (ic[b.mode] || '') + '</span><span class="rp-tt"><b>' + esc(b.nickname || b.key) + '</b>' +
+        '<small>' + esc(b.jurisdiction || '') + ' &middot; ' + (b.mode === 'walk' ? b.doors + ' doors' : b.people + ' people') + '</small></span></button><button class="rp-gb" data-gb="' + esc(b.handle) + '" aria-label="Give back">&times;</button></div>'; }).join('');
+    // (2.1.18) a book on order: greyed, being made; refused: why, and a dismiss
+    var kind = { walk: 'Walk', call: 'Call', text: 'Text' };
+    h += orders().map(function (x) { return '<div class="rp-tw"><div class="rp-tile rp-ord' + (x.why ? ' no' : '') + '" data-order="' + esc(x.req) + '"' + (x.why ? ' data-why="' + esc(x.why) + '"' : '') + '><span class="rp-ic">' + (ic[x.mode] || '') + '</span><span class="rp-tt"><b>' + (x.why ? esc(x.why) : 'Being made&hellip;') + '</b>' +
+      '<small>' + (kind[x.mode] || '') + ' &middot; ' + x.size + (x.mode === 'walk' ? ' doors' : ' people') + '</small></span></div>' + (x.why ? '<button class="rp-gb" data-od="' + esc(x.req) + '" aria-label="Dismiss">&times;</button>' : '') + '</div>'; }).join('');
+    main.innerHTML = (h || '<div class="rp-note">No books yet.</div>') + '<button class="rp-btn rp-nb" data-act="new">New Books</button>';
+    Array.prototype.forEach.call(main.querySelectorAll('[data-book]'), function (t) { t.onclick = function () { go('opening', t.getAttribute('data-book')); }; });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-gb]'), function (t) { t.onclick = function () { giveBackAsk(t.getAttribute('data-gb')); }; });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-od]'), function (t) { t.onclick = function () { var q = t.getAttribute('data-od'); put('rs2_orders', orders().filter(function (x) { return x.req !== q; })); tiles(); }; });
+    main.querySelector('[data-act="new"]').onclick = function () { go('form'); };
+  }
+  // the give-back X (1.0's): asked once, then the book goes back through the pipe (after this phone's last saves) and leaves My Books
+  function giveBackAsk(h) {
+    var m = $('.rp-modal'); m.hidden = false;
+    m.innerHTML = '<div class="rp-card"><h3>Give this book back?</h3><p>The doors and people you have not reached go back for someone else.</p><button class="rp-btn" data-act="gb-ok">Give back</button><button class="rp-btn alt" data-act="gb-no">Keep it</button></div>';
+    m.querySelector('[data-act="gb-no"]').onclick = function () { m.hidden = true; };
+    m.querySelector('[data-act="gb-ok"]').onclick = function () { m.hidden = true; var g = J('rs2_gone', {}); g[h] = 1; put('rs2_gone', g); giveBack(h); tiles(); };
+  }
+  // ---------- New Books (1.0's: the kind of book, its size and the list) ----------
+  // the lists (the campaigns, and the areas their voters are in) came from the server once (lists); a size is one of 1.0's or any other number;
+  // why: what the last request was refused with
+  function nw() { return J('rs2_nw', 'wait') === 'notify' ? 'notify' : 'wait'; }   // (2.1.18) When it's ready: Wait here or Notify me
+  function newBooks(why) {
+    var main = $('.rp-main'), o = S.nb = S.nb || { mode: 'walk', size: 25, campaign: 0, area: '' }, L = S.lists;
+    var paint = function () { var ms = [['walk', 'Walk'], ['call', 'Call'], ['text', 'Text']], sz = L.sizes || [5, 25, 50, 75, 100];
+      if (!o.campaign && L.lists[0]) o.campaign = L.lists[0].ci; var cur = L.lists.filter(function (x) { return x.ci === o.campaign; })[0];
+      main.innerHTML = '<div class="rp-nbk">' + (why ? '<div class="rp-why">' + esc(why) + '</div>' : '') + '<h4>Kind of book</h4><div class="rp-seg">' + ms.map(function (x) { return '<button data-nm="' + x[0] + '"' + (o.mode === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>' +
+        '<h4>How many ' + (o.mode === 'walk' ? 'doors' : 'people') + '</h4><div class="rp-seg">' + sz.map(function (n) { return '<button data-ns="' + n + '"' + (o.size === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div>' +
+        '<input class="rp-in" data-f="size" inputmode="numeric" placeholder="Other size" value="' + (sz.indexOf(o.size) < 0 ? o.size : '') + '">' +
+        '<h4>List</h4><select class="rp-in" data-f="list">' + L.lists.map(function (x) { return '<option value="' + x.ci + '"' + (x.ci === o.campaign ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+        '<h4>Area</h4><select class="rp-in" data-f="area"><option value="">Anywhere</option>' + (cur ? (cur.areas || []).map(function (a) { return '<option' + (a === o.area ? ' selected' : '') + '>' + esc(a) + '</option>'; }).join('') : '') + '</select>' +
+        // (2.1.18, Rich 14 Nov 15:51: "make a checkbox in the app for 'notify when ready' or 'wait' and the labels flip") the switch, kept on the phone
+        '<h4>When it\'s ready</h4><div class="rp-seg rp-nw">' + [['wait', 'Wait here'], ['notify', 'Notify me']].map(function (x) { return '<button data-nw="' + x[0] + '"' + (nw() === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>' +
+        // (2.1.18, Rich 17:09-17:10: "X of W Y of T and Z of C each of a size"; "all of it") Notify me: how many books of this kind and size, ordered at once
+        (nw() === 'notify' ? '<h4>How many books</h4><div class="rp-seg">' + [1, 2, 3, 4, 5].map(function (n) { return '<button data-nc="' + n + '"' + ((o.count || 1) === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="rp-hint">' + (nw() === 'notify' ? 'Keep working. It shows up in My Books when it\'s ready.' : 'You\'ll wait here until it\'s ready' + (S.gt.make.n ? ' (about ' + Math.round(S.gt.make.ms / S.gt.make.n / 1000) + ' s lately)' : '') + '.') + '</div>' +
+        '<button class="rp-btn" data-act="nb-go">' + (nw() === 'notify' ? ((o.count || 1) > 1 ? 'Order these ' + o.count + ' books' : 'Order this book') : 'Make this book') + '</button></div>';
+      Array.prototype.forEach.call(main.querySelectorAll('[data-nm]'), function (b) { b.onclick = function () { o.mode = b.getAttribute('data-nm'); paint(); }; });
+      Array.prototype.forEach.call(main.querySelectorAll('[data-ns]'), function (b) { b.onclick = function () { o.size = Number(b.getAttribute('data-ns')); paint(); }; });
+      main.querySelector('[data-f="size"]').oninput = main.querySelector('[data-f="size"]').onchange = function (e) { var n = Math.round(Number(e.target.value)); if (n > 0) o.size = n; };   // (kept when the list or area is changed)
+      main.querySelector('[data-f="list"]').onchange = function (e) { o.campaign = Number(e.target.value); o.area = ''; paint(); };
+      main.querySelector('[data-f="area"]').onchange = function (e) { o.area = e.target.value; };
+      Array.prototype.forEach.call(main.querySelectorAll('[data-nw]'), function (b) { b.onclick = function () { put('rs2_nw', b.getAttribute('data-nw')); paint(); }; });
+      Array.prototype.forEach.call(main.querySelectorAll('[data-nc]'), function (b) { b.onclick = function () { o.count = Number(b.getAttribute('data-nc')); paint(); }; });
+      main.querySelector('[data-act="nb-go"]').onclick = function () { var n = Math.round(Number(main.querySelector('[data-f="size"]').value)); if (n > 0) o.size = n;
+        var q = { req: pid.slice(-6) + '-' + Date.now().toString(36) + (reqN++), mode: o.mode, size: o.size, campaign: o.campaign, area: o.area, t0: rt() };
+        if (nw() === 'notify') { q.notify = 1; q.reqs = []; for (var i = 0; i < (o.count || 1); i++) q.reqs.push(q.req + (i ? '-' + i : '')); } put('rs2_ask', q); go(q.notify ? 'ordering' : 'asking', q); }; };
+    paint();
+  }
+  var keepAns = function () { put('rs2_ans:' + S.book.handle, S.ans); };
+  // a stop's state on this phone (what this phone saved) or from the book (anyone's)
+  function stopState(s) {
+    var a = S.ans[s.n]; if (a) return a.nh ? (a.nh === 'lit' ? 'lit' : 'nh') : a.ppl && a.ppl.some(function (p) { return p.c; }) ? 'talk' : 'note';
+    var p = s.people[0] && s.people[0].state; if (!p) return '';
+    return p.knocked ? (/talk/.test(p.last) ? 'talk' : p.lit ? 'lit' : 'nh') : '';
+  }
+  // ---------- the walk book ----------
+  var map = null, marks = [];
+  function walk() {
+    var b = S.book, main = $('.rp-main');
+    main.innerHTML = '<div class="rp-map" id="rpmap"></div><div class="rp-stop"></div><div class="rp-list" hidden></div>';
+    drawMap(); stopBar();
+  }
+  function drawMap() {
+    var b = S.book, el = $('.rp-map'), pts = b.stops.filter(function (s) { return s.lat && s.lon; });
+    marks = [];
+    if (window.L && pts.length) {
+      if (map) { try { map.remove(); } catch (e) {} }
+      map = window.L.map(el, { zoomControl: false, attributionControl: true }); map.attributionControl.setPrefix('Leaflet');
+      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+      window.L.polyline(pts.map(function (s) { return [s.lat, s.lon]; }), { color: '#555', weight: 2, opacity: .6, dashArray: '4 4' }).addTo(map);
+      b.stops.forEach(function (s, i) {
+        if (!s.lat || !s.lon) return;
+        var m = window.L.marker([s.lat, s.lon], { icon: window.L.divIcon({ className: '', html: '<div class="rp-pin ' + stopState(s) + (i === S.at ? ' on' : '') + '">' + s.n + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
+        m.on('click', function () { S.at = i; stopBar(); paintPins(); }); marks[i] = m;
+      });
+      map.fitBounds(window.L.latLngBounds(pts.map(function (s) { return [s.lat, s.lon]; })), { padding: [24, 24] });
+    } else {   // no map tiles: the doors plotted in place
+      var la = pts.map(function (s) { return s.lat; }), lo = pts.map(function (s) { return s.lon; }), x0 = Math.min.apply(null, lo), x1 = Math.max.apply(null, lo), y0 = Math.min.apply(null, la), y1 = Math.max.apply(null, la);
+      var X = function (v) { return 20 + (v - x0) / Math.max(1e-9, x1 - x0) * 320; }, Y = function (v) { return 20 + (y1 - v) / Math.max(1e-9, y1 - y0) * 200; };
+      el.innerHTML = '<svg viewBox="0 0 360 240" class="rp-plot"><polyline fill="none" stroke="#888" stroke-dasharray="4 4" points="' + pts.map(function (s) { return X(s.lon) + ',' + Y(s.lat); }).join(' ') + '"/>' +
+        b.stops.map(function (s, i) { return s.lat ? '<g data-pin="' + i + '" class="rp-g ' + stopState(s) + (i === S.at ? ' on' : '') + '"><circle cx="' + X(s.lon) + '" cy="' + Y(s.lat) + '" r="10"/><text x="' + X(s.lon) + '" y="' + (Y(s.lat) + 4) + '">' + s.n + '</text></g>' : ''; }).join('') + '</svg>';
+      Array.prototype.forEach.call(el.querySelectorAll('[data-pin]'), function (g) { g.onclick = function () { S.at = Number(g.getAttribute('data-pin')); stopBar(); paintPins(); }; });
+    }
+  }
+  function paintPins() {
+    S.book.stops.forEach(function (s, i) {
+      var m = marks[i]; if (m && m.getElement) { var d = m.getElement() && m.getElement().firstChild; if (d) d.className = 'rp-pin ' + stopState(s) + (i === S.at ? ' on' : ''); }
+      var g = root.querySelector('[data-pin="' + i + '"]'); if (g) g.setAttribute('class', 'rp-g ' + stopState(s) + (i === S.at ? ' on' : ''));
+    });
+    if (map && marks[S.at]) try { map.panTo(marks[S.at].getLatLng()); } catch (e) {}
+  }
+  function stopBar() {
+    var b = S.book, s = b.stops[S.at], done = b.stops.filter(function (x) { return stopState(x); }).length;
+    $('.rp-stop').innerHTML = '<div class="rp-sn"><button class="rp-arrow" data-act="prev">&#9664;</button><span><b>Stop ' + s.n + ' of ' + b.stops.length + '</b><small>' + esc(s.addr) + (s.unit ? ' ' + esc(s.unit) : '') + '</small></span>' +
+      '<button class="rp-arrow" data-act="next">&#9654;</button></div><div class="rp-row"><button class="rp-btn alt" data-act="go">Go</button><button class="rp-btn" data-act="score">Door Score</button>' +
+      '<button class="rp-btn alt" data-act="list">List</button></div><div class="rp-prog">' + done + ' of ' + b.stops.length + ' doors scored</div>';
+    $('[data-act="prev"]').onclick = function () { if (S.at > 0) { S.at--; stopBar(); paintPins(); } };
+    $('[data-act="next"]').onclick = function () { if (S.at < b.stops.length - 1) { S.at++; stopBar(); paintPins(); } };
+    $('[data-act="score"]').onclick = function () { askName(function () { sheet(S.at, false); }); };
+    $('[data-act="list"]').onclick = stopList;
+    $('[data-act="go"]').onclick = function () {
+      var q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), m = $('.rp-modal'); m.hidden = false;
+      m.innerHTML = '<div class="rp-card"><h3>Directions to stop ' + s.n + '</h3><button class="rp-btn" data-act="gmap">Google Maps</button><button class="rp-btn" data-act="amap">Apple Maps</button><button class="rp-btn alt" data-act="x">Cancel</button></div>';
+      m.querySelector('[data-act="gmap"]').onclick = function () { m.hidden = true; env.open('https://www.google.com/maps/dir/?api=1&destination=' + (s.lat ? s.lat + ',' + s.lon : q) + '&travelmode=walking'); };
+      m.querySelector('[data-act="amap"]').onclick = function () { m.hidden = true; env.open('https://maps.apple.com/?daddr=' + (s.lat ? s.lat + ',' + s.lon : q) + '&dirflg=w'); };
+      m.querySelector('[data-act="x"]').onclick = function () { m.hidden = true; };
+    };
+  }
+  function stopList() {
+    var b = S.book, L = $('.rp-list'); L.hidden = !L.hidden; if (L.hidden) return;
+    L.innerHTML = b.stops.map(function (s, i) { return '<button class="rp-li ' + stopState(s) + '" data-li="' + i + '"><b>' + s.n + '</b> ' + esc(s.addr) + ' <small>' + s.people.length + '</small></button>'; }).join('');
+    Array.prototype.forEach.call(L.querySelectorAll('[data-li]'), function (x) { x.onclick = function () { S.at = Number(x.getAttribute('data-li')); L.hidden = true; stopBar(); paintPins(); }; });
+  }
+  // ---------- the Door Score (a walk door, or a household called) ----------
+  function sheet(i, call) {
+    var b = S.book, s = b.stops[i], a = S.ans[s.n] = S.ans[s.n] || { nh: '', note: '', ppl: s.people.map(function (p) { return { r: p.r, v: p.v, c: false, t: 0, rep: 0, k: {}, pav: '', ph: {} }; }) };
+    var sh = $('.rp-sheet'); sh.hidden = false; S.sheet = { i: i, call: call };
+    var nm = function (p) { return String(p['First Name'] || 'this person'); };
+    var q = function (id, text, n, off) { var h = '<div class="rp-q' + (off ? ' off' : '') + '"><div class="rp-qt">' + text + '</div><div class="rp-five" data-q="' + id + '">';
+      for (var k = 0; k <= 5; k++) h += '<button data-v="' + k + '" class="' + (k === n ? 'on' : '') + (k === 0 ? ' z' : '') + '"' + (off ? ' disabled' : '') + '>' + FIVE[k] + '</button>'; return h + '</div></div>'; };
+    var h = '<div class="rp-sh"><button class="rp-arrow" data-act="sprev"' + (call ? ' hidden' : '') + '>&#9664;</button><span><b>' + (call ? 'Call Score' : 'Stop ' + s.n) + '</b><small>' + esc(s.addr) + '</small></span>' +
+      '<button class="rp-arrow" data-act="snext"' + (call ? ' hidden' : '') + '>&#9654;</button><button class="rp-btn alt sm" data-act="close">Back to ' + (call ? 'List' : 'Map') + '</button></div>';
+    h += call ? '<div class="rp-box"><label class="rp-sw"><input type="checkbox" data-act="na"' + (a.nh ? ' checked' : '') + '> No Answer</label></div>'
+      // (Rich, 9 Nov 14:47: "Change it 'No Contact' vs 'Contact Made' and make them two symmetric headings/header bars to divide the two sections" —
+      // 1.0's heading was "No one to talk to?")
+      : '<div class="rp-hd">No Contact</div><div class="rp-box"><div class="rp-nh">' + NH.map(function (x) { return '<button data-nh="' + x[0] + '" class="' + (a.nh === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    if (!call && !a.nh) h += '<div class="rp-hd">Contact Made</div>';
+    if (!a.nh || call) s.people.forEach(function (p, k) {
+      var x = a.ppl[k], pav = String(p.PAV) === '1', inact = /^inactive/i.test(String(p.Status || ''));
+      var sub = inact ? '<span class="rp-flag">Inactive registration: ask if they still live here, and will they register and vote</span>' : (p.PV === '' || p.PV === undefined ? '' : Math.round(Number(p.PV) * 100) + '% P(v)') + (p.Type ? ' &middot; ' + esc(p.Type) : '') + (p.chase ? ' &middot; ballot out' : '');
+      h += '<div class="rp-box rp-p' + (x.c ? ' on' : '') + '" data-v="' + p.v + '"><label class="rp-ck"><input type="checkbox" data-ck="' + k + '"' + (x.c ? ' checked' : '') + (a.nh && call ? ' disabled' : '') + '><span><b>' + esc(p['First Name']) + ' ' + esc(p['Last Name']) + '</b>' +
+        (p.Age ? ' <small>' + esc(p.Gender || '') + ' ' + esc(p.Age) + '</small>' : '') + '<small>' + sub + '</small></span></label>' + (call ? phones(p, x, k) : '');
+      if (x.c && !a.nh) {
+        h += q(k + '|t', 'Will ' + esc(nm(p)) + ' vote?' + (pav ? ' <small>(PAV)</small>' : ''), pav ? 5 : x.t, pav);
+        h += q(k + '|rep', 'Will ' + esc(nm(p)) + ' vote a straight Republican ticket?', x.rep, false);
+        // (no PAV question on the card: Rich, 20 Oct "take the PAV question off"; a voter on the PAV list has turnout fixed)
+        b.camps.forEach(function (c) { h += q(k + '|k|' + c.ci, 'Will ' + esc(nm(p)) + ' vote for ' + esc(c.name) + '?', x.k[c.ci] || 0, false); });
+      }
+      h += '</div>';
+    });
+    h += '<div class="rp-box"><textarea class="rp-note-in" placeholder="Notes">' + esc(a.note) + '</textarea></div><div class="rp-msg"></div>';
+    sh.innerHTML = h; sh.scrollTop = 0;
+    var msg = function (t) { sh.querySelector('.rp-msg').textContent = t; };
+    var scored = function () { return !!a.nh || a.note.trim() || a.ppl.some(function (p) { return p.c; }); };
+    // leaving a door sends its save; a walk door with nothing scored cannot be left (Rich, 27 Oct)
+    var leave = function (go) {
+      if (!scored()) { if (!call) return msg('Score this door before you go back: tap a No Contact choice, or check at least one person under Contact Made.'); sh.hidden = true; S.sheet = null; return go(); }
+      if (a.dirty) { a.saved = 1; a.dirty = 0; keepAns(); queue(call ? 'call' : 'door', { book: b.handle, stop: s.n, door: s.door, nh: a.nh, note: a.note, call: !!call, ppl: a.ppl.map(function (p, k) { return { r: p.r, v: p.v, c: p.c, t: p.t, rep: p.rep, k: p.k, pav: String(s.people[k].PAV) === '1' ? 'Y' : '', ph: Object.keys(p.ph || {}).length ? p.ph : undefined }; }) }); }
+      sh.hidden = true; S.sheet = null; go();
+    };
+    var redraw = function () { a.dirty = 1; keepAns(); sheet(i, call); };
+    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { stopBar(); paintPins(); } else list(b.mode); }); };
+    if (!call) {
+      sh.querySelector('[data-act="sprev"]').onclick = function () { if (i > 0) leave(function () { S.at = i - 1; stopBar(); paintPins(); sheet(i - 1, false); }); };
+      sh.querySelector('[data-act="snext"]').onclick = function () { if (i < b.stops.length - 1) leave(function () { S.at = i + 1; stopBar(); paintPins(); sheet(i + 1, false); }); };
+      Array.prototype.forEach.call(sh.querySelectorAll('[data-nh]'), function (x) { x.onclick = function () { var k = x.getAttribute('data-nh'); a.nh = a.nh === k ? '' : k; if (a.nh) a.ppl.forEach(function (p) { p.c = false; }); redraw(); }; });
+    } else sh.querySelector('[data-act="na"]').onchange = function (e) { a.nh = e.target.checked ? 'na' : ''; if (a.nh) a.ppl.forEach(function (p) { p.c = false; }); redraw(); };
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-ck]'), function (x) { x.onchange = function () { a.ppl[Number(x.getAttribute('data-ck'))].c = x.checked; redraw(); }; });
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-q] button'), function (x) { x.onclick = function () {
+      var f = x.parentNode.getAttribute('data-q').split('|'), p = a.ppl[Number(f[0])], v = Number(x.getAttribute('data-v'));
+      if (f[1] === 't') p.t = v; else if (f[1] === 'rep') p.rep = v; else { if (v) p.k[f[2]] = v; else delete p.k[f[2]]; } redraw(); }; });
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-tel]'), function (x) { x.onclick = function () { var f = x.getAttribute('data-tel').split('|'), p = a.ppl[Number(f[0])];
+      p.ph = p.ph || {}; if (!p.ph[f[1]]) p.ph[f[1]] = ['a', day()]; a.dirty = 1; keepAns(); S.side = { kind: 'call', p: s.people[Number(f[0])] }; env.open('tel:' + f[1]); }; });
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-wrong]'), function (x) { x.onclick = function () { var f = x.getAttribute('data-wrong').split('|'), p = a.ppl[Number(f[0])];
+      p.ph = p.ph || {}; p.ph[f[1]] = p.ph[f[1]] && p.ph[f[1]][0] === 'w' ? ['a', day()] : ['w', day()]; redraw(); }; });
+    sh.querySelector('.rp-note-in').oninput = function (e) { a.note = e.target.value; a.dirty = 1; keepAns(); };
+  }
+  // a person's numbers on the call card: tel: and the number's status (tried today, wrong number)
+  function phones(p, x, k) {
+    var out = '', ph = x.ph || {};
+    [['Mobile', p.Mobile, p['Mobile DNC']], ['Landline', p.Landline, p['Landline DNC']]].forEach(function (n) {
+      var d = String(n[1] || '').replace(/\D/g, ''); if (d.length !== 10 || /true/i.test(String(n[2]))) return;
+      var st = ph[d] ? ph[d][0] : '';
+      out += '<div class="rp-num"><button class="rp-call" data-tel="' + k + '|' + d + '">&#128222; ' + n[0] + ' ' + d.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3') + '</button>' +
+        '<span class="rp-dot ' + st + '">' + (st === 'w' ? 'wrong number' : st === 'a' ? 'tried' : '') + '</span><button class="rp-mini" data-wrong="' + k + '|' + d + '">' + (st === 'w' ? 'not wrong' : 'wrong #') + '</button></div>';
+    });
+    return out || '<div class="rp-num"><small>No number to call</small></div>';
+  }
+  // ---------- call and text books ----------
+  function script(p) {
+    var sc = S.book.scripts || {}, L = sc.own || (p && p.chase ? sc.chase : sc.vote) || [];
+    return L;
+  }
+  function fill(t, p) { var m = me(); return String(t || '').replace(/\{me\}/g, m ? m.name : 'a volunteer').replace(/\{first\}/g, (p && p['First Name']) || ''); }
+  function textBody(p) {
+    var L = script(p), parts = [], link = '';
+    L.forEach(function (x) { if (x.k === 'text') parts.push(fill(x.text, p)); else if (x.k === 'link' && !link) link = LINK[x.id] || VOTE_LINK; });
+    return [link, parts.join('\n\n')].filter(String).join('\n');   // 1.0's order (97q textFor, Rich 21 Oct: "picture first, then the text script")
+  }
+  function list(mode) {
+    var b = S.book, main = $('.rp-main'), T = J('rs2_txt:' + b.handle, {});
+    var first = b.stops[0] && b.stops[0].people[0];
+    var sc = script(first).filter(function (x) { return x.k === 'text'; });
+    var h = '<details class="rp-script"><summary>Script' + (b.scripts && b.scripts.own ? '' : first && first.chase ? ' (Ballot Chase)' : ' (Vote Red)') + '</summary>' + sc.map(function (x) { return '<p>' + esc(fill(x.text, first)).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</details>';
+    b.stops.forEach(function (s, i) {
+      if (mode === 'call') {
+        var st = stopState(s);
+        h += '<div class="rp-hh ' + st + '"><div class="rp-hha"><b>' + esc(s.addr) + '</b><small>' + s.people.map(function (p) { return esc(p['First Name'] + ' ' + p['Last Name']); }).join(', ') + '</small></div>' +
+          '<button class="rp-btn sm" data-cs="' + i + '">' + (st ? 'Called' : 'Call') + '</button></div>';
+      } else s.people.forEach(function (p) {
+        var d = String(p.Mobile || '').replace(/\D/g, ''), ok = d.length === 10 && !/true/i.test(String(p['Mobile DNC'])), t = T[p.r];
+        if (!ok) return;
+        h += '<div class="rp-hh ' + (t === 's' ? 'talk' : '') + '"><div class="rp-hha"><b>' + esc(p['First Name'] + ' ' + p['Last Name']) + '</b><small>' + esc(s.addr) + (p.chase ? ' &middot; ballot out' : '') + '</small></div>' +
+          (t === 's' ? '<button class="rp-mini" data-undo="' + p.r + '">Undo</button><span class="rp-sent">Sent</span>' : '<button class="rp-btn sm" data-sms="' + p.r + '">Text</button>') + '</div>';
+      });
+    });
+    main.innerHTML = '<div class="rp-lst">' + h + '</div>';
+    var byR = {}; b.stops.forEach(function (s) { s.people.forEach(function (p) { byR[p.r] = p; }); });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-cs]'), function (x) { x.onclick = function () { askName(function () { sheet(Number(x.getAttribute('data-cs')), true); }); }; });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-sms]'), function (x) { x.onclick = function () { askName(function () {
+      var p = byR[x.getAttribute('data-sms')], d = String(p.Mobile).replace(/\D/g, '');
+      T[p.r] = 's'; put('rs2_txt:' + b.handle, T); queue('text', { book: b.handle, r: p.r, v: p.v });
+      env.open('sms:' + d + (env.ios ? '&body=' : '?body=') + encodeURIComponent(textBody(p))); list(mode); }); }; });
+    Array.prototype.forEach.call(main.querySelectorAll('[data-undo]'), function (x) { x.onclick = function () {
+      var p = byR[x.getAttribute('data-undo')]; delete T[p.r]; put('rs2_txt:' + b.handle, T); queue('text', { book: b.handle, r: p.r, v: p.v, undo: true }); list(mode); }; });
+  }
+  // ---------- the text book: 1.0's Text Blast (97q hhlist.js, carried as it is; Rich, 10 Nov 00:53: "the text app runs off auto text with a ...
+  // count down ... there is not a checkbox in the button. you are suppose to implment the UI exactly as 1.0") ----------
+  // The black band (logo, "<name> : Text Blast", back / home, the scoreboard: Number of Targets, Number Untexted, Texted this Session), the tool
+  // bar (Select all, Auto Text with the ticked count, Stop while it runs), the Volunteer Instructions tab; one block per household ("<Last>
+  // Household"), each person with their attributes and a Text button holding a check box; a texted person shows Texted and "undo texted status".
+  // Auto Text opens a text to the first ticked person; back in Red Shift the next one opens after the count down (1.0: 3 seconds since 23 Oct).
+  var TBX = { sel: {}, all: false, run: false, cd: 0, cdt: null, ins: false, fold: false, sent: 0, open: null, cgs: false };
+  function blast() {
+    var b = S.book, T = J('rs2_txt:' + b.handle, {}), X = TBX, m0 = me();
+    var good = function (p) { return String(p.Mobile || '').replace(/\D/g, '').length === 10 && !/true/i.test(String(p['Mobile DNC'])); };
+    var txd = function (p) { return T[p.r] === 's' || (T[p.r] !== 'u' && Number(p.state && p.state.texted) > 0); };
+    var listed = function (p) { return txd(p) || good(p); };
+    var hh = b.stops.map(function (s) { return { s: s, L: s.people.filter(listed) }; }).filter(function (h) { return h.L.length; });
+    var byR = {}; b.stops.forEach(function (s) { s.people.forEach(function (p) { byR[p.r] = p; }); });
+    var nSel = function () { return Object.keys(X.sel).filter(function (r) { return X.sel[r]; }).length; };
+    // (2.1.26, run 47, Shawn Hill 21:38: after his last text he gave the book back; the Text Blast's repaint, timed 0.4 s after Messages opened, came
+    // after he was back on My Books and drew the Text Blast into My Books' page: no New Books button, and he waited 19 minutes) the Text Blast draws
+    // itself, and shows its congratulations, only while it is the screen open
+    var here = function () { return S.view === 'book' && S.book === b; };
+    function band() {
+      var nT = 0, nU = 0; hh.forEach(function (h) { var t = false, u = false; h.L.forEach(function (p) { if (txd(p)) t = true; else if (good(p)) { t = true; u = true; } }); if (t) nT++; if (u) nU++; });
+      if (nU === 0 && X.sent > 0 && !X.cgs) { X.cgs = true; later(function () { if (here()) congrats(); }, 600); }
+      var L = [['Number of Targets', nT], ['Number Untexted', nU], ['Texted this Session', X.sent]], n = nSel();
+      return '<div class="hlband' + (X.fold ? ' fold' : '') + '"><div class="hlbtr"><img class="hllogo" alt="Red Shift" src="https://lh3.googleusercontent.com/d/1U8SzpQa3qLw91PkH130a3T6kV8My_-rc"><div class="hlbt">' + esc((m0 ? m0.name : '') + ' : Text Blast') + '</div>' +
+        '<div class="hlnav"><button type="button" data-hfold="1" aria-label="' + (X.fold ? 'Show' : 'Hide') + ' the scoreboard">' + (X.fold ? '&#9662;' : '&#9652;') + '</button><button type="button" data-nav="back" aria-label="Back" title="Back">&lsaquo;</button><button type="button" data-nav="home" aria-label="Home" title="Home">&#8962;</button></div></div>' +
+        '<div class="hlbs">' + L.map(function (x) { return '<div class="hlst"><i>' + x[0] + '</i><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+        '<div class="hltb tb"><label class="hlck"><b>Select all</b><input type="checkbox" id="pt-all"' + (X.all ? ' checked' : '') + '></label>' +
+        '<button type="button" class="hlatb" id="pt-atb"' + (n || X.run ? '' : ' disabled') + '>' + (X.run ? (X.cd > 0 ? 'Next text in ' + X.cd : 'Next Text') : 'Auto Text') + (n ? ' (' + n + ')' : '') + '</button>' + (X.run ? '<button type="button" class="hlatb stop" id="pt-atstop">Stop</button>' : '') + '</div>' +
+        '<div class="hlin"><button type="button" class="hlinb' + (X.ins ? ' up' : '') + '" data-ins="1">Volunteer Instructions</button>' +
+        (X.ins ? '<ol class="hlinx"><li>Tick the people you want to text, or turn on Select all.</li><li>Tap Auto Text. Your phone opens a text to the first person you ticked, with the message already filled in.</li>' +
+          '<li>You must tap Send in your phone\'s messages app. Red Shift cannot send the text for you.</li><li>Come back to Red Shift. The next person\'s text opens by itself. If your phone does not open it, tap Next Text.</li><li>Tap Stop to stop.</li></ol>' : '') + '</div></div>';
+    }
+    function memHtml(p) {
+      var G = { M: 'Male', F: 'Female' }[String(p.Gender || '').toUpperCase()] || p.Gender, at = [G, p.Age ? 'Age: ' + p.Age : '', p.PV !== '' && p.PV !== undefined && !isNaN(Number(p.PV)) ? 'P(v): ' + Math.round(100 * Number(p.PV)) + '%' : '', p.Type, p.chase ? 'Ballot out' : ''].filter(function (x) { return x; });
+      var ic = txd(p) ? '<div class="hlic"><span class="hltxd">&#10003; Texted</span><label class="hlop"><span>undo texted status</span><input type="checkbox" data-txundo="' + p.r + '"></label></div>'
+        : '<div class="hlic"><label class="hli tx tbk"><input type="checkbox" data-sel="' + p.r + '"' + (X.sel[p.r] ? ' checked' : '') + '>Text</label></div>';
+      return '<div class="hlm"><div class="hlmt"><div><div class="hln">' + esc(p['First Name'] + ' ' + p['Last Name']) + '</div>' + (at.length ? '<ul class="hlat">' + at.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div>' + ic + '</div></div>';
+    }
+    function cardHtml(p) {
+      var body = textBody(p), c = null; Object.keys(PHONE_CARDS).forEach(function (k) { if (body.indexOf('redshift.vote' + k) >= 0) c = PHONE_CARDS[k]; }); if (!c) return '';
+      return '<button type="button" class="hlpv"><img src="' + esc(c[2]) + '" alt=""><span class="hlpvt"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + '</span><i>redshift.vote</i></span></button>';
+    }
+    function rowHtml(h, i) {
+      var tg = h.L[0], op = X.open === i, tl = h.L.filter(function (p) { return !txd(p) && good(p); });
+      return '<div class="hlh" data-door="' + i + '"><div class="hlhn">' + esc(tg['Last Name']) + ' Household</div>' + h.L.map(memHtml).join('') +
+        (tl.length ? '<button type="button" class="hlexp' + (op ? ' up' : '') + '" data-txs="' + i + '" aria-label="' + (op ? 'Hide' : 'Show') + ' the text script">Text Script</button>' : '') + '</div>' +
+        (op ? '<div class="hlx">' + tl.map(function (p) { var w = textBody(p).replace(/^https?:\/\/\S+\n?/, ''); return '<div class="hlsx"><b>' + esc(p['First Name'] + ' ' + p['Last Name']) + '</b></div>' + cardHtml(p) + '<textarea readonly>' + esc(w) + '</textarea>'; }).join('') +
+          '<button type="button" class="hlexp up" data-txs="' + i + '" aria-label="Hide the text script">Text Script</button></div>' : '');
+    }
+    function paint() { if (!here()) return; var main = $('.rp-main'), y = main.scrollTop; main.innerHTML = '<style>' + HL_CSS + '</style><div class="hl" id="pt-card">' + band() + (hh.map(rowHtml).join('') || '<div class="hlend">Everyone in this book has been texted. Thank you!</div>') + '</div>'; main.scrollTop = y; wire(); }
+    function reband() { var B = $('.hlband'); if (B) { B.outerHTML = band(); wire(); } }
+    function cdStop() { if (X.cdt) clearInterval(X.cdt); X.cdt = null; X.cd = 0; }
+    function nextSel() { var nx = null; hh.some(function (h) { return h.L.some(function (p) { if (X.sel[p.r] && !txd(p) && good(p)) { nx = p; return true; } }); }); return nx; }
+    function sendNext() {
+      var p = nextSel(); if (!p) { X.run = false; paint(); return; }
+      askName(function () {
+        m0 = me(); delete X.sel[p.r]; T[p.r] = 's'; put('rs2_txt:' + b.handle, T); X.sent++;
+        queue('text', { book: b.handle, r: p.r, v: p.v });
+        if (!nextSel()) X.run = false;
+        S.side = { kind: 'text', p: p }; env.open('sms:' + String(p.Mobile).replace(/\D/g, '') + (env.ios ? '&body=' : '?body=') + encodeURIComponent(textBody(p)));
+        later(paint, 400);
+      });
+    }
+    TBX.back = function () { if (!(X.run && S.view !== 'home' && S.book && S.book.handle === b.handle)) return;   // back from Messages: the next one after the count down
+      cdStop(); X.cd = 3; paint(); X.cdt = setInterval(function () { if (!X.run) return cdStop(); X.cd--; var e = $('#pt-atb'); if (e) e.textContent = 'Next text in ' + X.cd; if (X.cd <= 0) { cdStop(); sendNext(); } }, 1000); };
+    function congrats() {
+      var m = $('.rp-modal'); m.hidden = false;
+      m.innerHTML = '<div class="rp-card" style="text-align:center"><div style="font-size:22px;font-weight:bold">Congratulations!</div><div>You finished this book.</div><button class="rp-btn" data-act="cg-ok">OK</button></div>';
+      m.querySelector('[data-act="cg-ok"]').onclick = function () { m.hidden = true; };
+    }
+    function wire() {
+      var C = $('#pt-card'); if (!C) return;
+      C.onclick = function (e) { var t = e.target.closest('button'); if (!t) return;
+        if (t.id === 'pt-atb') { cdStop(); X.run = true; sendNext(); return; }
+        if (t.id === 'pt-atstop') { cdStop(); X.run = false; paint(); return; }
+        if (t.hasAttribute('data-nav')) { cdStop(); X.run = false; go('books'); return; }
+        if (t.hasAttribute('data-hfold')) { X.fold = !X.fold; reband(); return; }
+        if (t.hasAttribute('data-ins')) { X.ins = !X.ins; reband(); return; }
+        if (t.hasAttribute('data-txs')) { var i = Number(t.getAttribute('data-txs')); X.open = X.open === i ? null : i; paint(); return; } };
+      C.onchange = function (e) { var c = e.target;
+        if (c.hasAttribute('data-sel')) { X.sel[c.getAttribute('data-sel')] = c.checked; if (!c.checked) X.all = false; reband(); return; }
+        if (c.id === 'pt-all') { X.all = c.checked; X.sel = {}; if (X.all) hh.forEach(function (h) { h.L.forEach(function (p) { if (!txd(p) && good(p)) X.sel[p.r] = true; }); }); paint(); return; }
+        if (c.hasAttribute('data-txundo')) { if (!c.checked) return; cdStop(); X.run = false; var p = byR[c.getAttribute('data-txundo')];
+          T[p.r] = 'u'; put('rs2_txt:' + b.handle, T); X.sent = Math.max(0, X.sent - 1); queue('text', { book: b.handle, r: p.r, v: p.v, undo: true }); paint(); } };
+    }
+    paint();
+  }
+  env.onShow(function () { if (TBX.back) TBX.back(); });
+  // (2.1.12, Rich 13 Nov 23:12: "a bot should wake up and assume the identity of a Volunteer") the app asks who is using it before anything else
+  // (2.1.15) the outbox first (nothing can be queued before it is read), then the name, the screens and the save turns
+  loadOutbox(function () { askName(function () { var q = J('rs2_ask', null); if (q) go(q.notify ? 'ordering' : 'asking', q); else go(env.start ? env.start() : 'books'); }); register(); });   // (2.1.66) env.start: the screen the landing page's tile asked for (books or form)
+  // (Rich 15:40: "when you hit the call button, and the phone rings, the script could be printed on the side ... The text book would be good as well
+  // if the text script was printed on the side ... the scripts should be flyweight pattern, but we should feature both a ballot chase and a vote red
+  // version") the script for the call or text in progress: the book's scripts are the shared sections (Script Sections) in each script's order
+  // (Script Order: script:abev Ballot Chase, script:gop Vote Red), filled with the volunteer's and the person's names; which one by the household
+  // rule (a ballot out and not back: Ballot Chase)
+  function side() { var x = S.side; if (!x || !S.book) return null; var sc = S.book.scripts || {}, L = script(x.p).filter(function (q) { return q.k === 'text'; });
+    return { kind: x.kind, which: sc.own ? 'this book\u2019s script' : x.p && x.p.chase ? 'Ballot Chase' : 'Vote Red', who: x.p ? (x.p['First Name'] || '') + ' ' + (x.p['Last Name'] || '') : '',
+      paras: L.map(function (q) { return fill(q.text, x.p); }) }; }
+  // (Rich 10 Nov 00:53 "if you have car play then you get directions to the next. you should show that as a 2 screen. the app and car play"; 11 Nov
+  // 15:46 "build a carplay view as well on the screen with the app view") what CarPlay shows while a walk book is open: every stop with its place and
+  // state, the stop the walker is going to, and how many are scored
+  function car() { var b = S.book; if (!b || b.mode !== 'walk' || S.view !== 'book') return null; var s = b.stops[S.at] || {};
+    return { kind: 'car', at: S.at, n: s.n, addr: (s.addr || '') + (s.unit ? ' ' + s.unit : ''), total: b.stops.length, done: b.stops.filter(function (x) { return stopState(x); }).length,
+      stops: b.stops.map(function (x, i) { return { n: x.n, lat: Number(x.lat) || 0, lon: Number(x.lon) || 0, st: stopState(x) || '' }; }), book: b.nickname || b.key || '' }; }
+  // left (2.1.12, the test's client tab, its In Books row): the open book's doors (a walk), households (a call) or people (a text) this phone does not
+  // show as done
+  var left = function () { var b = S.book; if (!b) return 0;
+    if (b.mode === 'text') { var T = J('rs2_txt:' + b.handle, {}), n = 0; b.stops.forEach(function (s) { s.people.forEach(function (p) { var d = String(p.Mobile || '').replace(/\D/g, '');
+      if (d.length === 10 && !/true/i.test(String(p['Mobile DNC'])) && T[p.r] !== 's' && !(p.state && p.state.texted && T[p.r] !== 'u')) n++; }); }); return n; }
+    return b.stops.filter(function (s) { return !stopState(s); }).length; };
+  return { book: function () { return S.book; }, left: left, show: function (n) { go(n); },   // (2.1.66) show: the landing page's My Books (books) and New Books (form) tiles
+    giveBack: giveBack, side: side, car: car,
+    orders: function () { return orders(); },
+    health: function () { return { level: H.level, why: H.why }; }, gets: function () { return S.gt; }, turns: function () { return { place: T.place, cap: T.cap, inflight: T.inflight }; },
+    state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, sheet: S.sheet, health: H.level }; } };
+};function RS2_LANDING() {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  // 1.0's icons and bottom-bar icons (redshift.vote/rs/app.js IC, TBI), as they are
+  var IC = { dash: '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 54h44" stroke="#0B1A4F" stroke-width="5"/><path d="M16 46V32M28 46V22" stroke="#0B1A4F" stroke-width="6"/><path d="M40 46V12" stroke="#C8102E" stroke-width="6"/><path d="M52 46V28" stroke="#0B1A4F" stroke-width="6"/></svg>',
+    mine: '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="48" rx="6" stroke="#0B1A4F" stroke-width="5"/><rect x="24" y="5" width="16" height="9" rx="3" fill="#C8102E"/><path d="M22 35l7 7 14-15" stroke="#C8102E" stroke-width="5"/></svg>',
+    'new': '<svg viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="48" rx="6" stroke="#0B1A4F" stroke-width="5"/><rect x="24" y="5" width="16" height="9" rx="3" fill="#C8102E"/><path d="M32 26v20M22 36h20" stroke="#C8102E" stroke-width="5"/></svg>' };
+  var TBI = { back: '<path d="M15 4l-8 8 8 8"/>', home: '<path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>' };
+  // the page's own storage (apart from the 2.0 phone page's, which is the same site): small keys and the phone's database
+  var get = function (k) { try { return localStorage.getItem('rs2land:' + k); } catch (e) { return null; } };
+  var set = function (k, v) { localStorage.setItem('rs2land:' + k, v); };
+  var J = function (k, d) { try { var v = get(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  var db = (function () {
+    var dbp = null, open = function () { return dbp || (dbp = new Promise(function (ok, no) { var r = indexedDB.open('rs2landing', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('kv'); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { dbp = null; no(r.error); }; })); };
+    var ls = { get: function (k) { return Promise.resolve(J('db:' + k, null)); }, put: function (k, v) { return new Promise(function (ok, no) { try { set('db:' + k, JSON.stringify(v)); ok(); } catch (e) { no(e); } }); } };
+    if (!window.indexedDB) return ls;
+    return { get: function (k) { return open().then(function (d) { return new Promise(function (ok, no) { var q = d.transaction('kv').objectStore('kv').get(k); q.onsuccess = function () { ok(q.result === undefined ? null : q.result); }; q.onerror = function () { no(q.error); }; }); }, function () { return ls.get(k); }); },
+      put: function (k, v) { return open().then(function (d) { return new Promise(function (ok, no) { var t = d.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k);
+        t.oncomplete = function () { ok(); }; t.onerror = function () { no(t.error); }; t.onabort = function () { no(t.error || new Error('write aborted')); }; }); }, function () { return ls.put(k, v); }); } };
+  })();
+  // ---------- the server: one call, APP.API.demo (each of its calls only reads) ----------
+  var demo = function (fn, a) { return new Promise(function (ok, no) { google.script.run.withSuccessHandler(ok).withFailureHandler(no).api('demo', [fn, a || []]); }); };
+  // the voters in this phone's books, by book: {handle: {mode, v: [voter rows]}}; a book given back leaves it
+  var held = function () { return J('held', {}); };
+  var hold = function (h, b) { var H = held(), v = []; b.stops.forEach(function (s) { s.people.forEach(function (p) { v.push(p.v); }); }); H[h] = { mode: b.mode, v: v }; try { set('held', JSON.stringify(H)); } catch (e) {} };
+  var unhold = function (h) { var H = held(); if (!H[h]) return; delete H[h]; try { set('held', JSON.stringify(H)); } catch (e) {} };
+  var heldOf = function (mode) { var H = held(), v = []; Object.keys(H).forEach(function (h) { if (H[h].mode === mode) Array.prototype.push.apply(v, H[h].v); }); return v; };
+  var STAT = null, statSent = false;   // the pit bar's status (STATUS.make_'s shape), from the Dashboard's numbers
+  var keepBook = function (x) { if (!x || !x.h || !x.book) return Promise.resolve(); hold(x.h, x.book); var b = x.book; delete x.book; return db.put('book:' + x.h, b).then(null, function () {}); };
+  var net = {
+    name: 'landing (writes nothing)',
+    get: function (fn, a) {
+      if (fn === 'lists') return demo('lists', []);
+      if (fn === 'books') return Promise.resolve({ ok: true, books: [] });   // My Books: the books made on this phone (kept on it)
+      if (fn === 'openBook') return db.get('book:' + a[0]).then(function (b) { return b && b.handle ? b : { ok: false, gone: true, msg: 'This book is not on this phone any more.' }; });
+      return Promise.resolve({ ok: false, msg: 'not on this page: ' + fn });
+    },
+    post: function (fn, a) {
+      if (fn === 'newbook') { var o = {}, q = (a && a[0]) || {}; Object.keys(q).forEach(function (k) { o[k] = q[k]; }); o.not = heldOf(o.mode === 'call' || o.mode === 'text' ? o.mode : 'walk');
+        return demo('newbook', [o]).then(function (r) { if (!r || !r.ok) return r; var ks = r.reqs ? Object.keys(r.reqs).map(function (k) { return r.reqs[k]; }) : [r];
+          return ks.reduce(function (p, x) { return p.then(function () { return keepBook(x); }); }, Promise.resolve()).then(function () { return r; }); }); }
+      if (fn === 'register') return Promise.resolve({ ok: true, row: 0, place: 0, cap: 200, next: 3000 });
+      if (fn === 'turn') { var t = (a && a[0]) || {}, thru = 0;
+        (t.list || []).forEach(function (x) { if (x.n > thru) thru = x.n; if (x.k === 'giveback' && x.r) unhold(x.r.book); });
+        var r = { ok: true, thru: thru, next: 5000 }; if (STAT && !statSent) { statSent = true; r.status = [STAT]; } return Promise.resolve(r); }
+      if (fn === 'leave' || fn === 'work' || fn === 'build') return Promise.resolve({ ok: true });
+      return Promise.resolve({ ok: false, msg: 'not on this page: ' + fn });
+    }
+  };
+  var DASH = null;
+  var dash = function () { return DASH ? Promise.resolve(DASH) : demo('dash', []).then(function (d) { if (d && d.ok) { DASH = d; STAT = { seq: 1, at: Date.now(), pit: d.pit, users: d.users, camps: d.camps }; } return d; }); };
+  // ---------- 1.0's frame (redshift.vote/rs/app.js fit, card, frame, tbar) ----------
+  function fit() { var vv = window.visualViewport, h = Math.round((vv && vv.height) || innerHeight || 0), S = screen.height || h; if (!h || h > S) h = (screen.availHeight || S) - 100; h = Math.max(320, h);
+    document.documentElement.style.setProperty('--H', h + 'px');
+    var fine = false; try { fine = matchMedia('(pointer:fine)').matches; } catch (e) {}
+    document.body.classList.toggle('wide', innerWidth > innerHeight && innerWidth >= 900 && fine); }
+  fit(); addEventListener('resize', fit); try { visualViewport.addEventListener('resize', fit); } catch (e) {} addEventListener('orientationchange', function () { setTimeout(fit, 250); });
+  function card(id, label, ic, sub, n) { return '<button class="card" data-go="' + esc(id) + '"><span><span class="label">' + esc(label) + '</span>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</span><span class="ic">' + IC[ic] + (n ? '<b class="bub">' + n + '</b>' : '') + '</span></button>'; }
+  function frame(inner, title) {
+    $('app').innerHTML = '<div class="top"><div class="word"><span class="r">Red</span><span class="s">shift</span></div></div>' + (title ? '<div class="ttl">' + esc(title) + '</div>' : '') + inner;
+    var t0 = Date.now(); [].forEach.call(document.querySelectorAll('#app [data-go]'), function (b) { b.onclick = function () { if (Date.now() - t0 < 700) return; show(b.getAttribute('data-go')); }; });
+  }
+  function tbar() { var t = $('tb'), b = function (k, lab, extra) { return '<button type="button" data-tb="' + k + '" aria-label="' + lab + '"' + (extra || '') + '><svg viewBox="0 0 24 24">' + TBI[k] + '</svg></button>'; };
+    t.innerHTML = b('back', 'Back', CUR !== 'home' ? '' : ' class="off"') + b('home', 'Home', ''); t.hidden = false; document.body.classList.add('tbon'); }
+  document.addEventListener('click', function (e) { var x = e.target && e.target.closest && e.target.closest('#tb [data-tb]'); if (x) show('home'); });
+  // ---------- the screens ----------
+  var CUR = 'home', APPX = null, WANT = 'books', STARTED = false;
+  var mine = function () { var g = J('rs2_gone', {}); return (J('rs2_books', []) || []).filter(function (b) { return !g[b.handle]; }).length; };
+  function phone(scr) {
+    $('app').hidden = true; $('ph').hidden = false; WANT = scr;
+    if (!APPX) {
+      var shows = []; document.addEventListener('visibilitychange', function () { if (!document.hidden) shows.forEach(function (f) { f(); }); });
+      APPX = RS2_PHONE($('ph'), { net: net, get: get, set: set, db: db,
+        storage: navigator.storage && navigator.storage.estimate ? { estimate: function () { return navigator.storage.estimate(); } } : null,
+        persist: navigator.storage && navigator.storage.persist ? function () { return navigator.storage.persist(); } : null,
+        open: function (u) { var a = document.createElement('a'); a.href = u; a.target = '_top'; document.body.appendChild(a); a.click(); a.remove(); },
+        now: function () { return Date.now(); }, onShow: function (f) { shows.push(f); }, visible: function () { return !document.hidden; }, ios: /iPhone|iPad/.test(navigator.userAgent),
+        start: function () { STARTED = true; return WANT; } });
+    } else if (STARTED) APPX.show(scr);
+  }
+  function show(id) {
+    window.scrollTo(0, 0); CUR = id; tbar();
+    if (id === 'mine') return phone('books');
+    if (id === 'new') return phone('form');
+    $('ph').hidden = true; $('app').hidden = false;
+    if (id === 'dash') {
+      frame('<div class="list"><div class="spin"></div></div>', 'Dashboard');
+      return dash().then(function (d) { if (CUR !== 'dash') return; if (!d || !d.ok) return frame('<div class="note bad">' + esc((d && d.msg) || 'The dashboard could not be read.') + '</div>', 'Dashboard'); drawDash(d); },
+        function (e) { if (CUR === 'dash') frame('<div class="note bad">' + esc(e && e.message || e) + '</div>', 'Dashboard'); });
+    }
+    CUR = 'home'; tbar();
+    frame('<div class="list">' + card('dash', 'Dashboard', 'dash') + card('mine', 'My Books', 'mine', '', mine()) + card('new', 'New Books', 'new', 'Call · Walk · Text') + '</div>');
+  }
+  // the Dashboard: 2.0's count of the 2026 record, in 1.0's tiles (.stat) and tables (table.lbt)
+  function drawDash(d) {
+    var n = function (x, k) { x = Number(x) || 0; return k ? (Math.round(x * 10) / 10).toLocaleString('en-US') : Math.round(x).toLocaleString('en-US'); }, p = d.pit || {};
+    var row = function (name, x) { return '<tr><td>' + esc(name) + '</td><td>' + n(x.doors) + '</td><td>' + n(x.con) + '</td><td>' + n(x.votes, 1) + '</td><td>' + n(x.calls) + '</td><td>' + n(x.texts) + '</td></tr>'; };
+    var head = function (first) { return '<tr><th>' + first + '</th><th>Doors</th><th>Talked to</th><th>Votes</th><th>Calls</th><th>Texts</th></tr>'; };
+    var U = (d.users || []).slice().sort(function (a, b) { return (b.doors + b.calls + b.texts) - (a.doors + a.calls + a.texts) || String(a.who).localeCompare(String(b.who)); });
+    frame('<div class="stat"><div><b>' + n(p.doors) + '</b><span>Doors</span></div><div><b>' + n(p.calls) + '</b><span>Calls</span></div><div><b>' + n(p.texts) + '</b><span>Texts</span></div><div><b>' + n(p.hours, 1) + '</b><span>Hours</span></div></div>' +
+      '<div class="note">The 2026 record, as Red Shift 2.0 counts it.</div>' +
+      ((d.camps || []).length ? '<div class="ttl lnd2h">Campaigns</div><table class="lbt">' + head('Campaign') + d.camps.map(function (c) { return row(c.camp, c); }).join('') + '</table>' : '') +
+      (U.length ? '<div class="ttl lnd2h">Volunteers</div><table class="lbt">' + head('Volunteer') + U.map(function (u) { return row(u.who, u); }).join('') + '</table>' : ''), 'Dashboard');
+  }
+  dash().then(null, function () {});   // (the pit bar's numbers ready for My Books and New Books)
+  show('home');
+  return { show: show, net: net, state: function () { return { cur: CUR, phone: APPX ? APPX.state() : null }; } };
+};window.LANDX=RS2_LANDING();</script></body></html>
