@@ -88,7 +88,6 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #pick .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(11,26,79,.25);width:min(300px,84%);text-align:center}
 #pick h2{margin:0 0 6px;font-size:19px}#pick p{margin:0 0 14px;color:var(--mute);font-size:13px}
 #pick button{display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer}
-#foot{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:11px;color:var(--mute);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 @media (max-width:620px){#bar{flex-wrap:wrap;gap:8px 10px}.word{font-size:21px}#modes{order:3;flex-basis:100%}#modes button{flex:1;padding:7px 6px;font-size:13px}#x{margin-left:auto}}
 </style>
 </head>
@@ -102,7 +101,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <div id="stage"><div id="phone"></div><div id="shield"></div>
   <div id="pick" hidden><div class="card"><h2>Watch Red Shift work</h2><p>The real volunteer app, worked by our test bot.</p>
     <button data-m="walk">Walk book</button><button data-m="call">Call book</button><button data-m="text">Text book</button></div></div></div>
-<div id="foot">Made-up people and addresses &middot; nothing is sent &middot; Red Shift 2.1.67</div>
+<!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
 // ---------- Red Shift 2.0, as installed (2.1.67): the phone app, the virtual phone, the test bot ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url) {
@@ -1133,7 +1132,7 @@ var DEMO={"books":{"walk":{"ok":true,"handle":"demo-walk","key":"demo-walk","nic
     }
   };
   // ---------- the phone, sized to the window ----------
-  function fit() { var v = $('phone').querySelector('.vp'); if (!v) return; var top = $('phone').getBoundingClientRect().top, foot = $('foot').offsetHeight;
+  function fit() { var v = $('phone').querySelector('.vp'); if (!v) return; var top = $('phone').getBoundingClientRect().top, foot = 0;
     var W = v.offsetWidth || 433, H = v.offsetHeight || 894;   // (the phone's own size, its frame included)
     var k = Math.min(1, (window.innerHeight - top - foot - 10) / H, (window.innerWidth - 16) / W); k = Math.max(0.3, k);
     v.style.transform = 'scale(' + k + ')'; $('phone').style.height = Math.ceil(H * k) + 'px'; }
