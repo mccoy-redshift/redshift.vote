@@ -83,11 +83,6 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #stage{position:relative;display:flex;justify-content:center;padding-top:8px}
 #phone{width:100%;display:flex;justify-content:center;overflow:hidden}#phone .vp{transform-origin:top center;flex:none}
 #shield{position:absolute;inset:0;z-index:2}
-#pick{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center}
-#pick[hidden]{display:none}
-#pick .card{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(11,26,79,.25);width:min(300px,84%);text-align:center}
-#pick h2{margin:0 0 6px;font-size:19px}#pick p{margin:0 0 14px;color:var(--mute);font-size:13px}
-#pick button{display:block;width:100%;margin:8px 0 0;padding:12px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer}
 @media (max-width:620px){#bar{flex-wrap:wrap;gap:8px 10px}.word{font-size:21px}#modes{order:3;flex-basis:100%}#modes button{flex:1;padding:7px 6px;font-size:13px}#x{margin-left:auto}}
 </style>
 </head>
@@ -99,8 +94,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 </header>
 <div id="say"></div>
 <div id="stage"><div id="phone"></div><div id="shield"></div>
-  <div id="pick" hidden><div class="card"><h2>Watch Red Shift work</h2><p>The real volunteer app, worked by our test bot.</p>
-    <button data-m="walk">Walk book</button><button data-m="call">Call book</button><button data-m="text">Text book</button></div></div></div>
+<!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
 // ---------- Red Shift 2.0, as installed (2.1.67): the phone app, the virtual phone, the test bot ----------
@@ -1144,7 +1138,7 @@ var DEMO={"books":{"walk":{"ok":true,"handle":"demo-walk","key":"demo-walk","nic
   // ---------- the bot ----------
   // the admin bot's part, as the demo needs it: one book of the kind picked, worked to its end
   function start(m) {
-    started = true; mode = m; $('pick').hidden = true; all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
+    started = true; mode = m; all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
     say('Starting the ' + LABEL[m] + '…');
     var asked = false, coach = function (seq, msg) {
       if (msg.kind === 'order') { if (asked) return Promise.resolve({ done: true }); asked = true; return Promise.resolve({ asks: [{ id: 1, ask: { mode: m, size: 5, campaign: 2 } }] }); }
@@ -1156,7 +1150,7 @@ var DEMO={"books":{"walk":{"ok":true,"handle":"demo-walk","key":"demo-walk","nic
         say('Done: ' + n + ' entered. Pick another book above.'); },
         function (e) { say('The demo stopped: ' + String(e && e.message || e).slice(0, 120)); });
   }
-  if (mode) start(mode); else { $('pick').hidden = false; say('Pick a book. The test bot works it on the real app.'); }
+  if (mode) start(mode); else say('Pick a book. The test bot works it on the real app.');
 })();
 </script>
 </body>
