@@ -124,7 +124,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.78): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.79): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -1087,7 +1087,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var t0 = 0;
     return gate().then(function () { t0 = Date.now(); if (o.onContact) o.onContact(m, h); return tidy(); })
       .then(function () { if (!shows(m)) return openBook(h, m); })   // (run 17's lesson) back on My Books: the book opened again, as a person would
-      .then(function () { M.pend = { m: m, h: h }; return f(); }).then(function (n) { M.tally[m] += n || 0; if (M.cur) M.cur.made += n || 0; M.pend = null; keep(); done++; if (o.counted && n) try { o.counted(m, n, M.tally); } catch (e) {}   // (2.1.78: the demo's scoreboard ticks at each contact)
+      .then(function () { M.pend = { m: m, h: h }; return f(); }).then(function (n) { M.tally[m] += n || 0; if (M.cur) M.cur.made += n || 0; M.pend = null; keep(); done++;
           var cn = Number((KW.count || {})[m]) || 0; M.hit = M.hit || {}; if (cn && M.tally[m] >= cn && !M.hit[m]) { M.hit[m] = 1; keep(); ev('m', 'reached its ' + { walk: 'door', call: 'call', text: 'text' }[m] + ' count: ' + M.tally[m] + ' of ' + cn); } if (o.timed) o.timed(m, Date.now() - t0); o.progress && o.progress({ m: m, h: h, tally: M.tally, count: KW.count }); },
         function (e) { if (e && e.stop) throw e; M.pend = null; keep(); if (o.timed) o.timed(m, Date.now() - t0); errs.push(m + ' ' + h + ': ' + (e && e.message || e)); ev('a', 'not entered: ' + m + ' in ' + h + ': ' + String(e && e.message || e).slice(0, 120)); o.progress && o.progress({ m: m, h: h, tally: M.tally, count: KW.count }, e); });
   }
@@ -1101,7 +1101,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // (the phone saves it if it had not; a save again replaces the earlier one), then counted; a text counted if the phone shows the person texted
   function resume() {
     var P = M.pend; if (!P || P.key === undefined) { M.pend = null; keep(); return Promise.resolve(); }
-    var t0 = Date.now(), add = function (n) { M.tally[P.m] += n || 0; if (M.cur) M.cur.made += n || 0; M.pend = null; keep(); if (o.counted && n) try { o.counted(P.m, n, M.tally); } catch (e) {} o.progress && o.progress({ m: P.m, h: P.h, tally: M.tally, count: KW.count }); };
+    var t0 = Date.now(), add = function (n) { M.tally[P.m] += n || 0; if (M.cur) M.cur.made += n || 0; M.pend = null; keep(); o.progress && o.progress({ m: P.m, h: P.h, tally: M.tally, count: KW.count }); };
     say('finishing what it was on');
     return openBook(P.h, P.m).then(function () {
       if (P.m === 'walk') return goStop(P.key).then(function () { return door(P.e); });
@@ -1413,7 +1413,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.78","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.79","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1456,7 +1456,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     name: 'http (the demo campaign)',
     get: function (fn, a) { return GW.get(fn, a).then(function (r) { if (fn === 'openBook' && r && r.ok && r.stops) opened(r); return r; }); },
     post: function (fn, a) { if (fn === 'turn') a = [a && a[0], RUN];
-      return GW.post(fn, a).then(function (r) { if (fn === 'turn' && r && r.cancelled) ping().catch(function () {}); if (fn === 'work' && r && r.applied) poll(1500); return r; }); }   // (2.1.78: the totals right after the worker applies a record)
+      return GW.post(fn, a).then(function (r) { if (fn === 'turn' && r && r.cancelled) ping().catch(function () {}); if (fn === 'work' && r && r.ok && r.tot) took(r.tot); return r; }); }   // (2.1.79, Rich 00:08: "server numbers which should come back on an http response": the work call that applied the phone's records answers the campaign's totals)
   };
   // ---------- what the bot enters in a book (its answer sheet), made when the book opens: a household's answers fixed by its door (the same every time) ----------
   var rng = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return function () { h = (h + 0x6D2B79F5) >>> 0; var t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -1501,8 +1501,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var k = Math.min(1, (window.innerHeight - top - 10) / H, (window.innerWidth - 16) / W); k = Math.max(0.3, k);
     v.style.transform = 'scale(' + k + ')'; $('phone').style.height = Math.ceil(H * k) + 'px'; }
   window.addEventListener('resize', fit);
-  // ---------- the thermometer: the demo campaign's votes (its Dashboard's), from the gateway every 5 s while a book is worked and 1.5 s after the worker
-  // applies a record (30 s otherwise) ----------
+  // ---------- the thermometer: the demo campaign's votes (its Dashboard's), on each work call's answer, and from dsdash every 10 s while a book is
+  // worked (30 s otherwise: the room's other demos) ----------
   var TH = { goal: 2500, v: null, shown: 0, anim: null, timer: null, s: { doors: 0, calls: 0, texts: 0 }, ss: { doors: 0, calls: 0, texts: 0 } }, SCF = ['doors', 'calls', 'texts'];
   // the scoreboard under it: the demo campaign's doors, calls and texts (its Dashboard's), counting up with the votes. Titled DEMO CAMPAIGN (Rich 22:20:
   // "not all Demos. Demo Campaign.")
@@ -1522,18 +1522,18 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
       '<circle cx="80" cy="362" r="34" fill="#C8102E" stroke="#fff" stroke-width="4"/><text class="tv" x="80" y="362" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">' + f2(val) + '</text>' +
       '<text x="80" y="378" font-size="11" text-anchor="middle" fill="#fff">votes</text><text x="80" y="414" font-size="11" text-anchor="middle" fill="#5d6170">' + (pct * 100).toFixed(2) + '% of the way</text></svg><div class="plus"></div>' + score(); }
   // the gateway's totals: the votes count up to its number (the first answer is drawn as it is)
-  // (2.1.78, Rich 23:30: "you are not tickign the door counter as you move from house to house") the scoreboard ticks at each contact this page's bot
-  // counts (o.counted): each number is the campaign's (dsdash) or, until its count has this page's contacts in it, the count when the book started
-  // plus this page's contacts. The votes are the campaign's only: the thermometer ticks as each record's score reaches it
-  var TOT = null, T0 = null, OWN = { doors: 0, calls: 0, texts: 0 };
-  function took(t) { TOT = t; TH.goal = Number(t.goal) || 2500; var to = Number(t.votes) || 0, S1 = {}; SCF.forEach(function (f) { S1[f] = Math.max(Number(t[f]) || 0, T0 ? (Number(T0[f]) || 0) + OWN[f] : 0); });
+  // (2.1.78, Rich 23:30: "you are not tickign the door counter as you move from house to house"; 2.1.79, 00:08: "server numbers which should come back on
+  // an http response") the thermometer and the scoreboard show the campaign's numbers as the server answers them: on the phone's work call, each time
+  // it applies the phone's records (door by door), and on dsdash
+  var TOT = null;
+  function took(t) { TOT = t; TH.goal = Number(t.goal) || 2500; var to = Number(t.votes) || 0, S1 = {}; SCF.forEach(function (f) { S1[f] = Number(t[f]) || 0; });
     if (TH.v === null) { TH.v = TH.shown = to; TH.s = S1; TH.ss = JSON.parse(JSON.stringify(S1)); drawT(to); return; }
     var from = TH.shown, d = to - TH.v, s0 = JSON.parse(JSON.stringify(TH.ss)); if (Math.abs(d) < 0.00005 && !SCF.some(function (f) { return S1[f] !== TH.s[f]; })) return;
     var t0 = Date.now(); TH.v = to; TH.s = S1; clearInterval(TH.anim);
     TH.anim = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / 1600), e = 1 - Math.pow(1 - k, 3); TH.shown = from + (to - from) * e; SCF.forEach(function (f) { TH.ss[f] = s0[f] + (S1[f] - s0[f]) * e; }); drawT(TH.shown); if (k >= 1) clearInterval(TH.anim); }, 40);
     var pl = $('thermo').querySelector('.plus'); if (pl && d > 0.00005) { pl.textContent = '+' + f2(d); pl.style.top = '330px'; pl.style.transition = 'none'; pl.style.opacity = '1'; pl.style.transform = 'translateY(0)';
       setTimeout(function () { pl.style.transition = ''; pl.style.opacity = '0'; pl.style.transform = 'translateY(-70px)'; }, 60); } }
-  function poll(ms) { clearTimeout(TH.timer); TH.timer = setTimeout(function () { if (document.hidden) return poll(5000); dsd(true).catch(function () {}).then(function () { poll(started ? 5000 : 30000); }); }, ms); }
+  function poll(ms) { clearTimeout(TH.timer); TH.timer = setTimeout(function () { if (document.hidden) return poll(5000); dsd(true).catch(function () {}).then(function () { poll(started ? 10000 : 30000); }); }, ms); }
   // ---------- the phone ----------
   var later = RS2_LATER();
   var ph = RS2_VPHONE($('phone'), DEMO.kw.name, net, later, null); ph.env.net = net; fit();
@@ -1571,9 +1571,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var drive = function (n) { if (!cp) return new Promise(function (ok) { setTimeout(ok, 1500); }); return Promise.race([cp.until(n), new Promise(function (ok) { setTimeout(ok, 15000); })]).then(function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }); };
     // (2.1.78, Rich 23:32: "do not goto the dashboard automatically, just let the demo user click on it if they want. mainly, we will rely on the
     // thermometer to ticku p") the book done, the page says so; the Dashboard opens only from its button
-    var counted = function (k, n) { var f = FIELD[k]; if (f) { OWN[f] += n; if (TOT) took(TOT); } };
-    ping().then(function () { return dsd(true); }).then(function (r) { T0 = r && r.tot; poll(5000);
-      return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, counted: counted, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
+    ping().then(function () { return dsd(true); }).then(function () { poll(10000);
+      return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
       .then(function (r) { var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];
         say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. The Dashboard button shows the demo campaign\u2019s numbers.'); },
         function (e) { started = false; say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); });
