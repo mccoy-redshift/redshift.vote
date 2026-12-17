@@ -78,7 +78,9 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #modes button{font:600 14px Poppins,system-ui,sans-serif;padding:8px 14px;border-radius:20px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap}
 #modes button.on{background:var(--navy);color:#fff}
 #x{width:38px;height:38px;border-radius:19px;border:0;background:#eef0f5;color:var(--navy);font-size:24px;line-height:1;cursor:pointer;flex:none}
-#say{min-height:20px;text-align:center;font-size:13px;color:var(--mute);padding:8px 14px 0}
+#say{min-height:20px;text-align:center;font-size:13px;color:var(--mute)}
+#sayrow{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 14px 0}
+#pbtn{flex:none;font:600 12px Poppins,system-ui,sans-serif;padding:3px 12px;border-radius:14px;border:2px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;white-space:nowrap}#pbtn.on{background:var(--navy);color:#fff}
 #stage{position:relative;display:flex;justify-content:center;padding-top:8px}
 #phone{width:100%;display:flex;justify-content:center;overflow:hidden}#phone .vp{transform-origin:top center;flex:none}
 #shield{position:absolute;inset:0;z-index:2}
@@ -102,6 +104,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo .score .ti{display:inline-block;white-space:nowrap;font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:2.2px;margin-right:-2.2px;padding:0 4px 6px;margin-bottom:9px;border-bottom:1px solid #fff}
 #thermo .score .nr{display:flex;justify-content:center;gap:12px}#thermo .score .n{font:400 30px/1 Anton,Impact,sans-serif}
 #thermo .score .l{font:700 8px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;margin-right:-1.6px;margin-top:5px}
+#thermo .score .pd{font:700 11px/12px Poppins,system-ui,sans-serif;color:#1e88e5;height:12px;margin-top:3px}
 #thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
 @media (max-width:620px){#bar{flex-wrap:wrap;gap:8px 10px}.word{font-size:21px}#modes{order:3;flex-basis:100%}#modes button{flex:1;padding:7px 6px;font-size:13px}#x{margin-left:auto}}
@@ -113,16 +116,16 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
   <nav id="modes"><button data-m="walk">Walk book</button><button data-m="call">Call book</button><button data-m="text">Text book</button><button class="dsh" id="dbtn">Dashboard</button></nav>
   <button id="x" aria-label="Close">&times;</button>
 </header>
-<div id="say"></div>
+<div id="sayrow"><button id="pbtn" hidden>&#10074;&#10074; Pause</button><div id="say"></div></div>
 <div id="car"><div id="carbox"></div><div class="cap">In the car: what CarPlay shows after Go</div></div>
 <div id="thermo"></div>
-<div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or skip to watch Jake.</p><div id="whobtn"></div><button id="whoskip">Skip: watch Jake</button></div></div>
+<div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or skip to watch Jake Anomy (another Anomy when Jake is already out).</p><div id="whobtn"></div><button id="whoskip">Skip</button></div></div>
 <div id="dash"><iframe id="dashf" title="Dashboard" sandbox="allow-scripts allow-popups"></iframe></div>
 <div id="stage"><div id="phone"></div><div id="shield"></div>
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.80): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.82): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -764,7 +767,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     giveBack: giveBack, side: side, car: car,
     orders: function () { return orders(); },
     health: function () { return { level: H.level, why: H.why }; }, gets: function () { return S.gt; }, turns: function () { return { place: T.place, cap: T.cap, inflight: T.inflight }; },
-    state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, sheet: S.sheet, health: H.level }; } };
+    state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, sheet: S.sheet, health: H.level,
+      pend: OB.items.reduce(function (o, x) { o[x.k] = (o[x.k] || 0) + 1; return o; }, {}) }; } };   // (2.1.82) pend: the records on the phone not yet confirmed, by kind (door, call, text, giveback)
 };function RS2_LATER() {
   var due = [], seq = 0, tick = function () { var now = Date.now(), run = due.filter(function (d) { return d.t <= now; }); due = due.filter(function (d) { return d.t > now; }); run.forEach(function (d) { try { d.f(); } catch (e) {} }); };
   // (2.1.21, run 42, Rich 17:43: "i refreshed sheshkey and he took off. just clicking the tab seemed to do nothing") Chrome froze the tab and its
@@ -896,6 +900,10 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       .then(function () { return sleep(250); }); };
   var tapQ = function (s, ms) { did('looking for ' + nice(s), 1); return until(function () { return q(s); }, ms).then(tap, function (e) { throw new Error((e && e.message || e) + ' waiting for ' + s); }); };
   var tapOS = function (s, look) { did('waiting for the phone to show ' + nice(s), 1); return until(function () { return ph.os.hidden ? null : ph.os.querySelector(s); }).catch(function (e) { throw new Error((e && e.message || e) + ' waiting for the phone screen ' + s); }).then(function (e) { return look && H() ? sleep(1600).then(function () { return e; }) : e; }).then(tap); };   // (hidden: no look before Send)
+  // (2.1.82, Rich 17 Dec 11:59: "add a pause play button to the demo") o.hold: a promise the bot waits on before each tap and each typing (the demo's
+  // Pause: the bot stops where it is, between taps; Play carries it on). The phone itself goes on (its saves still go to the server)
+  if (o.hold) { var tap0 = tap, type0 = type; tap = function (el) { if (!el) throw new Error('nothing to tap'); return o.hold().then(function () { return tap0(el); }); };
+    type = function (el, text) { return o.hold().then(function () { return type0(el, text); }); }; }
   // ---------- what the bot knows, and what it sees ----------
   // (Rich 13 Nov 23:17: "whatever the volunteer brings, the bot brings. whatever the app does, the app code does" — docs section 23) KW: what its
   // volunteer brings, from the reference (75 reference.js knows_): name; count {walk, call, text} (its 1.0 doors, calls and texts: the tab's
@@ -947,6 +955,12 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // phone's own words when New Books comes back saying why there is none. (2.1.13) A book in My Books it has not had: the one it asked for before
   // its phone was opened again, taken as a person takes it
   var LISTS = [];   // the lists New Books offers (read off its List)
+  // (2.1.81) what is left in the book on the screen: a walk book's doors not scored (its stop bar's "k of N doors scored"), a call book's households
+  // with Call still on them, a Text Blast's people with a box
+  var leftIn = function (m) { if (m === 'walk') { var p = /^(\d+) of (\d+)/.exec(txt(q('.rp-prog'))); return !!p && Number(p[1]) < Number(p[2]); }
+    if (m === 'call') return all('.rp-lst .rp-hh').some(function (x) { var c = x.querySelector('[data-cs]'); return !!c && !/\b(talk|nh|lit)\b/.test(x.className) && txt(c) === 'Call'; });
+    return all('[data-sel]').length > 0; };
+  var opened = null;   // the book ask() looked in and left open to be worked (not kept in the memory: a reloaded tab opens its book again)
   function ask(b) {
     var had = {}; (M.had || []).forEach(function (h) { had[h] = 1; });   // (every book in My Books is one this volunteer asked for; those it has had)
     var nm = { walk: 'walk', call: 'call', text: 'text' }[b.mode];
@@ -956,6 +970,13 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var fresh = function () { var n = all('[data-book]').filter(function (t) { return !had[t.getAttribute('data-book')] && kind(t) === ICON[b.mode]; })[0]; return n ? n.getAttribute('data-book') : null; };
     var mine = function (h) { M.had = (M.had || []).concat([h]); keep(); return h; };
     var waits = function () { return txt(q('[data-wait]')) || 'waiting for My Books'; };
+    // (2.1.81, Rich 17 Dec 11:26: "before you order a new book, you should see if there are any unfinished books under that name for the type
+    // selected") each book of the kind in My Books that it has not had is opened, as a person opens it to look: doors or people left, it is the book
+    // (left open for work); nothing left, it is had and the next is looked at; none: New Books. (Before 2.1.81 any such book was taken unlooked at:
+    // a finished one entered nothing)
+    var unfinished = function () { return wait(function () { return home() && q('[data-act="new"]'); }, waits).then(function () { var h = fresh(); if (!h) return null;
+      return openBook(h, b.mode).then(function () { if (leftIn(b.mode)) { opened = h; return h; } return null; }, function (e) { if (e && e.stop) throw e; return null; })
+        .then(function (x) { if (x) return x; had[h] = 1; M.had = (M.had || []).concat([h]); keep(); ev('p', 'nothing left in book ' + h); return goHome().then(unfinished); }); }); };
     // (2.1.31, Rich 15 Nov 10:47-10:48: "notification is more elegant and then the bot gets it out of its mybooks"; "4 seconds is cheap. go with
     // notification") the bot orders with Notify me (Order this book) and waits in My Books, as a person who keeps working would: the book comes
     // with a save turn. An order of its kind already being made is waited for, not ordered again; one refused shows why on its tile (dismissed, and
@@ -966,7 +987,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       return t ? { why: t.getAttribute('data-why') || txt(t), req: t.getAttribute('data-order') } : null; };
     var got = function () { return wait(function () { var w = q('.rp-why'); if (w && q('[data-act="nb-go"]')) return { why: txt(w) };
       if (!home() || !q('[data-act="new"]')) return null; return fresh() || refused(); }, waits); };
-    return goHome().then(function () { return wait(function () { return home() && q('[data-act="new"]'); }, waits); }).then(function (nb) { var h0 = fresh(); if (h0) throw { took: h0 }; if (onOrder()) throw { onOrder: 1 }; return tap(nb); })
+    return goHome().then(unfinished).then(function (h0) { if (h0) throw { took: h0 }; return goHome(); }).then(function () { return wait(function () { return home() && q('[data-act="new"]'); }, waits); })
+      .then(function (nb) { if (onOrder()) throw { onOrder: 1 }; return tap(nb); })
       .then(function () { return wait(function () { return q('[data-act="nb-go"]'); }, waits); })
       .then(function () { var nw = q('[data-nw="notify"]'); if (nw && !nw.classList.contains('on')) return tap(nw); })
       .then(function () { var c1 = q('[data-nc="1"]'); if (c1 && !c1.classList.contains('on')) return tap(c1); })
@@ -1110,7 +1132,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       .then(add, function (e) { if (e && e.stop) throw e; errs.push(P.m + ' ' + P.h + ' (after the reload): ' + (e && e.message || e)); M.pend = null; keep(); })
       .then(function () { if (o.timed) o.timed(P.m, Date.now() - t0); }); }
   function work(h, m) {
-    return openBook(h, m).then(function () {
+    var op = opened === h ? Promise.resolve() : openBook(h, m); opened = null;
+    return op.then(function () {
       if (m === 'walk') return (function next(first) {
         if (full()) return true; var st = atStop(); if (!st) throw new Error('no stop bar');
         // (the book opened again with doors already scored) the balloons show which: red to do (1.0's colours, 2.1.78); the bot goes to the lowest
@@ -1414,7 +1437,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.80","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.82","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1433,11 +1456,16 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   var KEEP = {}; try { KEEP = JSON.parse(localStorage.getItem('rs_demo') || '{}') || {}; } catch (e) { KEEP = {}; }
   var keep = function () { try { localStorage.setItem('rs_demo', JSON.stringify(KEEP)); } catch (e) {} };
   if (KEEP.name && KEEP.key) { DEMO.kw.name = String(KEEP.name).slice(0, 40); DEMO.kw.key = String(KEEP.key).slice(0, 60); }
+  // (2.1.81, Rich 17 Dec 11:25: "if Jake is already walking, then the next anonomous visitory should get a new first name") a visitor who skipped
+  // sign-in gets the name the gateway hands out (anon: Jake Anomy, or another first name when another visitor holds Jake), asked for with this
+  // browser's own random mark, before the phone is made; held while a book is worked (asked again every minute) and let go when it is done
+  if (!KEEP.tok) { KEEP.tok = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); keep(); }
+  var anonV = function () { return !KEEP.name && !!KEEP.skip; }, CLAIMED = false;
   // the close button: back to the pit stop (its pop-up), or to redshift.vote
   var shut = function () { if (window.parent !== window) { try { window.parent.postMessage({ rs: 'demo-close' }, '*'); } catch (e) {} } else location.href = '/'; };
   $('x').onclick = shut; addEventListener('keydown', function (e) { if (e.key === 'Escape' && window.parent !== window) shut(); });
   // a book picked: the first one starts here; another restarts the page clean (the app's timers belong to one run)
-  var go = function (m) { if (!started) { dash(false); return start(m); } location.replace(location.pathname + '?m=' + m); };
+  var go = function (m) { if (!started && (!anonV() || CLAIMED)) { dash(false); return start(m); } location.replace(location.pathname + '?m=' + m); };
   all('[data-m]').forEach(function (b) { b.onclick = function () { var m = b.getAttribute('data-m'); if (!KEEP.name && !KEEP.skip) return who(m); go(m); }; });
   // who is volunteering: a Google sign-in (redshift.vote's own client, as the pit stop's); Skip keeps Jake
   var hex = function (s) { if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); });
@@ -1495,7 +1523,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     if (on && room >= 260) { c.className = 'on side'; cb.style.width = Math.min(560, room) + 'px'; c.style.width = Math.min(560, room) + 'px'; c.style.top = Math.round($('bar').getBoundingClientRect().bottom + 12) + 'px'; }
     else if (on) { c.className = 'on top'; var cw = Math.min(window.innerWidth - 32, 420, (window.innerHeight - top0) * 0.42 / 0.6); cb.style.width = cw + 'px'; c.style.width = cw + 'px'; }
     var th = $('thermo'), lroom = (window.innerWidth - W * k0) / 2 - 32;
-    var tt = Math.round($('bar').getBoundingClientRect().bottom + 12), tw = Math.min(190, lroom, (window.innerHeight - tt - 16 - 116) * 160 / 420);   // (the scoreboard, 116 px with its margin, under the thermometer: the two fit the window's height)
+    var tt = Math.round($('bar').getBoundingClientRect().bottom + 12), tw = Math.min(190, lroom, (window.innerHeight - tt - 16 - 131) * 160 / 420);   // (the scoreboard, 131 px with its margin and its line of records on the phone (2.1.82), under the thermometer: the two fit the window's height)
     if (tw >= 120) { th.className = ''; th.style.top = tt + 'px'; th.style.width = tw + 'px'; } else { th.className = 'slim'; th.style.top = ''; th.style.width = ''; }
     drawT(TH.shown);
     var top = $('phone').getBoundingClientRect().top;
@@ -1507,7 +1535,12 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   var TH = { goal: 2500, v: null, shown: 0, anim: null, timer: null, s: { doors: 0, calls: 0, texts: 0 }, ss: { doors: 0, calls: 0, texts: 0 } }, SCF = ['doors', 'calls', 'texts'];
   // the scoreboard under it: the demo campaign's doors, calls and texts (its Dashboard's), counting up with the votes. Titled DEMO CAMPAIGN (Rich 22:20:
   // "not all Demos. Demo Campaign.")
-  var score = function () { return '<div class="score"><div class="ti">DEMO CAMPAIGN</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div></div>'; }).join('') + '</div></div>'; };
+  // (2.1.82, Rich 17 Dec 12:01: "eye candy by the thermometer that shows # of pending....so that we get immediate feedback and then once the status
+  // comes back, we clear those out") under each number, in 1.0's blue for a record on the phone not yet written (Rich 20 Oct: "turn the baloon blue
+  // while memoto is is on phone"), this phone's records the server has not confirmed yet (the phone's outbox, app.state().pend): +N, gone as they are
+  var PD = { doors: 0, calls: 0, texts: 0 }, PK = { doors: 'door', calls: 'call', texts: 'text' };
+  var score = function () { return '<div class="score"><div class="ti">DEMO CAMPAIGN</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div><div class="pd">' + (PD[f] ? '+' + PD[f] : '') + '</div></div>'; }).join('') + '</div></div>'; };
+  setInterval(function () { var p = {}; try { p = app ? app.state().pend || {} : {}; } catch (e) {} var ch = false; SCF.forEach(function (f) { var n = Number(p[PK[f]]) || 0; if (n !== PD[f]) { PD[f] = n; ch = true; } }); if (ch && TH.v !== null) drawT(TH.shown); }, 300);
   var f2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function drawT(val) { var el = $('thermo'); if (!el) return; if (TH.v === null) { el.innerHTML = ''; return; } var pct = Math.max(0, Math.min(1, val / TH.goal)), g = TH.goal.toLocaleString('en-US');
     if (/\bslim\b/.test(el.className)) { el.innerHTML = '<svg viewBox="0 0 440 58"><text x="0" y="16" font-size="14" font-weight="700" fill="#0B1A4F">Demo campaign</text><text x="440" y="16" font-size="13" text-anchor="end" fill="#5d6170">Votes to Win ' + g + '</text>' +
@@ -1537,10 +1570,13 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   function poll(ms) { clearTimeout(TH.timer); TH.timer = setTimeout(function () { if (document.hidden) return poll(5000); dsd(true).catch(function () {}).then(function () { poll(started ? 10000 : 30000); }); }, ms); }
   // ---------- the phone ----------
   var later = RS2_LATER();
-  var ph = RS2_VPHONE($('phone'), DEMO.kw.name, net, later, null); ph.env.net = net; fit();
-  // (2.1.68, Rich 15 Dec 21:21: "yes") the bot's person handed to its phone, as a Google sign-in hands a person's
-  ph.env.set('rs2_me', JSON.stringify({ name: DEMO.kw.name, key: DEMO.kw.key }));
-  var app = RS2_PHONE(ph.app, ph.env);
+  var ph = null, app = null;
+  function mk() { ph = RS2_VPHONE($('phone'), DEMO.kw.name, net, later, null); ph.env.net = net; fit();
+    // (2.1.68, Rich 15 Dec 21:21: "yes") the bot's person handed to its phone, as a Google sign-in hands a person's
+    ph.env.set('rs2_me', JSON.stringify({ name: DEMO.kw.name, key: DEMO.kw.key }));
+    app = RS2_PHONE(ph.app, ph.env); }
+  var claim = function (n) { return GW.get('anon', [KEEP.tok]).then(function (r) { if (r && r.busy && (n || 0) < 3) return new Promise(function (ok) { setTimeout(ok, 1000); }).then(function () { return claim((n || 0) + 1); });
+    if (!r || !r.ok || !r.name) throw new Error((r && r.msg) || 'no answer'); DEMO.kw.name = r.name; DEMO.kw.key = r.key; CLAIMED = true; }); };
   // ---------- the car's screen (2.1.73): the phone's car() on the shared CarPlay drawing; the roads, and the way between stops, the demo's (roads.json) ----------
   var RD = null, cp = null;
   var roads = function () { return fetch('roads.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) { RD = DEMO_ROADS(j); car(); }); };
@@ -1550,7 +1586,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var pts = BOOK.stops.map(function (s) { return [s.lat, s.lon]; }); if (st) pts.push([st.a / 1e5, st.b / 1e5]);
     cp = RS2_CARPLAY($('carbox'), { roads: RD.near(pts, 1200), route: function (f, t) { var k = f + '>' + t; if (!(k in memo)) memo[k] = RD.route(f < 0 ? st : S[f], S[t]); return memo[k]; }, now: function () { return ph.env.now(); } });
     $('car').className = 'on'; fit(); }
-  setInterval(function () { if (cp && mode === 'walk') try { cp.show(app.car()); } catch (e) {} }, 200);
+  setInterval(function () { if (cp && app && mode === 'walk') try { cp.show(app.car()); } catch (e) {} }, 200);
   // ---------- the bot ----------
   // the admin bot's part, as the demo needs it: one book of the kind picked. A walk book of 5 doors from the demo's townships in turn (Lake first,
   // Sawyer's, where Rich's 2.1.73 walk book was: houses on a few streets, to drive to and walk between; the next township when one has no voters
@@ -1568,18 +1604,28 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
       if (msg.kind === 'start') return Promise.resolve({ limit: m === 'call' ? 5 : 99 });
       return Promise.resolve({});
     };
+    // (2.1.82, Rich 17 Dec 11:59: "add a pause play button to the demo") Pause stops the bot where it is (between taps: o.hold); Play carries it on.
+    // The phone keeps sending what it has; the button shows while a book is worked
+    var PAUSED = false, pb = $('pbtn'), pset = function (p) { PAUSED = p; pb.innerHTML = p ? '&#9654; Play' : '&#10074;&#10074; Pause'; pb.classList.toggle('on', p); };
+    var waitPlay = function () { return new Promise(function (ok) { (function w() { if (!PAUSED) return ok(); setTimeout(w, 200); })(); }); };
+    pb.onclick = function () { pset(!PAUSED); }; pset(false); pb.hidden = false; fit();   // (beside the bot's line of what it is doing, at every width)
     // drive: the bot stays on the maps app until the car's screen has it there (at most 15 s)
     var drive = function (n) { if (!cp) return new Promise(function (ok) { setTimeout(ok, 1500); }); return Promise.race([cp.until(n), new Promise(function (ok) { setTimeout(ok, 15000); })]).then(function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }); };
     // (2.1.78, Rich 23:32: "do not goto the dashboard automatically, just let the demo user click on it if they want. mainly, we will rely on the
     // thermometer to ticku p") the book done, the page says so; the Dashboard opens only from its button
+    var hold = CLAIMED ? setInterval(function () { GW.get('anon', [KEEP.tok]).catch(function () {}); }, 60000) : null,
+      // (the name is let go once the phone's records are all with the server, so the next visitor given it finds the book as worked)
+      letgo = function () { if (!hold) return; clearInterval(hold); hold = null; var t0 = Date.now();
+        (function w() { var n = 0; try { n = app.state().outbox; } catch (e) {} if (n && Date.now() - t0 < 120000) return setTimeout(w, 1000); GW.get('anon', [KEEP.tok, 1]).catch(function () {}); })(); };
     ping().then(function () { return dsd(true); }).then(function () { poll(10000);
-      return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
-      .then(function (r) { var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];
+      return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, hold: waitPlay, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
+      .then(function (r) { letgo(); pset(false); pb.hidden = true; fit(); var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];
         say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. The Dashboard button shows the demo campaign\u2019s numbers.'); },
-        function (e) { started = false; say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); });
+        function (e) { letgo(); pset(false); pb.hidden = true; fit(); started = false; say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); });
   }
   ping().catch(function () {}); dsd(true).catch(function () {}).then(function () { poll(30000); });
-  if (mode && (KEEP.name || KEEP.skip)) start(mode); else if (mode) who(mode); else say('Pick a book. The test bot works it on the real app.');
+  if (mode && anonV()) claim().then(function () { mk(); start(mode); }, function () { mk(); say('The demo campaign is not answering right now. Please try again in a minute.'); });
+  else { mk(); if (mode && KEEP.name) start(mode); else if (mode) who(mode); else say('Pick a book. The test bot works it on the real app.'); }
 })();
 </script>
 </body>
