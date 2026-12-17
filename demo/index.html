@@ -1770,7 +1770,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   // kind, and the size and then the bot takes over") after the first book the top row is 1.0's Home (Rich 14 Dec: "dashboard, my books, and new
   // books"): Dashboard, My Books (the phone's My Books), New Books (the phone's New Books, the visitor's to tap: the kind, the size, Get this book);
   // the visitor's book is then the bot's, worked to its end
-  var TL = {}, BUSY = false;
+  var BUSY = false;
   function runBot(m, coach) {
     BUSY = true; mode = m; homeRow(false); if (m === 'walk') roads().catch(function () {});
     // (2.1.82, Rich 17 Dec 11:59: "add a pause play button to the demo") Pause stops the bot where it is (between taps: o.hold); Play carries it on.
@@ -1784,7 +1784,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     // thermometer to ticku p") the book done, the page says so; the Dashboard opens only from its button
     ping().then(function () { return mathStart(); }).then(function () { return dsd(true); }).then(function () { poll(10000);
       return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, hold: waitPlay, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
-      .then(function (r) { pset(false); pb.hidden = true; BUSY = false; var t = r.tally || {}, n = (t[m] || 0) - (TL[m] || 0), f = FIELD[m]; TL = JSON.parse(JSON.stringify(t));
+      .then(function (r) { pset(false); pb.hidden = true; BUSY = false; var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];   // (each run of the bot counts from 0: 2.1.84 took the last run's count off, so a second book of the same kind came out short)
         say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. New Books keeps you going; My Books has your books; the Dashboard has the demo campaign\u2019s numbers.'); homeRow(true); fit(); },
         function (e) { pset(false); pb.hidden = true; BUSY = false; fit(); say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); homeRow(true); });
   }
