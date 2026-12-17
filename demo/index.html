@@ -105,8 +105,8 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo .score .ti{display:inline-block;white-space:nowrap;font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:2.2px;margin-right:-2.2px;padding:0 4px 6px;margin-bottom:9px;border-bottom:1px solid #fff}
 #thermo .score .nr{display:flex;justify-content:center;gap:12px}#thermo .score .n{font:400 30px/1 Anton,Impact,sans-serif}
 #thermo .score .l{font:700 8px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;margin-right:-1.6px;margin-top:5px}
-#math{display:none;box-sizing:border-box;background:#fff;border:1px solid #dfe2ea;border-radius:12px;padding:10px 12px;font-size:12px;color:#1d1d1f}#math.on{display:block}#math.side{position:absolute;right:16px;z-index:3;overflow:auto}#math.slim{max-width:440px;margin:8px auto 0}
-#math .mh{font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;color:var(--navy);margin-bottom:8px}#math .ev{border-top:1px solid #eef0f4;padding:7px 0}#math .ev:first-of-type{border-top:0}#math .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}#math .eh span{color:var(--red);white-space:nowrap}#math .pq,#math .eh span.pq{color:#1e88e5}#math .ln{color:#3b3f4a;margin-top:3px;line-height:1.35}#math .ln b{font-weight:600;color:#1d1d1f}#math.slim .ev:not(:first-of-type){display:none}
+#math{display:none;box-sizing:border-box;background:#fff;border:1px solid #dfe2ea;border-radius:12px;padding:8px 10px;font-size:10px;color:#1d1d1f}#math.on{display:block}#math.side{position:absolute;right:16px;z-index:3;overflow:auto}#math.slim{max-width:440px;margin:8px auto 0}
+#math .mh{font:700 9px/1 Poppins,system-ui,sans-serif;letter-spacing:1.4px;color:var(--navy);margin-bottom:6px}#math .ev{border-top:1px solid #eef0f4;padding:5px 0}#math .ev:first-of-type{border-top:0}#math .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}#math .eh span{color:var(--red);white-space:nowrap}#math .pq,#math .eh span.pq{color:#1e88e5}#math .ln{color:#3b3f4a;margin-top:2px;line-height:1.3}#math .ln b{font-weight:600;color:#1d1d1f}#math.slim .ev:not(:first-of-type){display:none}
 #thermo .score .pd{font:700 11px/12px Poppins,system-ui,sans-serif;color:#1e88e5;height:12px;margin-top:3px}
 #thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
@@ -135,7 +135,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
   <button id="x" aria-label="Close">&times;</button>
 </header>
 <div id="sayrow"><button id="pbtn" hidden>&#10074;&#10074; Pause</button><div id="say"></div></div>
-<div id="car"><div id="carbox"></div><div class="cap">In the car: what CarPlay shows after Go</div></div>
+<div id="car"><div id="carbox"></div><div class="cap">CarPlay</div><!-- (2.1.87, Rich 17 Dec 15:57: "drop the note that says in the car and just label it as carplay") --></div>
 <div id="thermo"></div>
 <div id="math"><div class="mh">THE MATH: VOTES GAINED</div><div id="mlist"></div></div>
 <div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or skip to watch Jake Anomy (another Anomy when Jake is already out).</p><div id="whobtn"></div><button id="whoskip">Skip</button></div></div>
@@ -144,7 +144,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.86): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.87): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -575,6 +575,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var r = Math.PI / 180, x = (lo1 - lo0) * r * Math.cos((la0 + la1) / 2 * r), y = (la1 - la0) * r; return Math.sqrt(x * x + y * y) * 6371000 <= 322 ? 'walk' : 'drive'; }
   // (2.1.78) the maps app Go opens: the ☰ menu's, else Apple Maps on an iPhone, iPad or Mac and Google Maps on anything else
   function mapsApp() { var v = env.get('rs2_maps'); if (v === 'apple' || v === 'google') return v; return env.ios || (typeof navigator !== 'undefined' && /Macintosh/.test(navigator.userAgent || '')) ? 'apple' : 'google'; }
+  // (1.0's nextUndone, 34 qrwalk.js) the first stop from i on that is not done, else i
+  function nextTodo(i) { var B = S.book.stops; for (var k = i; k < B.length; k++) if (!stopState(B[k])) return k; return i; }
   function stopBar() {
     var b = S.book, s = b.stops[S.at], done = b.stops.filter(function (x) { return stopState(x); }).length;
     $('.rp-stop').innerHTML = '<div class="rp-sn"><button class="rp-arrow" data-act="prev">&#9664;</button><span><b>Stop ' + s.n + ' of ' + b.stops.length + '</b><small>' + esc(s.addr) + (s.unit ? ' ' + esc(s.unit) : '') + '</small></span>' +
@@ -589,9 +591,12 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     // opens with dirflg=w or d, Google Maps with travelmode=walking or driving. (2.1.72-2.1.77: a card at every Go, Google Maps and Apple Maps
     // buttons; 2.1.74 read Rich's "map type" as walking or driving.) The stop Go was tapped for, the one before it and the mode are kept (S.go) for
     // what the car's screen shows (car(), 86 carplay.js): CarPlay shows the maps app, and the maps app gets a stop only from this tap
-    var at = S.at;
+    // (Rich 17 Dec 16:00: "the sequence should be door score, back to map, go. that's it. that is how 1.0 worked"; 1.0's Go, Rich 10 Oct: "Go opens
+    // the chosen maps app at the next door not done, from this one on", 34 qrwalk.js pick) Go goes to the next door not done from the stop in the bar
+    // on (this one when it is not done), and the bar moves there
     $('[data-act="go"]').onclick = function () {
-      var q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), gm = goMode(b, at), dest = s.lat ? s.lat + ',' + s.lon : q;
+      var t = nextTodo(S.at); if (t !== S.at) { S.at = t; stopBar(); paintPins(); }
+      var at = S.at, s = b.stops[at], q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), gm = goMode(b, at), dest = s.lat ? s.lat + ',' + s.lon : q;
       S.go = { h: b.handle, i: at, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: gm, at: env.ms() };
       env.open(mapsApp() === 'apple' ? 'https://maps.apple.com/?daddr=' + dest + '&dirflg=' + (gm === 'walk' ? 'w' : 'd') : 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=' + (gm === 'walk' ? 'walking' : 'driving'));
     };
@@ -634,7 +639,9 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       sh.hidden = true; S.sheet = null; go();
     };
     var redraw = function () { a.dirty = 1; keepAns(); sheet(i, call); };
-    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { stopBar(); paintPins(); walkDone(b); } else list(b.mode); }); };
+    // (Rich 17 Dec 16:00: "door score, back to map, go"; 1.0's closeSheet, Rich 10 Oct, Auto) Back to Map after a door is done puts the next door not
+    // done in the stop bar, so Go goes there with no ▶
+    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { if (stopState(b.stops[S.at])) S.at = nextTodo(S.at); stopBar(); paintPins(); walkDone(b); } else list(b.mode); }); };
     if (!call) {
       sh.querySelector('[data-act="sprev"]').onclick = function () { if (i > 0) leave(function () { S.at = i - 1; stopBar(); paintPins(); sheet(i - 1, false); }); };
       sh.querySelector('[data-act="snext"]').onclick = function () { if (i < b.stops.length - 1) leave(function () { S.at = i + 1; stopBar(); paintPins(); sheet(i + 1, false); }); };
@@ -860,6 +867,9 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     visible: function () { return !hidden; },
     ios: true,
     open: function (u) {
+      // (Rich 17 Dec 16:00: "we should not goback to this screen after door scoor or go") with the car's screen on (PH.car, the demo's CarPlay), a maps
+      // link goes to the car: CarPlay shows the way and the phone stays in Red Shift, on its map
+      if (PH.car && !/^(tel|sms):/.test(u)) { log.push(u); try { PH.car(u); } catch (e) {} return; }
       hidden = true; os.hidden = false; log.push(u);
       if (/^tel:/.test(u)) {
         var n = u.slice(4).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
@@ -895,7 +905,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   };
   tick();
   // quick: set by the client tab — true while nobody is watching this phone (the Messages screen then returns at once)
-  var PH = { env: env, app: box.querySelector('.vp-app'), os: os, setClock: function (t) { clock = t; tick(); }, store: store, log: log, quick: null,
+  // car: set by a page with a car's screen (the demo's CarPlay): maps links go to it (open)
+  var PH = { env: env, app: box.querySelector('.vp-app'), os: os, setClock: function (t) { clock = t; tick(); }, store: store, log: log, quick: null, car: null,
     failWrites: function (n) { dbFail = n; }, setQuota: function (q) { quota = q; } };   // (2.1.15) test hooks: refused writes, a small phone
   return PH;
 };function RS2_UNTIL(later, now) { now = now || function () { return Date.now(); };
@@ -1106,12 +1117,14 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // Hidden, it does not (nothing to see; the hidden runs' taps and loads stay as they were)
   function drive(n) {
     if (!H() || !q('[data-act="go"]')) return Promise.resolve();
-    var st = atStop(), how = '';
+    var st = atStop(), how = '', L0 = (ph.log || []).length;
     // (2.1.78) Go opens the maps app at once (no card); walking or driving read off the maps link it opened (dirflg=w / travelmode=walking)
-    return tapQ('[data-act="go"]').then(function () { return until(function () { return ph.os.hidden ? null : ph.os.querySelector('[data-os="back"]'); }); })
-      .then(function () { how = /dirflg=w|travelmode=walking/.test(txt(ph.os.querySelector('small')) || '') ? 'walking' : 'driving'; })
+    // (Rich 17 Dec 16:00) with the car's screen on (ph.car) the link goes to the car and the phone stays on its map: no maps app to come back from;
+    // the stop is the one Go went to (the bar moves there: 1.0's Go)
+    return tapQ('[data-act="go"]').then(function () { return until(function () { return ph.car ? ((ph.log || []).length > L0 ? 1 : null) : ph.os.hidden ? null : ph.os.querySelector('[data-os="back"]'); }); })
+      .then(function () { how = /dirflg=w|travelmode=walking/.test((ph.car ? ph.log[ph.log.length - 1] : txt(ph.os.querySelector('small'))) || '') ? 'walking' : 'driving'; st = atStop() || st; n = st && st.n || n; })
       .then(function () { say(how + ' to stop ' + n); ev('p', how + ' to stop ' + n); return o.drive ? o.drive(n, how) : sleep(1500); })
-      .then(function () { return tapOS('[data-os="back"]'); }).then(function () { say('at stop ' + n + (st && st.addr ? ', ' + st.addr : '')); });
+      .then(function () { return ph.car ? null : tapOS('[data-os="back"]'); }).then(function () { say('at stop ' + n + (st && st.addr ? ', ' + st.addr : '')); });
   }
   // a walk door: Door Score, what the sheet says (no one home as it says; else the people talked to and their answers; a door the sheet has nothing
   // for: No Lit Drop), Back to Map. -> doors counted (1)
@@ -1192,7 +1205,12 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
         // numbered red balloon with ◀ ▶ (2.1.80: no address list); none red: the book is done
         return (first && !/^0 of/.test(txt(q('.rp-prog'))) ? (function () { var ns = all('.rp-pin.todo, .rp-g.todo').map(function (x) { return Number(txt(x)); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
           return ns.length ? goStop(ns[0]) : 'end'; })() : Promise.resolve())
-          .then(function (x) { if (x === 'end') return false; var n = atStop().n; return contact(m, h, function () { return goStop(n).then(function () { return drive(n); }).then(function () { return door(); }); }).then(function () { var a = atStop(); if (!a || a.n >= a.of) return false; return tapQ('[data-act="next"]').then(function () { return next(false); }); }); }); })(true);
+          // (Rich 17 Dec 16:00: "the sequence should be door score, back to map, go. that's it. that is how 1.0 worked") after a door, Back to Map has put
+          // the next door not done in the stop bar (86 phone.js, 1.0's): the bot goes on with Go there, no ▶; no red balloon left: the book is done.
+          // (A bar left on a door already done: the next red balloon with ◀ ▶, as for a book opened again)
+          .then(function (x) { if (x === 'end') return false; var n = atStop().n; return contact(m, h, function () { return goStop(n).then(function () { return drive(n); }).then(function () { return door(); }); }).then(function () {
+            var ns = all('.rp-pin.todo, .rp-g.todo').map(function (x) { return Number(txt(x)); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; }); if (!ns.length) return false;
+            var a = atStop(); return (a && ns.indexOf(a.n) >= 0 ? Promise.resolve() : goStop(ns.filter(function (v) { return v > n; })[0] || ns[0])).then(function () { return next(false); }); }); }); })(true);
       // (a person with one call left to make does not start on a household where two will talk: the bot leaves a household whose answers would take it
       // past its count, and looks further down the list)
       if (m === 'call') { var skip = [];
@@ -1567,7 +1585,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.86","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.87","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1649,20 +1667,25 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     if (o.o === 'Not Home - lit') return nm + ', lit drop: lift ' + f4(lit) + ' &times; (1 &minus; P(v) ' + f4(o.pv) + ') = ' + f4(o.tg);
     return nm + ', ' + esc(o.o.toLowerCase()) + ': 0'; }
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  // (2.1.85, Rich 17 Dec 14:03: "the stop 1 stats were late showing up") a record on the phone shows at once, in 1.0's blue for "on the phone", until
+  // (2.1.85, Rich 17 Dec 14:03: "the stop 1 stats were late showing up") a record on the phone shows at once, in 1.0's blue, marked pending (Rich 15:57:
+  // "change 'on the phone' to 'pending'"), until
   // the server's numbers for it come back (the phone's outbox: app.state().items)
   // (a record stays shown as on its way from when the phone has it until the server's numbers for it come back: it leaves the phone's outbox when the
   // server has it in its pipe, seconds before the numbers)
   ML.wait = {}; ML.wo = [];
+  // (2.1.87, Rich 17 Dec 15:56: "now you put all the math feed up from before. i think the feed should start over and make the font smaller...it is so
+  // big it domnates") each book the bot starts, the feed starts over (mathStart), and it shows only the records this page's phone made in it (ML.mine:
+  // each record as it went into the phone's outbox): the name's records from before (another visit, an earlier book) are not shown
+  ML.mine = {};
   function pendEv() { var it = []; try { it = app ? app.state().items || [] : []; } catch (e) {}
     it.forEach(function (x) { if (x.k !== 'door' && x.k !== 'call' && x.k !== 'text') return; var bi = Number((/^b(\d+)\./.exec(x.book || '') || [])[1]) || 0;
       var k = x.k === 'text' ? 't|' + bi + '|' + x.v : (x.k === 'door' ? 'D' : 'C') + '|' + bi + '|' + x.stop; if (ML.wait[k] || ML.ev[k]) return;
       var a = ML.addr[bi + '#' + x.stop] || '', h = x.k === 'text' ? 'Text' + (ML.names[x.v] ? ' to ' + ML.names[x.v] : '') : (x.k === 'call' ? 'Call' : 'Stop ' + x.stop) + (a ? ' \u00b7 ' + a : '');
-      ML.wait[k] = { k: k, h: h, t: Date.now() }; ML.wo.unshift(k); });
+      ML.wait[k] = { k: k, h: h, t: Date.now() }; ML.wo.unshift(k); ML.mine[k] = 1; });
     ML.wo = ML.wo.filter(function (k) { var w = ML.wait[k]; if (ML.ev[k] || Date.now() - w.t > 180000) { delete ML.wait[k]; return false; } return true; });
     return ML.wo.map(function (k) { return ML.wait[k]; }); }
   function mathShow() { var M = $('math'), P = started ? pendEv() : []; ML.ps = P.map(function (e) { return e.k; }).join(','); if (!ML.order.length && !P.length) { M.className = ''; return; }
-    $('mlist').innerHTML = P.map(function (e) { return '<div class="ev"><div class="eh">' + esc(e.h) + '<span class="pq">on the phone</span></div><div class="ln pq">Sent to the server; its numbers come back in a few seconds.</div></div>'; }).join('') + ML.order.slice(0, 40).map(function (k) { var e = ML.ev[k], t = e.rows.reduce(function (n, o) { return n + (o.m === 'Text' ? (o.tc ? Number(o.tc.c) : 0) : Number(o.tg) || 0); }, 0);
+    $('mlist').innerHTML = P.map(function (e) { return '<div class="ev"><div class="eh">' + esc(e.h) + '<span class="pq">pending</span></div><div class="ln pq">Sent to the server; its numbers come back in a few seconds.</div></div>'; }).join('') + ML.order.slice(0, 40).map(function (k) { var e = ML.ev[k], t = e.rows.reduce(function (n, o) { return n + (o.m === 'Text' ? (o.tc ? Number(o.tc.c) : 0) : Number(o.tg) || 0); }, 0);
       return '<div class="ev"><div class="eh">' + esc(e.h) + '<span>+' + f4(t) + ' votes</span></div>' + e.rows.map(function (o) { return '<div class="ln">' + mathLine(o, e.lit) + '</div>'; }).join('') + '</div>'; }).join('');
     var was = M.className; M.className = 'on ' + (was.indexOf('side') >= 0 ? 'side' : was.indexOf('slim') >= 0 ? 'slim' : ''); fit(); }
   // (one ask at a time; an ask with no answer in 20 s no longer holds the next back)
@@ -1670,12 +1693,12 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     GW.get('math', [DEMO.kw.key, ML.last === null ? 0 : ML.last]).then(function (r) { ML.busy = false; if (!r || !r.ok) return;
       if (ML.last === null) { ML.last = Math.max(ML.l0 || 0, 0); }   // (the first answer: only this visit's records from here on)
       r.rows.filter(function (o) { return o.r > ML.last && o.u !== 'replaced'; }).forEach(function (o) {
-        var k = o.m === 'Text' ? 't|' + o.b + '|' + o.v : o.m.charAt(0) + '|' + o.b + '|' + o.d, e = ML.ev[k];
+        var k = o.m === 'Text' ? 't|' + o.b + '|' + o.v : o.m.charAt(0) + '|' + o.b + '|' + o.d, e = ML.ev[k]; if (!ML.mine[k]) return;
         if (!e) { var a = ML.addr[o.b + '#' + o.d] || ''; e = ML.ev[k] = { h: o.m === 'Text' ? 'Text' + (ML.names[o.v] ? ' to ' + ML.names[o.v] : '') : (o.m === 'Call' ? 'Call' : 'Stop ' + o.d) + (a ? ' \u00b7 ' + a : ''), rows: [], lit: r.lit && r.lit[o.c] }; ML.order.unshift(k); }
         e.rows = e.rows.filter(function (x) { return x.v !== o.v; }).concat([o]); });
       ML.last = Math.max(ML.last, r.rows.reduce(function (n, o) { return Math.max(n, o.r); }, 0)); mathShow(); }, function () { ML.busy = false; }); }
   // where this visit's records start: the newest row when its book is asked for
-  function mathStart() { return GW.get('math', [DEMO.kw.key, 1e12]).then(function (r) { ML.l0 = r && r.ok ? Number(r.last) || 0 : 0; ML.last = ML.l0; }, function () { ML.last = 0; }); }
+  function mathStart() { ML.ev = {}; ML.order = []; ML.wait = {}; ML.wo = []; ML.mine = {}; mathShow(); return GW.get('math', [DEMO.kw.key, 1e12]).then(function (r) { ML.l0 = r && r.ok ? Number(r.last) || 0 : 0; ML.last = ML.l0; }, function () { ML.last = 0; }); }
   function dash(on) { var d = $('dash'), f = $('dashf'); d.className = on ? 'on' : ''; $('stage').style.display = on ? 'none' : ''; $('car').style.display = on ? 'none' : ''; $('thermo').style.display = on ? 'none' : ''; $('dbtn').classList.toggle('on', !!on);
     all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', !on && b.getAttribute('data-m') === mode); });
     if (!on) return; f.style.height = Math.max(300, window.innerHeight - d.getBoundingClientRect().top - 12) + 'px'; say('Loading the demo campaign\u2019s dashboard\u2026');
@@ -1695,7 +1718,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     else if (on) { c.className = 'on top'; var cw = Math.min(window.innerWidth - 32, 420, (window.innerHeight - top0) * 0.42 / 0.6); cb.style.width = cw + 'px'; c.style.width = cw + 'px'; }
     // (2.1.83) the math of the votes: in the white space on the right (under the car's screen when it is there), else under the scoreboard (the newest only)
     var mt = $('math'); if (/\bon\b/.test(mt.className)) { if (room >= 260) { var top1 = /\bside\b/.test(c.className) ? c.getBoundingClientRect().bottom + window.scrollY + 14 : $('bar').getBoundingClientRect().bottom + 12;
-        mt.className = 'on side'; mt.style.top = Math.round(top1) + 'px'; mt.style.width = Math.min(560, room) + 'px'; mt.style.maxHeight = Math.max(160, window.innerHeight - top1 - 16) + 'px'; }
+        mt.className = 'on side'; mt.style.top = Math.round(top1) + 'px'; mt.style.width = Math.min(420, room) + 'px'; mt.style.maxHeight = Math.max(160, window.innerHeight - top1 - 16) + 'px'; }
       else { mt.className = 'on slim'; mt.style.top = ''; mt.style.width = ''; mt.style.maxHeight = ''; } }
     var th = $('thermo'), lroom = (window.innerWidth - W * k0) / 2 - 32;
     var tt = Math.round($('bar').getBoundingClientRect().bottom + 12), tw = Math.min(190, lroom, (window.innerHeight - tt - 16 - 131) * 160 / 420);   // (the scoreboard, 131 px with its margin and its line of records on the phone (2.1.82), under the thermometer: the two fit the window's height)
@@ -1747,7 +1770,9 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   // ---------- the phone ----------
   var later = RS2_LATER();
   var ph = null, app = null;
-  function mk() { ph = RS2_VPHONE($('phone'), DEMO.kw.name, net, later, null); ph.env.net = net; fit();
+  // (2.1.87, Rich 17 Dec 16:00: "we should not goback to this screen after door scoor or go. the sequence should be door score, back to map, go") the
+  // phone has the car's screen beside it: Go's maps link goes to CarPlay (which follows the phone's Go, app.car()) and the phone stays on its map
+  function mk() { ph = RS2_VPHONE($('phone'), DEMO.kw.name, net, later, null); ph.env.net = net; ph.car = function () {}; fit();
     // (2.1.68, Rich 15 Dec 21:21: "yes") the bot's person handed to its phone, as a Google sign-in hands a person's
     ph.env.set('rs2_me', JSON.stringify({ name: DEMO.kw.name, key: DEMO.kw.key }));
     app = RS2_PHONE(ph.app, ph.env); }
