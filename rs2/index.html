@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Red Shift 2.0 2.1.76: the 2.0 web app's landing page (88 landing.js), served on redshift.vote; built by site_rs2.js --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Red Shift</title><script>/* redshift.vote/rs2/ (15 Dec 2026): the page's one server call goes through the 1.0 server (rs2Demo), with the Owner's pass */(function(){var P="",O="";try{P=localStorage.getItem("rsPass")||"";O=localStorage.getItem("rsOwn")||"";}catch(e){}var ok=false;try{var f=atob(String(P).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")).split("|");ok=f[0]==="rsp1"&&Number(f[2])+86400000>Date.now()+60000;}catch(e){}if(!P||!ok||O!=="1"){location.replace("/");return;}try{var K=JSON.parse(localStorage.getItem("rsMe")||"null")||{},E=String(K.email||"").trim().toLowerCase(),M0=JSON.parse(localStorage.getItem("rs2land:rs2_me")||"null")||{};if(E&&M0.key!==E){var F=String(K.name||"").trim().split(/\s+/)[0]||E.split("@")[0];localStorage.setItem("rs2land:rs2_me",JSON.stringify({name:F,key:E}));}}catch(e){}var A="https://script.google.com/macros/s/AKfycby2obxweLHic-kW3KuLjCF3aMjoR5-X5qFcR16vc3-geiIdK6RjO3M5E6xXSYySJ2Gc/exec";var run=function(ok,no){return{withSuccessHandler:function(f){return run(f,no);},withFailureHandler:function(f){return run(ok,f);},api:function(fn,args){if(fn!=="demo"){if(no)no(new Error("not on this page: "+fn));return;}fetch(A,{method:"POST",body:JSON.stringify({fn:"rs2Demo",args:args||[],p:P}),credentials:"omit"}).then(function(r){return r.text();}).then(function(t){var j;try{j=JSON.parse(t);}catch(e){throw new Error("Red Shift is busy. Please try again.");}if(!j.ok)throw new Error(j.error||"Server error");if(ok)ok(j.result);}).catch(function(e){if(no)no(e);});}};};window.google={script:{run:run(null,null)}};})();</script><link rel="icon" href="https://redshift.vote/logo.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://redshift.vote/rs/app.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><style>#ph{position:relative;max-width:560px;margin:0 auto;height:calc(var(--H,100vh) - 66px - env(safe-area-inset-bottom))}#ph[hidden],#app[hidden]{display:none}.lnd2h{margin-top:10px}table.lbt td:not(:first-child),table.lbt th:not(:first-child){text-align:right}body.wide table.lbt{width:88%;margin-left:6%;margin-right:6%}.rp{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f2f2f7;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><!-- Red Shift 2.0 2.1.79: the 2.0 web app's landing page (88 landing.js), served on redshift.vote; built by site_rs2.js --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><title>Red Shift</title><script>/* redshift.vote/rs2/ (15 Dec 2026): the page's one server call goes through the 1.0 server (rs2Demo), with the Owner's pass */(function(){var P="",O="";try{P=localStorage.getItem("rsPass")||"";O=localStorage.getItem("rsOwn")||"";}catch(e){}var ok=false;try{var f=atob(String(P).split(".")[1].replace(/-/g,"+").replace(/_/g,"/")).split("|");ok=f[0]==="rsp1"&&Number(f[2])+86400000>Date.now()+60000;}catch(e){}if(!P||!ok||O!=="1"){location.replace("/");return;}try{var K=JSON.parse(localStorage.getItem("rsMe")||"null")||{},E=String(K.email||"").trim().toLowerCase(),M0=JSON.parse(localStorage.getItem("rs2land:rs2_me")||"null")||{};if(E&&M0.key!==E){var F=String(K.name||"").trim().split(/\s+/)[0]||E.split("@")[0];localStorage.setItem("rs2land:rs2_me",JSON.stringify({name:F,key:E}));}}catch(e){}var A="https://script.google.com/macros/s/AKfycby2obxweLHic-kW3KuLjCF3aMjoR5-X5qFcR16vc3-geiIdK6RjO3M5E6xXSYySJ2Gc/exec";var run=function(ok,no){return{withSuccessHandler:function(f){return run(f,no);},withFailureHandler:function(f){return run(ok,f);},api:function(fn,args){if(fn!=="demo"){if(no)no(new Error("not on this page: "+fn));return;}fetch(A,{method:"POST",body:JSON.stringify({fn:"rs2Demo",args:args||[],p:P}),credentials:"omit"}).then(function(r){return r.text();}).then(function(t){var j;try{j=JSON.parse(t);}catch(e){throw new Error("Red Shift is busy. Please try again.");}if(!j.ok)throw new Error(j.error||"Server error");if(ok)ok(j.result);}).catch(function(e){if(no)no(e);});}};};window.google={script:{run:run(null,null)}};})();</script><link rel="icon" href="https://redshift.vote/logo.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://redshift.vote/rs/app.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><style>#ph{position:relative;max-width:560px;margin:0 auto;height:calc(var(--H,100vh) - 66px - env(safe-area-inset-bottom))}#ph[hidden],#app[hidden]{display:none}.lnd2h{margin-top:10px}table.lbt td:not(:first-child),table.lbt th:not(:first-child){text-align:right}body.wide table.lbt{width:88%;margin-left:6%;margin-right:6%}.rp{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f2f2f7;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .rp *{box-sizing:border-box}.rp button{font:inherit;cursor:pointer}
 .rp.tb .rp-top,.rp.tb .rp-pit{display:none}.rp.tb .rp-main{background:#fff}
 .rp-top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#b3121b;color:#fff}.rp-title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -15,16 +15,16 @@
 .rp-nb{display:block;flex:0 0 auto;width:calc(100% - 20px);margin:16px 10px}.rp-nbk{padding:4px 10px 16px}.rp-nbk h4{margin:14px 0 6px;font-size:14px;color:#444}
 .rp-seg{display:flex;gap:6px;flex-wrap:wrap}.rp-seg button{flex:1;min-width:48px;padding:10px 6px;border:1px solid #ccc;border-radius:10px;background:#fff}.rp-seg button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .rp-ic{font-size:24px}.rp-tt{display:flex;flex-direction:column}.rp-tt small{color:#666}
-.rp-map{flex:1;min-height:220px;background:#e5e5ea}.rp-plot{width:100%;height:100%}.rp-g circle{fill:#8e8e93;stroke:#fff;stroke-width:2}.rp-g text{fill:#fff;font-size:10px;text-anchor:middle;font-weight:700}
-.rp-g.talk circle{fill:#34c759}.rp-g.lit circle{fill:#0a84ff}.rp-g.nh circle{fill:#ff9f0a}.rp-g.note circle{fill:#5e5ce6}.rp-g.on circle{stroke:#b3121b;stroke-width:4}
-.rp-pin{width:26px;height:26px;border-radius:50%;background:#8e8e93;color:#fff;font:700 11px/22px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.rp-pin.talk{background:#34c759}.rp-pin.lit{background:#0a84ff}.rp-pin.nh{background:#ff9f0a}.rp-pin.note{background:#5e5ce6}.rp-pin.on{border-color:#b3121b;border-width:3px;transform:scale(1.2)}
+.rp-map{flex:1;min-height:220px;background:#e5e5ea}.rp-plot{width:100%;height:100%}.rp-g circle{fill:#e53935;stroke:#fff;stroke-width:2}.rp-g text{fill:#fff;font-size:10px;text-anchor:middle;font-weight:700}
+.rp-g.pend circle{fill:#1e88e5}.rp-g.con circle{fill:#2e7d32}.rp-g.tried circle{fill:#f59e0b}.rp-g.gone circle{fill:#757575}.rp-g.on circle{stroke:#fff;stroke-width:5}
+.rp-pin{width:26px;height:26px;border-radius:50%;background:#e53935;color:#fff;font:700 11px/22px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.rp-pin.pend{background:#1e88e5}.rp-pin.con{background:#2e7d32}.rp-pin.tried{background:#f59e0b}.rp-pin.gone{background:#757575}.rp-pin.on{border-width:4px;transform:scale(1.3)}
 .rp-stop{background:#fff;padding:8px 10px;border-top:1px solid #ddd}.rp-sn,.rp-sh{display:flex;align-items:center;gap:8px}.rp-sn span,.rp-sh span{flex:1;display:flex;flex-direction:column}.rp-sn small,.rp-sh small{color:#666}
 .rp-arrow{border:0;background:#e5e5ea;border-radius:8px;width:40px;height:36px}
 .rp-row{display:flex;gap:8px;margin-top:8px}.rp-btn{flex:1;border:0;border-radius:10px;padding:10px;background:#b3121b;color:#fff;font-weight:600}.rp-btn.alt{background:#e5e5ea;color:#1d1d1f}.rp-btn.sm{flex:0 0 auto;padding:6px 12px}
 .rp-prog{font-size:12px;color:#666;text-align:center;margin-top:6px}
 .rp-list{position:absolute;left:0;right:0;top:44px;bottom:150px;overflow:auto;background:#fff;z-index:500}.rp-li{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:10px}
-.rp-li.talk{border-left:5px solid #34c759}.rp-li.lit{border-left:5px solid #0a84ff}.rp-li.nh{border-left:5px solid #ff9f0a}
+.rp-li.con{border-left:5px solid #2e7d32}.rp-li.tried{border-left:5px solid #f59e0b}.rp-li.pend{border-left:5px solid #1e88e5}.rp-li.gone{border-left:5px solid #757575}
 .rp-sheet{position:absolute;inset:0;background:#f2f2f7;overflow:auto;z-index:1000;padding-bottom:30px}.rp-sh{position:sticky;top:0;background:#fff;padding:8px 10px;border-bottom:1px solid #ddd;z-index:2}
 .rp-box{background:#fff;margin:8px 10px 0;border-radius:12px;padding:10px}.rp-p.on{outline:2px solid #34c759}
 .rp-nh,.rp-yn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rp-nh button,.rp-yn button,.rp-five button{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:6px 8px}
@@ -115,7 +115,7 @@
   var IDLE = function () { return env.idleMs || 120000; };   // (env.idleMs: a test's shorter wait)
   function leave() { if (T.left || T.place === null) return; T.left = true; T.place = null; ++T.gen; call('leave', ['phone:' + pid]).then(null, function () {}); }
   function at(ms) { var g = ++T.gen; later(function () { if (g === T.gen) turn(); }, Math.max(0, ms)); }
-  function confirmed(thru) { if (!(thru > 0)) return; var n0 = OB.items.length; OB.items = OB.items.filter(function (x) { return x.n > thru; }); if (OB.items.length !== n0) keep(); }
+  function confirmed(thru) { if (!(thru > 0)) return; var n0 = OB.items.length; OB.items = OB.items.filter(function (x) { return x.n > thru; }); if (OB.items.length !== n0) { keep(); if (S.book && S.book.mode === 'walk') try { paintPins(); } catch (e) {} } }   // (2.1.78: a confirmed door's balloon takes its final colour)
   function register() {
     T.regs++; T.regIn = 1; T.lastReg = rt(); call('register', ['phone:' + pid]).then(function (r) { T.regIn = 0;
       if (!r || !r.ok) { S.net = (r && r.msg) || 'not signed up yet'; badge(); return later(register, r && r.busy ? 3000 : 15000); }
@@ -220,11 +220,15 @@
   var $ = function (q) { return root.querySelector(q); };
   $('.rp-back').onclick = function () { go('books'); };   // a book, New Books, or a book not there: back to My Books (the arrow is hidden while a screen waits for an answer)
   // (2.1.74, Rich 16 Dec 15:36: "if you want to switch, that should be the 3 dash") the menu (\u2630): how Go gives directions. Automatic, the default,
-  // picks walking or driving stop by stop (goMode); Always drive and Always walk hold one. Kept on the phone (rs2_dirs)
+  // picks walking or driving stop by stop (goMode); Always drive and Always walk hold one. Kept on the phone (rs2_dirs). (2.1.78) Maps app: Apple Maps or
+  // Google Maps, the one Go opens (rs2_maps)
   $('.rp-menu').onclick = function () { var m = $('.rp-modal'), cur = function () { var v = env.get('rs2_dirs'); return v === 'drive' || v === 'walk' ? v : 'auto'; }; m.hidden = false;
     m.innerHTML = '<div class="rp-card"><h3>Directions from Go</h3><div class="rp-seg">' + [['auto', 'Automatic'], ['drive', 'Always drive'], ['walk', 'Always walk']].map(function (x) { return '<button data-dirs="' + x[0] + '"' + (cur() === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') +
-      '</div><div class="rp-hint">Automatic: walking to a stop within 0.2 mile of the last one, driving farther.</div><button class="rp-btn alt" data-act="x">Close</button></div>';
+      '</div><div class="rp-hint">Automatic: walking to a stop within 0.2 mile of the last one, driving farther.</div>' +
+      '<h3>Maps app</h3><div class="rp-seg">' + [['apple', 'Apple Maps'], ['google', 'Google Maps']].map(function (x) { return '<button data-maps="' + x[0] + '"' + (mapsApp() === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') +
+      '</div><div class="rp-hint">Go opens it at once.</div><button class="rp-btn alt" data-act="x">Close</button></div>';
     Array.prototype.forEach.call(m.querySelectorAll('[data-dirs]'), function (x) { x.onclick = function () { env.set('rs2_dirs', x.getAttribute('data-dirs')); Array.prototype.forEach.call(m.querySelectorAll('[data-dirs]'), function (y) { y.className = y === x ? 'on' : ''; }); }; });
+    Array.prototype.forEach.call(m.querySelectorAll('[data-maps]'), function (x) { x.onclick = function () { env.set('rs2_maps', x.getAttribute('data-maps')); Array.prototype.forEach.call(m.querySelectorAll('[data-maps]'), function (y) { y.className = y === x ? 'on' : ''; }); }; });
     m.querySelector('[data-act="x"]').onclick = function () { m.hidden = true; }; };
   // the badge: records still to send (or saved), and the outbox health as a dot (7.2); its title says why
   function badge() { var n = OB.items.length, b = $('.rp-badge'); if (!b) return; b.innerHTML = '<i class="rp-dot ' + H.level + '" data-health="' + H.level + '"></i>' + (n ? n + ' to send' : 'saved');
@@ -375,6 +379,15 @@
   }
   var keepAns = function () { put('rs2_ans:' + S.book.handle, S.ans); };
   // a stop's state on this phone (what this phone saved) or from the book (anyone's)
+  // (2.1.78, Rich 16 Dec 23:31: "why is every house bubble a different color. that is not how our code is suppose to work") a balloon's colour, 1.0's
+  // rule (34 qrwalk.js gcol; Rich 10 Oct: "green contacted, amber tried today"; 20 Oct: "turn the baloon blue while memoto is is on phone and then
+  // the final color once you have write confirmation"): todo red; pend blue (its record still in the outbox, not yet confirmed by the server); con
+  // green (someone contacted); tried amber (done, no one contacted: not home, literature, a note); gone grey (abandoned, a bad address). 2.1.15 to
+  // 2.1.77 coloured each balloon by its outcome (grey to do; green, blue, orange, purple)
+  function pinState(s) { var b = S.book, a = S.ans[s.n];
+    if (b && OB.items.some(function (x) { return (x.k === 'door' || x.k === 'call') && x.r && x.r.book === b.handle && x.r.stop === s.n; })) return 'pend';
+    if (a && (a.nh === 'aband' || a.nh === 'bad')) return 'gone';
+    var st = stopState(s); return st === 'talk' ? 'con' : st ? 'tried' : 'todo'; }
   function stopState(s) {
     var a = S.ans[s.n]; if (a) return a.nh ? (a.nh === 'lit' ? 'lit' : 'nh') : a.ppl && a.ppl.some(function (p) { return p.c; }) ? 'talk' : 'note';
     var p = s.people[0] && s.people[0].state; if (!p) return '';
@@ -397,7 +410,7 @@
       window.L.polyline(pts.map(function (s) { return [s.lat, s.lon]; }), { color: '#555', weight: 2, opacity: .6, dashArray: '4 4' }).addTo(map);
       b.stops.forEach(function (s, i) {
         if (!s.lat || !s.lon) return;
-        var m = window.L.marker([s.lat, s.lon], { icon: window.L.divIcon({ className: '', html: '<div class="rp-pin ' + stopState(s) + (i === S.at ? ' on' : '') + '">' + s.n + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
+        var m = window.L.marker([s.lat, s.lon], { icon: window.L.divIcon({ className: '', html: '<div class="rp-pin ' + pinState(s) + (i === S.at ? ' on' : '') + '">' + s.n + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
         m.on('click', function () { S.at = i; stopBar(); paintPins(); }); marks[i] = m;
       });
       map.fitBounds(window.L.latLngBounds(pts.map(function (s) { return [s.lat, s.lon]; })), { padding: [24, 24] });
@@ -405,14 +418,14 @@
       var la = pts.map(function (s) { return s.lat; }), lo = pts.map(function (s) { return s.lon; }), x0 = Math.min.apply(null, lo), x1 = Math.max.apply(null, lo), y0 = Math.min.apply(null, la), y1 = Math.max.apply(null, la);
       var X = function (v) { return 20 + (v - x0) / Math.max(1e-9, x1 - x0) * 320; }, Y = function (v) { return 20 + (y1 - v) / Math.max(1e-9, y1 - y0) * 200; };
       el.innerHTML = '<svg viewBox="0 0 360 240" class="rp-plot"><polyline fill="none" stroke="#888" stroke-dasharray="4 4" points="' + pts.map(function (s) { return X(s.lon) + ',' + Y(s.lat); }).join(' ') + '"/>' +
-        b.stops.map(function (s, i) { return s.lat ? '<g data-pin="' + i + '" class="rp-g ' + stopState(s) + (i === S.at ? ' on' : '') + '"><circle cx="' + X(s.lon) + '" cy="' + Y(s.lat) + '" r="10"/><text x="' + X(s.lon) + '" y="' + (Y(s.lat) + 4) + '">' + s.n + '</text></g>' : ''; }).join('') + '</svg>';
+        b.stops.map(function (s, i) { return s.lat ? '<g data-pin="' + i + '" class="rp-g ' + pinState(s) + (i === S.at ? ' on' : '') + '"><circle cx="' + X(s.lon) + '" cy="' + Y(s.lat) + '" r="10"/><text x="' + X(s.lon) + '" y="' + (Y(s.lat) + 4) + '">' + s.n + '</text></g>' : ''; }).join('') + '</svg>';
       Array.prototype.forEach.call(el.querySelectorAll('[data-pin]'), function (g) { g.onclick = function () { S.at = Number(g.getAttribute('data-pin')); stopBar(); paintPins(); }; });
     }
   }
   function paintPins() {
     S.book.stops.forEach(function (s, i) {
-      var m = marks[i]; if (m && m.getElement) { var d = m.getElement() && m.getElement().firstChild; if (d) d.className = 'rp-pin ' + stopState(s) + (i === S.at ? ' on' : ''); }
-      var g = root.querySelector('[data-pin="' + i + '"]'); if (g) g.setAttribute('class', 'rp-g ' + stopState(s) + (i === S.at ? ' on' : ''));
+      var m = marks[i]; if (m && m.getElement) { var d = m.getElement() && m.getElement().firstChild; if (d) d.className = 'rp-pin ' + pinState(s) + (i === S.at ? ' on' : ''); }
+      var g = root.querySelector('[data-pin="' + i + '"]'); if (g) g.setAttribute('class', 'rp-g ' + pinState(s) + (i === S.at ? ' on' : ''));
     });
     if (map && marks[S.at]) try { map.panTo(marks[S.at].getLatLng()); } catch (e) {}
   }
@@ -423,6 +436,8 @@
     if (!f && S.go && S.go.h === b.handle) f = i > 0 ? b.stops[i - 1] : null;
     var la1 = Number(t && t.lat), lo1 = Number(t && t.lon), la0 = Number(f && f.lat), lo0 = Number(f && f.lon); if (!la1 || !lo1 || !la0 || !lo0) return 'drive';
     var r = Math.PI / 180, x = (lo1 - lo0) * r * Math.cos((la0 + la1) / 2 * r), y = (la1 - la0) * r; return Math.sqrt(x * x + y * y) * 6371000 <= 322 ? 'walk' : 'drive'; }
+  // (2.1.78) the maps app Go opens: the ☰ menu's, else Apple Maps on an iPhone, iPad or Mac and Google Maps on anything else
+  function mapsApp() { var v = env.get('rs2_maps'); if (v === 'apple' || v === 'google') return v; return env.ios || (typeof navigator !== 'undefined' && /Macintosh/.test(navigator.userAgent || '')) ? 'apple' : 'google'; }
   function stopBar() {
     var b = S.book, s = b.stops[S.at], done = b.stops.filter(function (x) { return stopState(x); }).length;
     $('.rp-stop').innerHTML = '<div class="rp-sn"><button class="rp-arrow" data-act="prev">&#9664;</button><span><b>Stop ' + s.n + ' of ' + b.stops.length + '</b><small>' + esc(s.addr) + (s.unit ? ' ' + esc(s.unit) : '') + '</small></span>' +
@@ -432,25 +447,23 @@
     $('[data-act="next"]').onclick = function () { if (S.at < b.stops.length - 1) { S.at++; stopBar(); paintPins(); } };
     $('[data-act="score"]').onclick = function () { askName(function () { sheet(S.at, false); }); };
     $('[data-act="list"]').onclick = stopList;
-    // (2.1.74, Rich 16 Dec 14:52: "can you driving, then a mode switch to walking"; 15:34: "you do not and should not need to select the map type
-    // between houses"; 15:36: "if you want to switch, that should be the 3 dash") the Go card picks the mode itself (the menu can hold one): walking when this stop is within 0.2 mile (322 m, straight line) of the stop the volunteer
-    // was last sent to in this book (else the stop before it in the book), driving otherwise and for the book's first Go; the card's title says
-    // which. Apple Maps and Google Maps open in that mode (2.1.72: walking only; 2.1.73: a Drive / Walk switch, deleted). The stop Go was tapped
-    // for, the one before it and the mode are kept (S.go) for what the car's screen shows (car(), 86 carplay.js): CarPlay shows the maps app, and
-    // the maps app gets a stop only from this tap
+    // (2.1.78, Rich 16 Dec 23:30: "you are still selecting the map type between houses. not cool"; 15:34: "you do not and should not need to select
+    // the map type between houses"; 15:36: "if you want to switch, that should be the 3 dash") Go opens the volunteer's maps app at once (mapsApp):
+    // no card, no choice between houses. The mode is goMode's (2.1.74): walking when this stop is within 0.2 mile (322 m, straight line) of the stop
+    // the volunteer was last sent to in this book (else the stop before it in the book), driving otherwise and for the book's first Go; Apple Maps
+    // opens with dirflg=w or d, Google Maps with travelmode=walking or driving. (2.1.72-2.1.77: a card at every Go, Google Maps and Apple Maps
+    // buttons; 2.1.74 read Rich's "map type" as walking or driving.) The stop Go was tapped for, the one before it and the mode are kept (S.go) for
+    // what the car's screen shows (car(), 86 carplay.js): CarPlay shows the maps app, and the maps app gets a stop only from this tap
     var at = S.at;
     $('[data-act="go"]').onclick = function () {
-      var q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), m = $('.rp-modal'), gm = goMode(b, at); m.hidden = false;
-      m.innerHTML = '<div class="rp-card"><h3>' + (gm === 'walk' ? 'Walking' : 'Driving') + ' directions to stop ' + s.n + '</h3><button class="rp-btn" data-act="gmap">Google Maps</button><button class="rp-btn" data-act="amap">Apple Maps</button><button class="rp-btn alt" data-act="x">Cancel</button></div>';
-      var sent = function () { S.go = { h: b.handle, i: at, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: gm, at: env.ms() }; m.hidden = true; };
-      m.querySelector('[data-act="gmap"]').onclick = function () { sent(); env.open('https://www.google.com/maps/dir/?api=1&destination=' + (s.lat ? s.lat + ',' + s.lon : q) + '&travelmode=' + (gm === 'walk' ? 'walking' : 'driving')); };
-      m.querySelector('[data-act="amap"]').onclick = function () { sent(); env.open('https://maps.apple.com/?daddr=' + (s.lat ? s.lat + ',' + s.lon : q) + '&dirflg=' + (gm === 'walk' ? 'w' : 'd')); };
-      m.querySelector('[data-act="x"]').onclick = function () { m.hidden = true; };
+      var q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), gm = goMode(b, at), dest = s.lat ? s.lat + ',' + s.lon : q;
+      S.go = { h: b.handle, i: at, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: gm, at: env.ms() };
+      env.open(mapsApp() === 'apple' ? 'https://maps.apple.com/?daddr=' + dest + '&dirflg=' + (gm === 'walk' ? 'w' : 'd') : 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=' + (gm === 'walk' ? 'walking' : 'driving'));
     };
   }
   function stopList() {
     var b = S.book, L = $('.rp-list'); L.hidden = !L.hidden; if (L.hidden) return;
-    L.innerHTML = b.stops.map(function (s, i) { return '<button class="rp-li ' + stopState(s) + '" data-li="' + i + '"><b>' + s.n + '</b> ' + esc(s.addr) + ' <small>' + s.people.length + '</small></button>'; }).join('');
+    L.innerHTML = b.stops.map(function (s, i) { return '<button class="rp-li ' + pinState(s) + '" data-li="' + i + '"><b>' + s.n + '</b> ' + esc(s.addr) + ' <small>' + s.people.length + '</small></button>'; }).join('');
     Array.prototype.forEach.call(L.querySelectorAll('[data-li]'), function (x) { x.onclick = function () { S.at = Number(x.getAttribute('data-li')); L.hidden = true; stopBar(); paintPins(); }; });
   }
   // ---------- the Door Score (a walk door, or a household called) ----------
