@@ -6,7 +6,7 @@
 <title>Red Shift demo</title>
 <link rel="icon" href="/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
@@ -98,6 +98,13 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo{position:absolute;left:16px;z-index:3;width:160px}#thermo.slim{position:static;width:auto;max-width:440px;margin:6px auto 0;padding:0 14px}#thermo svg{display:block;width:100%;height:auto}
 #who{display:none;position:fixed;inset:0;z-index:20;background:rgba(11,26,79,.35);align-items:center;justify-content:center}#who.on{display:flex}#who .card{background:#fff;border-radius:16px;padding:22px 24px;max-width:340px;margin:16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.25)}
 #who b{font-size:18px}#who p{margin:8px 0 16px;color:var(--mute);font-size:14px}#whobtn{display:flex;justify-content:center;min-height:44px}#whoskip{margin-top:14px;font:600 14px Poppins,sans-serif;border:0;background:none;color:var(--navy);text-decoration:underline;cursor:pointer}
+/* (Rich 16 Dec 19:08: "under the thermometer, have a call, text, a door scoreboard like we have on the pitstop") the pit stop's scoreboard: its title over a
+   white line, the numbers in Anton, the words under them spaced out (1.0 pitstop.js #lnd-ti, #lnd-nr), on its navy */
+#thermo .score{margin-top:12px;background:#001638;color:#fff;border-radius:12px;padding:12px 8px 13px;text-align:center}
+#thermo .score .ti{display:inline-block;white-space:nowrap;font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:2.2px;margin-right:-2.2px;padding:0 4px 6px;margin-bottom:9px;border-bottom:1px solid #fff}
+#thermo .score .nr{display:flex;justify-content:center;gap:12px}#thermo .score .n{font:400 30px/1 Anton,Impact,sans-serif}
+#thermo .score .l{font:700 8px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;margin-right:-1.6px;margin-top:5px}
+#thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
 @media (max-width:620px){#bar{flex-wrap:wrap;gap:8px 10px}.word{font-size:21px}#modes{order:3;flex-basis:100%}#modes button{flex:1;padding:7px 6px;font-size:13px}#x{margin-left:auto}}
 </style>
@@ -1473,19 +1480,22 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     if (on && room >= 260) { c.className = 'on side'; cb.style.width = Math.min(560, room) + 'px'; c.style.width = Math.min(560, room) + 'px'; c.style.top = Math.round($('bar').getBoundingClientRect().bottom + 12) + 'px'; }
     else if (on) { c.className = 'on top'; var cw = Math.min(window.innerWidth - 32, 420, (window.innerHeight - top0) * 0.42 / 0.6); cb.style.width = cw + 'px'; c.style.width = cw + 'px'; }
     var th = $('thermo'), lroom = (window.innerWidth - W * k0) / 2 - 32;
-    if (lroom >= 160) { th.className = ''; th.style.top = Math.round($('bar').getBoundingClientRect().bottom + 12) + 'px'; th.style.width = Math.min(190, lroom) + 'px'; } else { th.className = 'slim'; th.style.top = ''; th.style.width = ''; }
+    var tt = Math.round($('bar').getBoundingClientRect().bottom + 12), tw = Math.min(190, lroom, (window.innerHeight - tt - 16 - 116) * 160 / 420);   // (the scoreboard, 116 px with its margin, under the thermometer: the two fit the window's height)
+    if (tw >= 120) { th.className = ''; th.style.top = tt + 'px'; th.style.width = tw + 'px'; } else { th.className = 'slim'; th.style.top = ''; th.style.width = ''; }
     drawT(TH.shown);
     var top = $('phone').getBoundingClientRect().top;
     var k = Math.min(1, (window.innerHeight - top - 10) / H, (window.innerWidth - 16) / W); k = Math.max(0.3, k);
     v.style.transform = 'scale(' + k + ')'; $('phone').style.height = Math.ceil(H * k) + 'px'; }
   window.addEventListener('resize', fit);
   // ---------- the thermometer: the demo campaign's votes (its Dashboard's), from the gateway every 10 s while a book is worked (30 s otherwise) ----------
-  var TH = { goal: 2500, v: null, shown: 0, anim: null, timer: null };
+  var TH = { goal: 2500, v: null, shown: 0, anim: null, timer: null, s: { doors: 0, calls: 0, texts: 0 }, ss: { doors: 0, calls: 0, texts: 0 } }, SCF = ['doors', 'calls', 'texts'];
+  // the scoreboard under it: every demo's doors, calls and texts (the Dashboard's), counting up with the votes
+  var score = function () { return '<div class="score"><div class="ti">ALL DEMOS</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div></div>'; }).join('') + '</div></div>'; };
   var f2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function drawT(val) { var el = $('thermo'); if (!el) return; if (TH.v === null) { el.innerHTML = ''; return; } var pct = Math.max(0, Math.min(1, val / TH.goal)), g = TH.goal.toLocaleString('en-US');
     if (/\bslim\b/.test(el.className)) { el.innerHTML = '<svg viewBox="0 0 440 58"><text x="0" y="16" font-size="14" font-weight="700" fill="#0B1A4F">Demo campaign</text><text x="440" y="16" font-size="13" text-anchor="end" fill="#5d6170">Votes to Win ' + g + '</text>' +
       '<rect x="0" y="26" width="440" height="16" rx="8" fill="#fff" stroke="#c9ccd6"/><rect x="0" y="26" width="' + Math.max(8, 440 * pct).toFixed(1) + '" height="16" rx="8" fill="#C8102E"/><text class="tv" x="0" y="56" font-size="13" font-weight="700" fill="#C8102E">' + f2(val) + ' votes</text>' +
-      '<text x="440" y="56" font-size="12" text-anchor="end" fill="#5d6170">' + (pct * 100).toFixed(2) + '% of the way</text></svg>'; return; }
+      '<text x="440" y="56" font-size="12" text-anchor="end" fill="#5d6170">' + (pct * 100).toFixed(2) + '% of the way</text></svg>' + score(); return; }
     var T0 = 72, B = 330, h = (B - T0) * pct;
     el.innerHTML = '<svg viewBox="0 0 160 420"><text x="80" y="20" font-size="15" font-weight="800" text-anchor="middle" fill="#0B1A4F">Demo campaign</text>' +
       '<text x="80" y="40" font-size="12" text-anchor="middle" fill="#5d6170">Votes to Win</text><text x="80" y="58" font-size="16" font-weight="800" text-anchor="middle" fill="#0B1A4F">' + g + '</text>' +
@@ -1494,14 +1504,15 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
       [0.25, 0.5, 0.75].map(function (q) { var y = B - (B - T0) * q; return '<line x1="98" y1="' + y + '" x2="108" y2="' + y + '" stroke="#c9ccd6" stroke-width="2"/><text x="112" y="' + (y + 4) + '" font-size="10" fill="#9aa0ad">' + Math.round(TH.goal * q).toLocaleString('en-US') + '</text>'; }).join('') +
       '<rect x="70" y="' + (B - h).toFixed(1) + '" width="20" height="' + (h + 24).toFixed(1) + '" rx="10" fill="#C8102E"/>' +
       '<circle cx="80" cy="362" r="34" fill="#C8102E" stroke="#fff" stroke-width="4"/><text class="tv" x="80" y="362" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">' + f2(val) + '</text>' +
-      '<text x="80" y="378" font-size="11" text-anchor="middle" fill="#fff">votes</text><text x="80" y="414" font-size="11" text-anchor="middle" fill="#5d6170">' + (pct * 100).toFixed(2) + '% of the way</text></svg><div class="plus"></div>'; }
+      '<text x="80" y="378" font-size="11" text-anchor="middle" fill="#fff">votes</text><text x="80" y="414" font-size="11" text-anchor="middle" fill="#5d6170">' + (pct * 100).toFixed(2) + '% of the way</text></svg><div class="plus"></div>' + score(); }
   // the gateway's totals: the votes count up to its number (the first answer is drawn as it is)
   var TOT = null;
-  function took(t) { TOT = t; TH.goal = Number(t.goal) || 2500; var to = Number(t.votes) || 0;
-    if (TH.v === null) { TH.v = TH.shown = to; drawT(to); return; }
-    var from = TH.shown, d = to - TH.v; if (Math.abs(d) < 0.00005) return; var t0 = Date.now(); TH.v = to; clearInterval(TH.anim);
-    TH.anim = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / 1600), e = 1 - Math.pow(1 - k, 3); TH.shown = from + (to - from) * e; drawT(TH.shown); if (k >= 1) clearInterval(TH.anim); }, 40);
-    var pl = $('thermo').querySelector('.plus'); if (pl && d > 0) { pl.textContent = '+' + f2(d); pl.style.top = '330px'; pl.style.transition = 'none'; pl.style.opacity = '1'; pl.style.transform = 'translateY(0)';
+  function took(t) { TOT = t; TH.goal = Number(t.goal) || 2500; var to = Number(t.votes) || 0, S1 = {}; SCF.forEach(function (f) { S1[f] = Number(t[f]) || 0; });
+    if (TH.v === null) { TH.v = TH.shown = to; TH.s = S1; TH.ss = JSON.parse(JSON.stringify(S1)); drawT(to); return; }
+    var from = TH.shown, d = to - TH.v, s0 = JSON.parse(JSON.stringify(TH.ss)); if (Math.abs(d) < 0.00005 && !SCF.some(function (f) { return S1[f] !== TH.s[f]; })) return;
+    var t0 = Date.now(); TH.v = to; TH.s = S1; clearInterval(TH.anim);
+    TH.anim = setInterval(function () { var k = Math.min(1, (Date.now() - t0) / 1600), e = 1 - Math.pow(1 - k, 3); TH.shown = from + (to - from) * e; SCF.forEach(function (f) { TH.ss[f] = s0[f] + (S1[f] - s0[f]) * e; }); drawT(TH.shown); if (k >= 1) clearInterval(TH.anim); }, 40);
+    var pl = $('thermo').querySelector('.plus'); if (pl && d > 0.00005) { pl.textContent = '+' + f2(d); pl.style.top = '330px'; pl.style.transition = 'none'; pl.style.opacity = '1'; pl.style.transform = 'translateY(0)';
       setTimeout(function () { pl.style.transition = ''; pl.style.opacity = '0'; pl.style.transform = 'translateY(-70px)'; }, 60); } }
   function poll(ms) { clearTimeout(TH.timer); TH.timer = setTimeout(function () { if (document.hidden) return poll(5000); dsd(true).catch(function () {}).then(function () { poll(started ? 10000 : 30000); }); }, ms); }
   // ---------- the phone ----------
