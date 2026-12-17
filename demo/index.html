@@ -110,6 +110,21 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo .score .pd{font:700 11px/12px Poppins,system-ui,sans-serif;color:#1e88e5;height:12px;margin-top:3px}
 #thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
+/* (2.1.86, Rich 17 Dec 15:26: "after the first book finishes....can you use the orb to indicate the user should try it? can you embed, you try into the orb") 1.0's orb (the pit stop's, pitOrb_: Rich 6 Oct "an animation that indicates clicking on either the top or bottom button", "a ball, not a finger"; its colours, its flight in from below and the right, its press and its ripple, 4 s a tap), on New Books, YOU TRY inside it */
+#nbbtn{position:relative;overflow:visible}
+.d-orb{position:absolute;left:calc(100% - 6px);top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;pointer-events:none;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;
+  font:800 10px/1.05 Poppins,system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 3px #8a0010,0 0 1px #8a0010;
+  background:radial-gradient(circle at 35% 35%,#fff 0 18%,#ff6b78 40%,#ff2b3d 65%,rgba(255,43,61,0) 72%);box-shadow:0 0 26px #ff2b3d;opacity:0}
+.d-rip{position:absolute;inset:-3px;border-radius:inherit;border:3px solid #ff2b3d;box-shadow:0 0 16px #ff2b3d;pointer-events:none;opacity:0}
+#nbbtn.d-tap{animation:dPress 4s ease 1}#nbbtn.d-tap .d-orb{animation:dOrb 4s cubic-bezier(.3,.7,.3,1) 1}#nbbtn.d-tap .d-rip{animation:dRip 4s ease-out 1}
+@keyframes dOrb{0%{opacity:0;transform:translate(260%,240%) scale(1)}12%{opacity:1}40%{opacity:1;transform:translate(0,0) scale(1)}46%{transform:translate(0,0) scale(.62)}54%{opacity:1;transform:translate(0,0) scale(1.05)}72%,100%{opacity:0;transform:translate(0,0) scale(1.6)}}
+@keyframes dRip{0%,44%{opacity:0;transform:scale(1)}50%{opacity:1;transform:scale(1)}85%,100%{opacity:0;transform:scale(1.12,1.55)}}
+@keyframes dPress{0%,42%,58%,100%{transform:scale(1)}48%{transform:scale(.95)}}
+#nbbtn.d-push{animation:dPush 1.6s ease 1}
+/* (New Books at the screen's right edge: the ball rises from below to it and stays on the screen, nothing past its edge) */
+@media (max-width:620px){.d-orb{left:calc(100% - 40px)}#nbbtn.d-tap .d-orb{animation-name:dOrbN}}
+@keyframes dOrbN{0%{opacity:0;transform:translate(0,240%) scale(1)}12%{opacity:1}40%{opacity:1;transform:translate(0,0) scale(1)}46%{transform:translate(0,0) scale(.62)}54%{opacity:1;transform:translate(0,0) scale(1.05)}72%,100%{opacity:0;transform:translate(0,0) scale(1.6)}}
+@keyframes dPush{0%,100%{transform:scale(1);box-shadow:none}30%{transform:scale(1.04);box-shadow:0 0 20px 4px rgba(255,43,61,.85)}50%{transform:scale(.95);box-shadow:0 0 30px 7px rgba(255,43,61,.95)}70%{transform:scale(1.02);box-shadow:0 0 20px 4px rgba(255,43,61,.6)}}
 @media (max-width:620px){#bar{flex-wrap:wrap;gap:8px 10px}.word{font-size:21px}#modes{order:3;flex-basis:100%}#modes button{flex:1;padding:7px 6px;font-size:13px}#x{margin-left:auto}}
 </style>
 </head>
@@ -129,7 +144,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.85): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.86): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -368,9 +383,15 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var ask = function (fn, args, then) { call(fn, args).then(function (r) { if (live()) then(r); }, function () { if (live()) again(); }); };
     // (2.1.15, Rich 13:25: "my books could be cached") My Books is kept on the phone: from the server once (or when a made book came without its
     // tile), then from the make answers' tiles; a request only when the phone has none (a = 'fresh': asked again)
-    if (name === 'books') { var cb = J('rs2_books', null); if (cb && a !== 'fresh') { S.books = cb; return go('mine'); }
+    // (2.1.86, Rich 17 Dec 15:24: "each book should have a completeion status including fully complete") the first time My Books is shown after the
+    // app opens, from the server, with each book's contacts left (left): the books this volunteer worked on another phone, or in an earlier visit, show
+    // how far they are; after that the phone's list (2.1.15). The phone's own books the server does not list (made on this phone and not written, as
+    // on the Owner's Home, 88 landing.js; a book of the demo's queue not yet bound to this person) are kept, first
+    if (name === 'books') { var cb = J('rs2_books', null); if (cb && a !== 'fresh' && S.bf) { S.books = cb; return go('mine'); }
       note('Loading your books&hellip;'); var m = me();
-      return ask('books', [{ whoKey: m ? m.key : '-' }], function (r) { if (!r || !r.books) return again(r); S.books = r.books; put('rs2_books', r.books); go('mine'); }); }
+      return ask('books', [{ whoKey: m ? m.key : '-', left: true }], function (r) { if (!r || !r.books) return again(r); S.bf = 1;
+        var sv = {}; r.books.forEach(function (b) { sv[b.handle] = 1; }); S.books = (cb || []).filter(function (b) { return b && b.handle && !sv[b.handle]; }).concat(r.books);
+        put('rs2_books', S.books); go('mine'); }); }
     if (name === 'mine') return tiles();
     if (name === 'lists') { note('Loading the lists&hellip;');
       return ask('lists', [], function (L) { if (!L || !L.ok) return again(L); S.lists = L; put('rs2_lists', L); go('form', a); }); }
@@ -417,16 +438,22 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // "each book shows Finished or how many are left"; "the mybook shows 4 doors left, but inside the book is 21/21": the count is the book's own
   // count on this phone; "if they are complete, they should fall off my books or at least be in an archive", "a finished list is fine"): a book
   // this phone has had open shows how many are left ("3 doors left", "4 people left") or Finished; Finished books go in their own list, Finished (n)
-  var PROG = J('rs2_prog', {});
-  function keepProg(b) { if (!b || !b.handle) return; var n = left(); PROG[b.handle] = { l: n, u: b.mode === 'walk' ? 'doors' : 'people' }; put('rs2_prog', PROG); }
+  // (2.1.86, Rich 17 Dec 15:24: "each book should have a completeion status including fully complete. the bot shoul dnot try to open fully ocmplete
+  // books") every book shows it: the server's count (the book's left from My Books, 41 bookstore.js left_), and for a book this phone has had open the
+  // lower of that and its own count (its records not yet on the server); a walk book's doors, a call book's households (left counts the households
+  // not done), a text book's people. 2.1.85 showed it only for a book this phone had had open, so the bot opened the others to see (Rich: "the bot
+  // opens books already done and then they dissapear")
+  var PROG = J('rs2_prog', {}), UNIT = { walk: 'doors', call: 'households', text: 'people' };
+  function keepProg(b) { if (!b || !b.handle) return; var n = left(); PROG[b.handle] = { l: n }; put('rs2_prog', PROG); }
+  var leftOf = function (b) { var g = PROG[b.handle], sv = typeof b.left === 'number' ? b.left : null; return g && sv !== null ? Math.min(g.l, sv) : g ? g.l : sv; };
   // My Books' tiles: this volunteer's books, each with its give-back X; and New Books
   function tiles() {
     var main = $('.rp-main'), ic = { walk: '&#128682;', call: '&#128222;', text: '&#128172;' };
     var gone = J('rs2_gone', {}), B = (S.books || []).filter(function (b) { return !gone[b.handle]; });
-    var one = function (b) { var g = PROG[b.handle], st = g ? (g.l === 0 ? 'Finished' : g.l + ' ' + g.u + ' left') : (b.mode === 'walk' ? b.doors + ' doors' : b.people + ' people');
+    var one = function (b) { var l = leftOf(b), st = l === 0 ? 'Finished' : l !== null ? l + ' ' + (UNIT[b.mode] || 'people') + ' left' : (b.mode === 'walk' ? b.doors + ' doors' : b.people + ' people');
       return '<div class="rp-tw"><button class="rp-tile" data-book="' + esc(b.handle) + '"' + (b.req ? ' data-req="' + esc(b.req) + '"' : '') + '><span class="rp-ic">' + (ic[b.mode] || '') + '</span><span class="rp-tt"><b>' + esc(b.nickname || b.key) + '</b>' +
         '<small>' + esc(b.jurisdiction || '') + ' &middot; ' + st + '</small></span></button><button class="rp-gb" data-gb="' + esc(b.handle) + '" aria-label="Give back">&times;</button></div>'; };
-    var fin = B.filter(function (b) { return PROG[b.handle] && PROG[b.handle].l === 0; }), open = B.filter(function (b) { return fin.indexOf(b) < 0; });
+    var fin = B.filter(function (b) { return leftOf(b) === 0; }), open = B.filter(function (b) { return fin.indexOf(b) < 0; });
     var h = open.map(one).join('') + (fin.length ? '<details class="rp-fin"><summary>Finished (' + fin.length + ')</summary>' + fin.map(one).join('') + '</details>' : '');
     // (2.1.18) a book on order: greyed, being made; refused: why, and a dismiss
     var kind = { walk: 'Walk', call: 'Call', text: 'Text' };
@@ -1540,7 +1567,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.85","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.86","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1785,16 +1812,26 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     ping().then(function () { return mathStart(); }).then(function () { return dsd(true); }).then(function () { poll(10000);
       return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, hold: waitPlay, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
       .then(function (r) { pset(false); pb.hidden = true; BUSY = false; var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];   // (each run of the bot counts from 0: 2.1.84 took the last run's count off, so a second book of the same kind came out short)
-        say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. New Books keeps you going; My Books has your books; the Dashboard has the demo campaign\u2019s numbers.'); homeRow(true); fit(); },
+        say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. New Books keeps you going; My Books has your books; the Dashboard has the demo campaign\u2019s numbers.'); homeRow(true); fit(); orb(); },
         function (e) { pset(false); pb.hidden = true; BUSY = false; fit(); say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); homeRow(true); });
   }
   // the top row after a book: Dashboard, My Books, New Books (the book buttons put away); hidden while the bot works a book
+  // (2.1.86, Rich 17 Dec 15:26) 1.0's orb taps New Books after the first book, YOU TRY inside it: 1.0's rounds (a tap at 0.5 s, 6.9 s and 13.3 s, a
+  // round every 19.25 s, nothing while the page is hidden or the button is not showing; a phone that asks for less motion gets 1.0's push: the
+  // button lights from behind and jars), until the visitor taps New Books
+  var ORB = { on: false, done: false, t: [], iv: 0 };
+  function orb() { if (ORB.on || ORB.done) return; ORB.on = true; var b = $('nbbtn'), LESS = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), cls = LESS ? 'd-push' : 'd-tap';
+    if (!LESS && !b.querySelector('.d-orb')) b.insertAdjacentHTML('beforeend', '<i class="d-rip"></i><i class="d-orb">YOU<br>TRY</i>');
+    var tap = function () { if (!ORB.on || document.hidden || !b.offsetParent) return; b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls); };
+    var round = function () { ORB.t.forEach(clearTimeout); ORB.t = [500, 6900, 13300].map(function (t) { return setTimeout(tap, t); }); };
+    round(); ORB.iv = setInterval(round, 19250); }
+  function orbOff() { ORB.done = true; ORB.on = false; ORB.t.forEach(clearTimeout); clearInterval(ORB.iv); var b = $('nbbtn'); b.classList.remove('d-tap', 'd-push'); Array.prototype.forEach.call(b.querySelectorAll('.d-orb, .d-rip'), function (x) { x.remove(); }); }
   function homeRow(on) { if (on) all('#modes [data-m]').forEach(function (b) { b.hidden = true; }); $('mybtn').hidden = !on; $('nbbtn').hidden = !on; if (!on) { $('mybtn').classList.remove('on'); $('nbbtn').classList.remove('on'); } }
   var cgok = function () { var b = ph && ph.app.querySelector('.rp-modal:not([hidden]) [data-act="cg-ok"]'); if (b) b.click(); };
   $('mybtn').onclick = function () { if (BUSY) return; cgok(); dash(false); $('nbbtn').classList.remove('on'); $('mybtn').classList.add('on'); $('shield').hidden = false; app.show('books'); say('My Books: the books you have worked on this phone.'); };
   // New Books: the phone's own screen, the visitor's to tap; Get this book hands the book to the bot (the kind and size the visitor picked)
   var nbPick = null;
-  $('nbbtn').onclick = function () { if (BUSY) return; cgok(); dash(false); $('mybtn').classList.remove('on'); $('nbbtn').classList.add('on'); app.show('lists'); $('shield').hidden = true; nbPick = true;
+  $('nbbtn').onclick = function () { if (BUSY) return; orbOff(); cgok(); dash(false); $('mybtn').classList.remove('on'); $('nbbtn').classList.add('on'); app.show('lists'); $('shield').hidden = true; nbPick = true;
     say('On the phone: pick the kind of book and its size, then Get this book. The test bot takes it from there.'); };
   $('phone').addEventListener('click', function (e) { if (!nbPick || BUSY) return; var g = e.target.closest && e.target.closest('[data-act="nb-go"]'); if (!g) return;
     var A = ph.app, on = function (s) { var x = A.querySelector(s + '.on'); return x; }, md = on('[data-nm]'), sz = on('[data-ns]'), L = A.querySelector('[data-f="list"]'), R = A.querySelector('[data-f="area"]'), Z = A.querySelector('[data-f="size"]');
