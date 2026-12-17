@@ -1489,8 +1489,9 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   window.addEventListener('resize', fit);
   // ---------- the thermometer: the demo campaign's votes (its Dashboard's), from the gateway every 10 s while a book is worked (30 s otherwise) ----------
   var TH = { goal: 2500, v: null, shown: 0, anim: null, timer: null, s: { doors: 0, calls: 0, texts: 0 }, ss: { doors: 0, calls: 0, texts: 0 } }, SCF = ['doors', 'calls', 'texts'];
-  // the scoreboard under it: every demo's doors, calls and texts (the Dashboard's), counting up with the votes
-  var score = function () { return '<div class="score"><div class="ti">ALL DEMOS</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div></div>'; }).join('') + '</div></div>'; };
+  // the scoreboard under it: the demo campaign's doors, calls and texts (its Dashboard's), counting up with the votes. Titled DEMO CAMPAIGN (Rich 22:20:
+  // "not all Demos. Demo Campaign.")
+  var score = function () { return '<div class="score"><div class="ti">DEMO CAMPAIGN</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div></div>'; }).join('') + '</div></div>'; };
   var f2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function drawT(val) { var el = $('thermo'); if (!el) return; if (TH.v === null) { el.innerHTML = ''; return; } var pct = Math.max(0, Math.min(1, val / TH.goal)), g = TH.goal.toLocaleString('en-US');
     if (/\bslim\b/.test(el.className)) { el.innerHTML = '<svg viewBox="0 0 440 58"><text x="0" y="16" font-size="14" font-weight="700" fill="#0B1A4F">Demo campaign</text><text x="440" y="16" font-size="13" text-anchor="end" fill="#5d6170">Votes to Win ' + g + '</text>' +
