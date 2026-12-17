@@ -35,8 +35,6 @@
 .rp-arrow{border:0;background:#e5e5ea;border-radius:8px;width:40px;height:36px}
 .rp-row{display:flex;gap:8px;margin-top:8px}.rp-btn{flex:1;border:0;border-radius:10px;padding:10px;background:#b3121b;color:#fff;font-weight:600}.rp-btn.alt{background:#e5e5ea;color:#1d1d1f}.rp-btn.sm{flex:0 0 auto;padding:6px 12px}
 .rp-prog{font-size:12px;color:#666;text-align:center;margin-top:6px}
-.rp-list{position:absolute;left:0;right:0;top:44px;bottom:150px;overflow:auto;background:#fff;z-index:500}.rp-li{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;padding:10px}
-.rp-li.con{border-left:5px solid #2e7d32}.rp-li.tried{border-left:5px solid #f59e0b}.rp-li.pend{border-left:5px solid #1e88e5}.rp-li.gone{border-left:5px solid #757575}
 .rp-sheet{position:absolute;inset:0;background:#f2f2f7;overflow:auto;z-index:1000;padding-bottom:30px}.rp-sh{position:sticky;top:0;background:#fff;padding:8px 10px;border-bottom:1px solid #ddd;z-index:2}
 .rp-box{background:#fff;margin:8px 10px 0;border-radius:12px;padding:10px}.rp-p.on{outline:2px solid #34c759}
 .rp-nh,.rp-yn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rp-nh button,.rp-yn button,.rp-five button{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:6px 8px}
@@ -124,7 +122,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.79): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.80): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -478,10 +476,13 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     return p.knocked ? (/talk/.test(p.last) ? 'talk' : p.lit ? 'lit' : 'nh') : '';
   }
   // ---------- the walk book ----------
+  // (2.1.80, Rich 10 Nov 00:50: "the walk book does not have 'a list' ... when you hit back to map, that is it"; 17 Dec 01:06: "this is old wb code
+  // that should be deleted") the map with its balloons, the stop bar (◀ ▶), Go and Door Score. The address list (List) that 2.0 had from 8 Nov to
+  // 2.1.79 was mine, never asked for: deleted
   var map = null, marks = [];
   function walk() {
     var b = S.book, main = $('.rp-main');
-    main.innerHTML = '<div class="rp-map" id="rpmap"></div><div class="rp-stop"></div><div class="rp-list" hidden></div>';
+    main.innerHTML = '<div class="rp-map" id="rpmap"></div><div class="rp-stop"></div>';
     drawMap(); stopBar();
   }
   function drawMap() {
@@ -525,12 +526,10 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   function stopBar() {
     var b = S.book, s = b.stops[S.at], done = b.stops.filter(function (x) { return stopState(x); }).length;
     $('.rp-stop').innerHTML = '<div class="rp-sn"><button class="rp-arrow" data-act="prev">&#9664;</button><span><b>Stop ' + s.n + ' of ' + b.stops.length + '</b><small>' + esc(s.addr) + (s.unit ? ' ' + esc(s.unit) : '') + '</small></span>' +
-      '<button class="rp-arrow" data-act="next">&#9654;</button></div><div class="rp-row"><button class="rp-btn alt" data-act="go">Go</button><button class="rp-btn" data-act="score">Door Score</button>' +
-      '<button class="rp-btn alt" data-act="list">List</button></div><div class="rp-prog">' + done + ' of ' + b.stops.length + ' doors scored</div>';
+      '<button class="rp-arrow" data-act="next">&#9654;</button></div><div class="rp-row"><button class="rp-btn alt" data-act="go">Go</button><button class="rp-btn" data-act="score">Door Score</button></div><div class="rp-prog">' + done + ' of ' + b.stops.length + ' doors scored</div>';
     $('[data-act="prev"]').onclick = function () { if (S.at > 0) { S.at--; stopBar(); paintPins(); } };
     $('[data-act="next"]').onclick = function () { if (S.at < b.stops.length - 1) { S.at++; stopBar(); paintPins(); } };
     $('[data-act="score"]').onclick = function () { askName(function () { sheet(S.at, false); }); };
-    $('[data-act="list"]').onclick = stopList;
     // (2.1.78, Rich 16 Dec 23:30: "you are still selecting the map type between houses. not cool"; 15:34: "you do not and should not need to select
     // the map type between houses"; 15:36: "if you want to switch, that should be the 3 dash") Go opens the volunteer's maps app at once (mapsApp):
     // no card, no choice between houses. The mode is goMode's (2.1.74): walking when this stop is within 0.2 mile (322 m, straight line) of the stop
@@ -544,11 +543,6 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       S.go = { h: b.handle, i: at, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: gm, at: env.ms() };
       env.open(mapsApp() === 'apple' ? 'https://maps.apple.com/?daddr=' + dest + '&dirflg=' + (gm === 'walk' ? 'w' : 'd') : 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=' + (gm === 'walk' ? 'walking' : 'driving'));
     };
-  }
-  function stopList() {
-    var b = S.book, L = $('.rp-list'); L.hidden = !L.hidden; if (L.hidden) return;
-    L.innerHTML = b.stops.map(function (s, i) { return '<button class="rp-li ' + pinState(s) + '" data-li="' + i + '"><b>' + s.n + '</b> ' + esc(s.addr) + ' <small>' + s.people.length + '</small></button>'; }).join('');
-    Array.prototype.forEach.call(L.querySelectorAll('[data-li]'), function (x) { x.onclick = function () { S.at = Number(x.getAttribute('data-li')); L.hidden = true; stopBar(); paintPins(); }; });
   }
   // ---------- the Door Score (a walk door, or a household called) ----------
   function sheet(i, call) {
@@ -1021,11 +1015,17 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   }
   // the stop the stop bar shows ("Stop 12 of 25") and its address
   var atStop = function () { var b = q('.rp-sn b'), m = b && /^Stop (\d+) of (\d+)/.exec(b.textContent); return m ? { n: Number(m[1]), of: Number(m[2]), addr: txt(q('.rp-sn small')) } : null; };
-  // (Rich 15:46: "you need to click goto #x and then door score and then back to map. 3 clicks") the stop the bot is at, or (the book opened again
-  // after Google refused something) found on the List by its number
+  // (Rich 15:46: "you need to click goto #x and then door score and then back to map. 3 clicks") the stop the bot is at, or (the book opened again)
+  // reached with the stop bar's ◀ ▶, as a volunteer does (2.1.80: the walk book has no address list, Rich 10 Nov 00:50: "the walk book does not have
+  // 'a list'"): toward n, and back the other way if an end of the book comes first
   function goStop(n) { var c = atStop(); if (c && c.n === n) return Promise.resolve();
-    return tapQ('[data-act="list"]').then(function () { var r = all('.rp-list:not([hidden]) .rp-li').filter(function (x) { return Number(txt(x.querySelector('b'))) === n; })[0]; if (!r) throw new Error('stop ' + n + ' is not on the List'); return tap(r); })
-      .then(function () { return until(function () { var a = atStop(); return a && a.n === n; }).catch(function () { throw new Error('the stop bar does not show stop ' + n); }); }); }
+    var dir = c && c.n > n ? 'prev' : 'next', turned = false, left = 2 * ((c && c.of) || 1) + 2;
+    var step = function () { var a = atStop(); if (!a) throw new Error('no stop bar'); if (a.n === n) return;
+      if (left-- <= 0) throw new Error('stop ' + n + ' is not in this book');
+      return tapQ('[data-act="' + dir + '"]').then(function () { return until(function () { var b = atStop(); return b && b.n !== a.n ? b : null; }, 1500).catch(function () { return null; }); })
+        .then(function (b) { if (!b) { if (turned) throw new Error('the stop bar does not show stop ' + n); turned = true; dir = dir === 'next' ? 'prev' : 'next'; } return step(); }); };
+    return Promise.resolve().then(step);
+  }
   // (2.1.73-2.1.74, Rich 16 Dec 12:16-15:34: "show the car driving from one place to another"; "you do not and should not need to select the map type
   // between houses"; 2.1.78, 23:30: "you are still selecting the map type between houses") at a stop, while someone watches, the bot does what puts
   // the stop on CarPlay: Go (the phone opens its maps app, walking or driving as it picks); it stays on the maps app until it is there (o.drive(n): the page's CarPlay says so; else a moment), then back to Red Shift.
@@ -1113,9 +1113,10 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     return openBook(h, m).then(function () {
       if (m === 'walk') return (function next(first) {
         if (full()) return true; var st = atStop(); if (!st) throw new Error('no stop bar');
-        // (after a reload) a stop already scored on this phone: the List shows it; the bot goes to the first one not scored
-        // (2.1.78: the stop list's rows carry the balloon's colour class; todo: a door not done)
-        return (first && !/^0 of/.test(txt(q('.rp-prog'))) ? tapQ('[data-act="list"]').then(function () { var r = all('.rp-list:not([hidden]) .rp-li').filter(function (x) { return /\btodo\b/.test(x.className); })[0]; return r ? tap(r) : 'end'; }) : Promise.resolve())
+        // (the book opened again with doors already scored) the balloons show which: red to do (1.0's colours, 2.1.78); the bot goes to the lowest
+        // numbered red balloon with ◀ ▶ (2.1.80: no address list); none red: the book is done
+        return (first && !/^0 of/.test(txt(q('.rp-prog'))) ? (function () { var ns = all('.rp-pin.todo, .rp-g.todo').map(function (x) { return Number(txt(x)); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
+          return ns.length ? goStop(ns[0]) : 'end'; })() : Promise.resolve())
           .then(function (x) { if (x === 'end') return false; var n = atStop().n; return contact(m, h, function () { return goStop(n).then(function () { return drive(n); }).then(function () { return door(); }); }).then(function () { var a = atStop(); if (!a || a.n >= a.of) return false; return tapQ('[data-act="next"]').then(function () { return next(false); }); }); }); })(true);
       // (a person with one call left to make does not start on a household where two will talk: the bot leaves a household whose answers would take it
       // past its count, and looks further down the list)
@@ -1413,7 +1414,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.79","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.80","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
