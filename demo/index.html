@@ -104,6 +104,8 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo .score .ti{display:inline-block;white-space:nowrap;font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:2.2px;margin-right:-2.2px;padding:0 4px 6px;margin-bottom:9px;border-bottom:1px solid #fff}
 #thermo .score .nr{display:flex;justify-content:center;gap:12px}#thermo .score .n{font:400 30px/1 Anton,Impact,sans-serif}
 #thermo .score .l{font:700 8px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;margin-right:-1.6px;margin-top:5px}
+#math{display:none;box-sizing:border-box;background:#fff;border:1px solid #dfe2ea;border-radius:12px;padding:10px 12px;font-size:12px;color:#1d1d1f}#math.on{display:block}#math.side{position:absolute;right:16px;z-index:3;overflow:auto}#math.slim{max-width:440px;margin:8px auto 0}
+#math .mh{font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;color:var(--navy);margin-bottom:8px}#math .ev{border-top:1px solid #eef0f4;padding:7px 0}#math .ev:first-of-type{border-top:0}#math .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}#math .eh span{color:var(--red);white-space:nowrap}#math .ln{color:#3b3f4a;margin-top:3px;line-height:1.35}#math .ln b{font-weight:600;color:#1d1d1f}#math.slim .ev:not(:first-of-type){display:none}
 #thermo .score .pd{font:700 11px/12px Poppins,system-ui,sans-serif;color:#1e88e5;height:12px;margin-top:3px}
 #thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
@@ -113,19 +115,20 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <body>
 <header id="bar">
   <div class="word"><span class="r">Red</span><span class="s">shift</span><small>live demo</small></div>
-  <nav id="modes"><button data-m="walk">Walk book</button><button data-m="call">Call book</button><button data-m="text">Text book</button><button class="dsh" id="dbtn">Dashboard</button></nav>
+  <nav id="modes"><button data-m="walk">Walk book</button><button data-m="call">Call book</button><button data-m="text">Text book</button><button class="dsh" id="dbtn">Dashboard</button><button id="mybtn" hidden>My Books</button><button id="nbbtn" hidden>New Books</button></nav>
   <button id="x" aria-label="Close">&times;</button>
 </header>
 <div id="sayrow"><button id="pbtn" hidden>&#10074;&#10074; Pause</button><div id="say"></div></div>
 <div id="car"><div id="carbox"></div><div class="cap">In the car: what CarPlay shows after Go</div></div>
 <div id="thermo"></div>
+<div id="math"><div class="mh">THE MATH: VOTES GAINED</div><div id="mlist"></div></div>
 <div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or skip to watch Jake Anomy (another Anomy when Jake is already out).</p><div id="whobtn"></div><button id="whoskip">Skip</button></div></div>
 <div id="dash"><iframe id="dashf" title="Dashboard" sandbox="allow-scripts allow-popups"></iframe></div>
 <div id="stage"><div id="phone"></div><div id="shield"></div>
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.82): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.84): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -478,6 +481,14 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var p = s.people[0] && s.people[0].state; if (!p) return '';
     return p.knocked ? (/talk/.test(p.last) ? 'talk' : p.lit ? 'lit' : 'nh') : '';
   }
+  // (2.1.84, Rich 17 Dec 13:03: "there needs to be some type of acknowlegment tha tthe book is complete. i am sure we had all this in 1.0") 1.0's
+  // pop-up when a walk book's last door is scored (34 qrwalk.js wCongrats; Rich 24 Oct: "once i got to 21/21 you should have pop up a congrats"):
+  // back on the map with every door scored, "Congratulations! You finished this book." and OK, once a book (the Text Blast's own is the same)
+  var CGW = {};
+  function walkDone(b) { if (!b || b.mode !== 'walk' || !b.stops.length || CGW[b.handle] || !b.stops.every(function (s) { return stopState(s); })) return; CGW[b.handle] = 1;
+    var m = $('.rp-modal'); m.hidden = false;
+    m.innerHTML = '<div class="rp-card" style="text-align:center"><div style="font-size:22px;font-weight:bold">Congratulations!</div><div>You finished this book.</div><button class="rp-btn" data-act="cg-ok">OK</button></div>';
+    m.querySelector('[data-act="cg-ok"]').onclick = function () { m.hidden = true; }; }
   // ---------- the walk book ----------
   // (2.1.80, Rich 10 Nov 00:50: "the walk book does not have 'a list' ... when you hit back to map, that is it"; 17 Dec 01:06: "this is old wb code
   // that should be deleted") the map with its balloons, the stop bar (◀ ▶), Go and Door Score. The address list (List) that 2.0 had from 8 Nov to
@@ -585,7 +596,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       sh.hidden = true; S.sheet = null; go();
     };
     var redraw = function () { a.dirty = 1; keepAns(); sheet(i, call); };
-    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { stopBar(); paintPins(); } else list(b.mode); }); };
+    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { stopBar(); paintPins(); walkDone(b); } else list(b.mode); }); };
     if (!call) {
       sh.querySelector('[data-act="sprev"]').onclick = function () { if (i > 0) leave(function () { S.at = i - 1; stopBar(); paintPins(); sheet(i - 1, false); }); };
       sh.querySelector('[data-act="snext"]').onclick = function () { if (i < b.stops.length - 1) leave(function () { S.at = i + 1; stopBar(); paintPins(); sheet(i + 1, false); }); };
@@ -1437,7 +1448,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.82","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.84","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1485,7 +1496,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     name: 'http (the demo campaign)',
     get: function (fn, a) { return GW.get(fn, a).then(function (r) { if (fn === 'openBook' && r && r.ok && r.stops) opened(r); return r; }); },
     post: function (fn, a) { if (fn === 'turn') a = [a && a[0], RUN];
-      return GW.post(fn, a).then(function (r) { if (fn === 'turn' && r && r.cancelled) ping().catch(function () {}); if (fn === 'work' && r && r.ok && r.tot) took(r.tot); return r; }); }   // (2.1.79, Rich 00:08: "server numbers which should come back on an http response": the work call that applied the phone's records answers the campaign's totals)
+      return GW.post(fn, a).then(function (r) { if (fn === 'turn' && r && r.cancelled) ping().catch(function () {}); if (fn === 'work' && r && r.ok && r.tot) { took(r.tot); math(); } return r; }); }   // (2.1.79, Rich 00:08: "server numbers which should come back on an http response": the work call that applied the phone's records answers the campaign's totals)
   };
   // ---------- what the bot enters in a book (its answer sheet), made when the book opens: a household's answers fixed by its door (the same every time) ----------
   var rng = function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return function () { h = (h + 0x6D2B79F5) >>> 0; var t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -1493,6 +1504,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   var NOTES = ['Would like a yard sign.', 'Asked about voting absentee.', 'Undecided on the school board.', 'Asked for a call back.', 'New to the neighborhood.'];
   var BOOK = null;
   function opened(b) {
+    var bi = Number((/^b(\d+)\./.exec(b.handle || '') || [])[1]) || 0; (b.stops || []).forEach(function (s) { ML.addr[bi + '#' + s.n] = s.addr || ''; (s.people || []).forEach(function (p) { ML.names[p.v] = p['First Name'] + ' ' + p['Last Name']; }); });
     BOOK = b; var S = DEMO.kw.sheet[b.mode] = DEMO.kw.sheet[b.mode] || {}, cs = (b.campaigns && b.campaigns.length ? b.campaigns : [b.campaign]).filter(Boolean);
     var nm = function (p) { return p['First Name'] + ' ' + p['Last Name']; };
     var ans = function (r) { var k = {}; cs.forEach(function (c) { k[c] = pick(r, [2, 3, 4, 4, 5, 5]); }); return { t: pick(r, [3, 4, 4, 5, 5, 5]), rep: pick(r, [2, 3, 4, 4, 5, 5]), k: k }; };
@@ -1504,7 +1516,34 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     car();
   }
   // ---------- the Dashboard (Rich 15:36: "after each demo, goto the dashboard and show the stats"): the demo campaign's, as its gateway keeps it ----------
-  var dsd = function (light) { return GW.get('dsdash', [!!light]).then(function (r) { if (r && r.ok && r.tot) took(r.tot); return r; }); };
+  var dsd = function (light) { return GW.get('dsdash', [!!light]).then(function (r) { if (r && r.ok && r.tot) { took(r.tot); if (started) math(); } return r; }); };
+  // ---------- (2.1.83, Rich 17 Dec 13:00: "for each event, use the white space to show the math for the incremental vote that is being determined")
+  // the votes each of this visitor's records gained, with the door rule's own numbers, as the server wrote them (APP.API.math: the Contact Log rows'
+  // P(v), Intent, P(v) After and Toward Goal; a text's credit and its parts as the Dashboard's count has them), newest first; the people and doors by
+  // the books this page opened ----------
+  var ML = { last: null, busy: false, names: {}, addr: {}, ev: {}, order: [] };
+  var f4 = function (x) { return x === null || x === undefined ? '?' : String(Math.round(Number(x) * 10000) / 10000); };
+  function mathLine(o, lit) { var nm = '<b>' + esc(ML.names[o.v] || 'Voter ' + o.v) + '</b>';
+    if (o.m === 'Text') return o.tc ? nm + ', texted: ' + (o.tc.ck ? 'absentee chase text credit ' : 'text credit ') + f4(o.tc.r) + ' &times; (1 &minus; P(v) ' + f4(o.tc.pv) + ') = ' + f4(o.tc.c) : nm + ', texted: 0 (no text credit for this text)';
+    if (o.o === 'Scored') return nm + ', talked to: intent ' + f4(o.i) + ' &times; (P(v) after ' + f4(o.pa) + ' &minus; P(v) ' + f4(o.pv) + ') = ' + f4(o.tg);
+    if (o.o === 'Household') return nm + ', in the household: P(c) ' + f4(o.i) + ' &times; (P(v) after ' + f4(o.pa) + ' &minus; P(v) ' + f4(o.pv) + ') = ' + f4(o.tg);
+    if (o.o === 'Not Home - lit') return nm + ', lit drop: lift ' + f4(lit) + ' &times; (1 &minus; P(v) ' + f4(o.pv) + ') = ' + f4(o.tg);
+    return nm + ', ' + esc(o.o.toLowerCase()) + ': 0'; }
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function mathShow() { var M = $('math'); if (!ML.order.length) { M.className = ''; return; }
+    $('mlist').innerHTML = ML.order.slice(0, 40).map(function (k) { var e = ML.ev[k], t = e.rows.reduce(function (n, o) { return n + (o.m === 'Text' ? (o.tc ? Number(o.tc.c) : 0) : Number(o.tg) || 0); }, 0);
+      return '<div class="ev"><div class="eh">' + esc(e.h) + '<span>+' + f4(t) + ' votes</span></div>' + e.rows.map(function (o) { return '<div class="ln">' + mathLine(o, e.lit) + '</div>'; }).join('') + '</div>'; }).join('');
+    var was = M.className; M.className = 'on ' + (was.indexOf('side') >= 0 ? 'side' : was.indexOf('slim') >= 0 ? 'slim' : ''); fit(); }
+  function math() { if (ML.busy || !started) return; ML.busy = true;
+    GW.get('math', [DEMO.kw.key, ML.last === null ? 0 : ML.last]).then(function (r) { ML.busy = false; if (!r || !r.ok) return;
+      if (ML.last === null) { ML.last = Math.max(ML.l0 || 0, 0); }   // (the first answer: only this visit's records from here on)
+      r.rows.filter(function (o) { return o.r > ML.last && o.u !== 'replaced'; }).forEach(function (o) {
+        var k = o.m === 'Text' ? 't|' + o.b + '|' + o.v : o.m.charAt(0) + '|' + o.b + '|' + o.d, e = ML.ev[k];
+        if (!e) { var a = ML.addr[o.b + '#' + o.d] || ''; e = ML.ev[k] = { h: o.m === 'Text' ? 'Text' + (ML.names[o.v] ? ' to ' + ML.names[o.v] : '') : (o.m === 'Call' ? 'Call' : 'Stop ' + o.d) + (a ? ' \u00b7 ' + a : ''), rows: [], lit: r.lit && r.lit[o.c] }; ML.order.unshift(k); }
+        e.rows = e.rows.filter(function (x) { return x.v !== o.v; }).concat([o]); });
+      ML.last = Math.max(ML.last, r.rows.reduce(function (n, o) { return Math.max(n, o.r); }, 0)); mathShow(); }, function () { ML.busy = false; }); }
+  // where this visit's records start: the newest row when its book is asked for
+  function mathStart() { return GW.get('math', [DEMO.kw.key, 1e12]).then(function (r) { ML.l0 = r && r.ok ? Number(r.last) || 0 : 0; ML.last = ML.l0; }, function () { ML.last = 0; }); }
   function dash(on) { var d = $('dash'), f = $('dashf'); d.className = on ? 'on' : ''; $('stage').style.display = on ? 'none' : ''; $('car').style.display = on ? 'none' : ''; $('thermo').style.display = on ? 'none' : ''; $('dbtn').classList.toggle('on', !!on);
     all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', !on && b.getAttribute('data-m') === mode); });
     if (!on) return; f.style.height = Math.max(300, window.innerHeight - d.getBoundingClientRect().top - 12) + 'px'; say('Loading the demo campaign\u2019s dashboard\u2026');
@@ -1522,6 +1561,10 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var room = (window.innerWidth - W * k0) / 2 - 32, on = /\bon\b/.test(c.className);
     if (on && room >= 260) { c.className = 'on side'; cb.style.width = Math.min(560, room) + 'px'; c.style.width = Math.min(560, room) + 'px'; c.style.top = Math.round($('bar').getBoundingClientRect().bottom + 12) + 'px'; }
     else if (on) { c.className = 'on top'; var cw = Math.min(window.innerWidth - 32, 420, (window.innerHeight - top0) * 0.42 / 0.6); cb.style.width = cw + 'px'; c.style.width = cw + 'px'; }
+    // (2.1.83) the math of the votes: in the white space on the right (under the car's screen when it is there), else under the scoreboard (the newest only)
+    var mt = $('math'); if (/\bon\b/.test(mt.className)) { if (room >= 260) { var top1 = /\bside\b/.test(c.className) ? c.getBoundingClientRect().bottom + window.scrollY + 14 : $('bar').getBoundingClientRect().bottom + 12;
+        mt.className = 'on side'; mt.style.top = Math.round(top1) + 'px'; mt.style.width = Math.min(560, room) + 'px'; mt.style.maxHeight = Math.max(160, window.innerHeight - top1 - 16) + 'px'; }
+      else { mt.className = 'on slim'; mt.style.top = ''; mt.style.width = ''; mt.style.maxHeight = ''; } }
     var th = $('thermo'), lroom = (window.innerWidth - W * k0) / 2 - 32;
     var tt = Math.round($('bar').getBoundingClientRect().bottom + 12), tw = Math.min(190, lroom, (window.innerHeight - tt - 16 - 131) * 160 / 420);   // (the scoreboard, 131 px with its margin and its line of records on the phone (2.1.82), under the thermometer: the two fit the window's height)
     if (tw >= 120) { th.className = ''; th.style.top = tt + 'px'; th.style.width = tw + 'px'; } else { th.className = 'slim'; th.style.top = ''; th.style.width = ''; }
@@ -1594,8 +1637,7 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   // option"); a call book of 25 people, 5 calls made and the book given back (the builder makes a 5-person call book of one or two households, often
   // one: 5 calls show the calling)
   function start(m) {
-    started = true; mode = m; all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
-    if (m === 'walk') roads().catch(function () {});
+    started = true; all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
     say('Connecting to the demo campaign\u2026');
     var areas = m === 'walk' ? DEMO.walkAreas.slice() : [''], ask = function () { var a = { mode: m, size: m === 'call' ? 25 : 5, campaign: DEMO.campaign }; if (areas[0]) a.area = areas[0]; return { asks: [{ id: 1, ask: a }] }; }, asked = false;
     var coach = function (seq, msg) {
@@ -1604,6 +1646,16 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
       if (msg.kind === 'start') return Promise.resolve({ limit: m === 'call' ? 5 : 99 });
       return Promise.resolve({});
     };
+    runBot(m, coach);
+  }
+  // (2.1.84, Rich 17 Dec 13:03-13:08: "after the walkbook completes, there needs to be an option to continue. so i think after the intial demo is done,
+  // then the buttons on top should revert to new books and my books to allow the user to keep going"; "i'd say the user picks new book, then the
+  // kind, and the size and then the bot takes over") after the first book the top row is 1.0's Home (Rich 14 Dec: "dashboard, my books, and new
+  // books"): Dashboard, My Books (the phone's My Books), New Books (the phone's New Books, the visitor's to tap: the kind, the size, Get this book);
+  // the visitor's book is then the bot's, worked to its end
+  var TL = {}, BUSY = false;
+  function runBot(m, coach) {
+    BUSY = true; mode = m; homeRow(false); if (m === 'walk') roads().catch(function () {});
     // (2.1.82, Rich 17 Dec 11:59: "add a pause play button to the demo") Pause stops the bot where it is (between taps: o.hold); Play carries it on.
     // The phone keeps sending what it has; the button shows while a book is worked
     var PAUSED = false, pb = $('pbtn'), pset = function (p) { PAUSED = p; pb.innerHTML = p ? '&#9654; Play' : '&#10074;&#10074; Pause'; pb.classList.toggle('on', p); };
@@ -1613,18 +1665,33 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var drive = function (n) { if (!cp) return new Promise(function (ok) { setTimeout(ok, 1500); }); return Promise.race([cp.until(n), new Promise(function (ok) { setTimeout(ok, 15000); })]).then(function () { return new Promise(function (ok) { setTimeout(ok, 700); }); }); };
     // (2.1.78, Rich 23:32: "do not goto the dashboard automatically, just let the demo user click on it if they want. mainly, we will rely on the
     // thermometer to ticku p") the book done, the page says so; the Dashboard opens only from its button
-    var hold = CLAIMED ? setInterval(function () { GW.get('anon', [KEEP.tok]).catch(function () {}); }, 60000) : null,
-      // (the name is let go once the phone's records are all with the server, so the next visitor given it finds the book as worked)
-      letgo = function () { if (!hold) return; clearInterval(hold); hold = null; var t0 = Date.now();
-        (function w() { var n = 0; try { n = app.state().outbox; } catch (e) {} if (n && Date.now() - t0 < 120000) return setTimeout(w, 1000); GW.get('anon', [KEEP.tok, 1]).catch(function () {}); })(); };
-    ping().then(function () { return dsd(true); }).then(function () { poll(10000);
+    ping().then(function () { return mathStart(); }).then(function () { return dsd(true); }).then(function () { poll(10000);
       return RS2_BOT(ph, DEMO.kw, { human: true, autoText: true, later: later, coach: coach, drive: drive, hold: waitPlay, status: function (t) { if (!/admin bot/.test(t)) say(t.charAt(0).toUpperCase() + t.slice(1)); } }).run(); })
-      .then(function (r) { letgo(); pset(false); pb.hidden = true; fit(); var t = r.tally || {}, n = t[m] || 0, f = FIELD[m];
-        say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. The Dashboard button shows the demo campaign\u2019s numbers.'); },
-        function (e) { letgo(); pset(false); pb.hidden = true; fit(); started = false; say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); });
+      .then(function (r) { pset(false); pb.hidden = true; BUSY = false; var t = r.tally || {}, n = (t[m] || 0) - (TL[m] || 0), f = FIELD[m]; TL = JSON.parse(JSON.stringify(t));
+        say('Done: ' + n + ' ' + (n === 1 ? f.slice(0, -1) : f) + ' entered. New Books keeps you going; My Books has your books; the Dashboard has the demo campaign\u2019s numbers.'); homeRow(true); fit(); },
+        function (e) { pset(false); pb.hidden = true; BUSY = false; fit(); say(/fetch|HTTP|no answer|network/i.test(String(e && e.message || e)) ? 'The demo campaign is not answering right now. Please try again in a minute.' : 'The demo stopped: ' + String(e && e.message || e).slice(0, 120)); homeRow(true); });
   }
+  // the top row after a book: Dashboard, My Books, New Books (the book buttons put away); hidden while the bot works a book
+  function homeRow(on) { if (on) all('#modes [data-m]').forEach(function (b) { b.hidden = true; }); $('mybtn').hidden = !on; $('nbbtn').hidden = !on; if (!on) { $('mybtn').classList.remove('on'); $('nbbtn').classList.remove('on'); } }
+  var cgok = function () { var b = ph && ph.app.querySelector('.rp-modal:not([hidden]) [data-act="cg-ok"]'); if (b) b.click(); };
+  $('mybtn').onclick = function () { if (BUSY) return; cgok(); dash(false); $('nbbtn').classList.remove('on'); $('mybtn').classList.add('on'); $('shield').hidden = false; app.show('books'); say('My Books: the books you have worked on this phone.'); };
+  // New Books: the phone's own screen, the visitor's to tap; Get this book hands the book to the bot (the kind and size the visitor picked)
+  var nbPick = null;
+  $('nbbtn').onclick = function () { if (BUSY) return; cgok(); dash(false); $('mybtn').classList.remove('on'); $('nbbtn').classList.add('on'); app.show('lists'); $('shield').hidden = true; nbPick = true;
+    say('On the phone: pick the kind of book and its size, then Get this book. The test bot takes it from there.'); };
+  $('phone').addEventListener('click', function (e) { if (!nbPick || BUSY) return; var g = e.target.closest && e.target.closest('[data-act="nb-go"]'); if (!g) return;
+    var A = ph.app, on = function (s) { var x = A.querySelector(s + '.on'); return x; }, md = on('[data-nm]'), sz = on('[data-ns]'), L = A.querySelector('[data-f="list"]'), R = A.querySelector('[data-f="area"]'), Z = A.querySelector('[data-f="size"]');
+    var a = { mode: md ? md.getAttribute('data-nm') : 'walk', size: sz ? Number(sz.getAttribute('data-ns')) : Number(Z && Z.value) || 5, campaign: L ? Number(L.value) || DEMO.campaign : DEMO.campaign };
+    if (R && R.value) a.area = R.options[R.selectedIndex].textContent;
+    nbPick = null; $('shield').hidden = false; $('nbbtn').classList.remove('on');
+    var asked = false, coach = function (seq, msg) { if (msg.kind === 'order') { if (asked) return Promise.resolve({ done: true }); asked = true; return Promise.resolve({ asks: [{ id: 1, ask: a }] }); }
+      if (msg.kind === 'start') return Promise.resolve({ limit: 100000 }); return Promise.resolve({}); };
+    setTimeout(function () { runBot(a.mode, coach); }, 300); }, true);
+  // (2.1.84) the name this visitor was given (anon) is held while the page is open (asked again every minute) and let go when it is closed
+  var holdName = function () { setInterval(function () { GW.get('anon', [KEEP.tok]).catch(function () {}); }, 60000);
+    addEventListener('pagehide', function () { try { navigator.sendBeacon(DEMO.url, JSON.stringify({ fn: 'anon', args: [KEEP.tok, 1] })); } catch (e) {} }); };
   ping().catch(function () {}); dsd(true).catch(function () {}).then(function () { poll(30000); });
-  if (mode && anonV()) claim().then(function () { mk(); start(mode); }, function () { mk(); say('The demo campaign is not answering right now. Please try again in a minute.'); });
+  if (mode && anonV()) claim().then(function () { holdName(); mk(); start(mode); }, function () { mk(); say('The demo campaign is not answering right now. Please try again in a minute.'); });
   else { mk(); if (mode && KEEP.name) start(mode); else if (mode) who(mode); else say('Pick a book. The test bot works it on the real app.'); }
 })();
 </script>
