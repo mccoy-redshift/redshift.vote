@@ -117,7 +117,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.76): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.77): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -1392,7 +1392,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.76","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.77","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1458,8 +1458,10 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   function dash(on) { var d = $('dash'), f = $('dashf'); d.className = on ? 'on' : ''; $('stage').style.display = on ? 'none' : ''; $('car').style.display = on ? 'none' : ''; $('thermo').style.display = on ? 'none' : ''; $('dbtn').classList.toggle('on', !!on);
     all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', !on && b.getAttribute('data-m') === mode); });
     if (!on) return; f.style.height = Math.max(300, window.innerHeight - d.getBoundingClientRect().top - 12) + 'px'; say('Loading the demo campaign\u2019s dashboard\u2026');
-    dsd(false).then(function (r) { if (!/\bon\b/.test(d.className)) return; if (!r || !r.ok || !r.html) throw new Error((r && r.msg) || 'no page'); f.srcdoc = r.html;
-      say('The demo campaign\u2019s dashboard: Ralph and Tammy\u2019s work, and every demo run here.'); }).catch(function () { say('The dashboard is not answering right now. Please try again in a minute.'); }); }
+    // (Rich 18:49: "demo starts at 0 votes with no fake people") before anyone's demo the Dashboard has no campaign to show: the page says so
+    dsd(false).then(function (r) { if (!/\bon\b/.test(d.className)) return; if (!r || !r.ok || !r.html) throw new Error((r && r.msg) || 'no page'); var t = r.tot || {};
+      if (!((t.doors || 0) + (t.calls || 0) + (t.texts || 0))) { f.srcdoc = '<p style="font:16px system-ui,sans-serif;color:#0B1A4F;padding:28px;text-align:center">No one has run a demo yet.<br>Pick a walk, call or text book: its work shows up here.</p>'; say('The demo campaign\u2019s dashboard.'); return; }
+      f.srcdoc = r.html; say('The demo campaign\u2019s dashboard: every demo run here, added up.'); }).catch(function () { say('The dashboard is not answering right now. Please try again in a minute.'); }); }
   $('dbtn').onclick = function () { dash(!/\bon\b/.test($('dash').className)); if (!/\bon\b/.test($('dash').className) && !started) say('Pick a book. The test bot works it on the real app.'); };
   window.addEventListener('resize', function () { var f = $('dashf'); if (/\bon\b/.test($('dash').className)) f.style.height = Math.max(300, window.innerHeight - $('dash').getBoundingClientRect().top - 12) + 'px'; });
   // ---------- the phone, sized to the window ----------
