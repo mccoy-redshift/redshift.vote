@@ -23,6 +23,7 @@
 .rp-why{margin:10px 0 0;padding:10px;border-radius:10px;background:#fff3cd;color:#5c4400}
 .rp-hint{font-size:12px;color:#666;margin:6px 2px 0}.rp-ord{opacity:.55;cursor:default}.rp-ord.no{opacity:1;background:#fff3cd;color:#5c4400}
 .rp-ban{position:absolute;left:10px;right:10px;top:52px;z-index:40;padding:10px 12px;border-radius:12px;background:#1d1d1f;color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}.rp-ban[hidden]{display:none}
+.rp-fin{margin:12px 10px 0}.rp-fin summary{cursor:pointer;color:#666;font-weight:600;padding:4px 2px}.rp-fin .rp-tile{margin-left:0}
 .rp-tw{display:flex;align-items:center}.rp-tw .rp-tile{flex:1}.rp-gb{margin:8px 10px 0 0;width:36px;height:36px;border:0;border-radius:18px;background:#eee;color:#666;font-size:20px}
 .rp-nb{display:block;flex:0 0 auto;width:calc(100% - 20px);margin:16px 10px}.rp-nbk{padding:4px 10px 16px}.rp-nbk h4{margin:14px 0 6px;font-size:14px;color:#444}
 .rp-seg{display:flex;gap:6px;flex-wrap:wrap}.rp-seg button{flex:1;min-width:48px;padding:10px 6px;border:1px solid #ccc;border-radius:10px;background:#fff}.rp-seg button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
@@ -105,7 +106,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 #thermo .score .nr{display:flex;justify-content:center;gap:12px}#thermo .score .n{font:400 30px/1 Anton,Impact,sans-serif}
 #thermo .score .l{font:700 8px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;margin-right:-1.6px;margin-top:5px}
 #math{display:none;box-sizing:border-box;background:#fff;border:1px solid #dfe2ea;border-radius:12px;padding:10px 12px;font-size:12px;color:#1d1d1f}#math.on{display:block}#math.side{position:absolute;right:16px;z-index:3;overflow:auto}#math.slim{max-width:440px;margin:8px auto 0}
-#math .mh{font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;color:var(--navy);margin-bottom:8px}#math .ev{border-top:1px solid #eef0f4;padding:7px 0}#math .ev:first-of-type{border-top:0}#math .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}#math .eh span{color:var(--red);white-space:nowrap}#math .ln{color:#3b3f4a;margin-top:3px;line-height:1.35}#math .ln b{font-weight:600;color:#1d1d1f}#math.slim .ev:not(:first-of-type){display:none}
+#math .mh{font:700 11px/1 Poppins,system-ui,sans-serif;letter-spacing:1.6px;color:var(--navy);margin-bottom:8px}#math .ev{border-top:1px solid #eef0f4;padding:7px 0}#math .ev:first-of-type{border-top:0}#math .eh{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--navy)}#math .eh span{color:var(--red);white-space:nowrap}#math .pq,#math .eh span.pq{color:#1e88e5}#math .ln{color:#3b3f4a;margin-top:3px;line-height:1.35}#math .ln b{font-weight:600;color:#1d1d1f}#math.slim .ev:not(:first-of-type){display:none}
 #thermo .score .pd{font:700 11px/12px Poppins,system-ui,sans-serif;color:#1e88e5;height:12px;margin-top:3px}
 #thermo.slim .score{margin-top:8px;padding:9px 8px 10px}#thermo.slim .score .nr{gap:28px}#thermo.slim .score .n{font-size:26px}
 #thermo .plus{position:absolute;left:62%;font:700 15px Poppins,sans-serif;color:var(--red);opacity:0;transition:transform 1.4s ease-out,opacity 1.4s ease-out;pointer-events:none}
@@ -128,7 +129,7 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.84): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.85): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -355,7 +356,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   function go(name, a) {
     var n = ++step, main = $('.rp-main'), live = function () { return n === step; }, asks = { books: 1, lists: 1, asking: 1, opening: 1, ordering: 1 };
     S.scr = name; S.view = name === 'book' ? 'book' : name === 'lists' || name === 'form' || name === 'asking' || name === 'ordering' ? 'new' : 'home';
-    if (name !== 'book') S.book = null;
+    if (name !== 'book') { if (S.book) keepProg(S.book); S.book = null; }   // (2.1.85) the book's count kept as it is left
     $('.rp-back').hidden = name === 'mine' || !!asks[name];
     $('.rp-title').textContent = S.book ? (S.book.nickname || S.book.key) : S.view === 'new' ? 'New Books' : 'My Books';
     root.querySelector('.rp').classList.toggle('tb', name === 'book' && S.book.mode === 'text');   // the Text Blast has 1.0's own header (its band)
@@ -383,7 +384,9 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
         if (r.norun || r.h || r.why) put('rs2_ask', null);
         if (r.norun) return go('form', 'Not taken: ' + (r.msg || 'no test running') + '.');
         if (r.why) return go('form', r.why);
-        if (r.h) { gt('make', a.t0); if (r.tile) { var gone = J('rs2_gone', {}); S.books = (J('rs2_books', null) || S.books || []).filter(function (b) { return b.handle !== r.h && !gone[b.handle]; }); S.books.unshift(r.tile); put('rs2_books', S.books); return go('mine'); }
+        // (2.1.85) a book handed over that the book builder still has to bind to this person (the demo's queue: 45 bookpipe.js BOOKQ): wake, and this
+        // phone starts a builder as for a request (not waited for)
+        if (r.h) { gt('make', a.t0); if (r.wake) build(0, r.wake); if (r.tile) { var gone = J('rs2_gone', {}); S.books = (J('rs2_books', null) || S.books || []).filter(function (b) { return b.handle !== r.h && !gone[b.handle]; }); S.books.unshift(r.tile); put('rs2_books', S.books); return go('mine'); }
           return go('books', 'fresh'); }
         if (r.wake) build(0, r.wake);   // (no book builder running: this phone starts one, and does not wait for it)
         a.sent = 1; put('rs2_ask', a); note('Making your book&hellip;', 'building'); later(function () { if (live()) go('asking', a); }, r.wake ? 300 : 1000); }); }
@@ -410,13 +413,21 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       return DB.get('book:' + a).then(function (cb) { if (!live()) return; if (cb && cb.handle) return show(cb); fetch(); }, function () { if (live()) fetch(); }); }
     if (S.book.mode === 'walk') walk(); else if (S.book.mode === 'call') list('call'); else blast();
   }
+  // (2.1.85, Rich 17 Dec 14:03: "the walk book labels should show competion status or fully conplete") 1.0's My Books (rs/app.js; Rich 24 Oct:
+  // "each book shows Finished or how many are left"; "the mybook shows 4 doors left, but inside the book is 21/21": the count is the book's own
+  // count on this phone; "if they are complete, they should fall off my books or at least be in an archive", "a finished list is fine"): a book
+  // this phone has had open shows how many are left ("3 doors left", "4 people left") or Finished; Finished books go in their own list, Finished (n)
+  var PROG = J('rs2_prog', {});
+  function keepProg(b) { if (!b || !b.handle) return; var n = left(); PROG[b.handle] = { l: n, u: b.mode === 'walk' ? 'doors' : 'people' }; put('rs2_prog', PROG); }
   // My Books' tiles: this volunteer's books, each with its give-back X; and New Books
   function tiles() {
     var main = $('.rp-main'), ic = { walk: '&#128682;', call: '&#128222;', text: '&#128172;' };
     var gone = J('rs2_gone', {}), B = (S.books || []).filter(function (b) { return !gone[b.handle]; });
-    var h = B.map(function (b) {
+    var one = function (b) { var g = PROG[b.handle], st = g ? (g.l === 0 ? 'Finished' : g.l + ' ' + g.u + ' left') : (b.mode === 'walk' ? b.doors + ' doors' : b.people + ' people');
       return '<div class="rp-tw"><button class="rp-tile" data-book="' + esc(b.handle) + '"' + (b.req ? ' data-req="' + esc(b.req) + '"' : '') + '><span class="rp-ic">' + (ic[b.mode] || '') + '</span><span class="rp-tt"><b>' + esc(b.nickname || b.key) + '</b>' +
-        '<small>' + esc(b.jurisdiction || '') + ' &middot; ' + (b.mode === 'walk' ? b.doors + ' doors' : b.people + ' people') + '</small></span></button><button class="rp-gb" data-gb="' + esc(b.handle) + '" aria-label="Give back">&times;</button></div>'; }).join('');
+        '<small>' + esc(b.jurisdiction || '') + ' &middot; ' + st + '</small></span></button><button class="rp-gb" data-gb="' + esc(b.handle) + '" aria-label="Give back">&times;</button></div>'; };
+    var fin = B.filter(function (b) { return PROG[b.handle] && PROG[b.handle].l === 0; }), open = B.filter(function (b) { return fin.indexOf(b) < 0; });
+    var h = open.map(one).join('') + (fin.length ? '<details class="rp-fin"><summary>Finished (' + fin.length + ')</summary>' + fin.map(one).join('') + '</details>' : '');
     // (2.1.18) a book on order: greyed, being made; refused: why, and a dismiss
     var kind = { walk: 'Walk', call: 'Call', text: 'Text' };
     h += orders().map(function (x) { return '<div class="rp-tw"><div class="rp-tile rp-ord' + (x.why ? ' no' : '') + '" data-order="' + esc(x.req) + '"' + (x.why ? ' data-why="' + esc(x.why) + '"' : '') + '><span class="rp-ic">' + (ic[x.mode] || '') + '</span><span class="rp-tt"><b>' + (x.why ? esc(x.why) : 'Being made&hellip;') + '</b>' +
@@ -485,7 +496,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // pop-up when a walk book's last door is scored (34 qrwalk.js wCongrats; Rich 24 Oct: "once i got to 21/21 you should have pop up a congrats"):
   // back on the map with every door scored, "Congratulations! You finished this book." and OK, once a book (the Text Blast's own is the same)
   var CGW = {};
-  function walkDone(b) { if (!b || b.mode !== 'walk' || !b.stops.length || CGW[b.handle] || !b.stops.every(function (s) { return stopState(s); })) return; CGW[b.handle] = 1;
+  function walkDone(b) { if (b && b.mode === 'walk') keepProg(b); if (!b || b.mode !== 'walk' || !b.stops.length || CGW[b.handle] || !b.stops.every(function (s) { return stopState(s); })) return; CGW[b.handle] = 1;
     var m = $('.rp-modal'); m.hidden = false;
     m.innerHTML = '<div class="rp-card" style="text-align:center"><div style="font-size:22px;font-weight:bold">Congratulations!</div><div>You finished this book.</div><button class="rp-btn" data-act="cg-ok">OK</button></div>';
     m.querySelector('[data-act="cg-ok"]').onclick = function () { m.hidden = true; }; }
@@ -779,7 +790,9 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     orders: function () { return orders(); },
     health: function () { return { level: H.level, why: H.why }; }, gets: function () { return S.gt; }, turns: function () { return { place: T.place, cap: T.cap, inflight: T.inflight }; },
     state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, sheet: S.sheet, health: H.level,
-      pend: OB.items.reduce(function (o, x) { o[x.k] = (o[x.k] || 0) + 1; return o; }, {}) }; } };   // (2.1.82) pend: the records on the phone not yet confirmed, by kind (door, call, text, giveback)
+      pend: OB.items.reduce(function (o, x) { o[x.k] = (o[x.k] || 0) + 1; return o; }, {}),   // (2.1.82) pend: the records on the phone not yet confirmed, by kind (door, call, text, giveback)
+      // (2.1.85) and each one: its kind, book, stop (a door, a household called), the people (Voter Book Index) of a door or call, the person texted
+      items: OB.items.map(function (x) { var r = x.r || {}; return { k: x.k, book: r.book, stop: r.stop, v: r.v, undo: !!r.undo, ppl: (r.ppl || []).map(function (p) { return p.v; }) }; }) }; } };
 };function RS2_LATER() {
   var due = [], seq = 0, tick = function () { var now = Date.now(), run = due.filter(function (d) { return d.t <= now; }); due = due.filter(function (d) { return d.t > now; }); run.forEach(function (d) { try { d.f(); } catch (e) {} }); };
   // (2.1.21, run 42, Rich 17:43: "i refreshed sheshkey and he took off. just clicking the tab seemed to do nothing") Chrome froze the tab and its
@@ -978,7 +991,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     // (2.1.27, run 48) a book in My Books it has not had, of the kind it is asking for, by the tile's icon as a person reads it (it took a text
     // book when it asked for a walk book, could not work it as a walk book, and left it there)
     var ICON = { walk: '\ud83d\udeaa', call: '\ud83d\udcde', text: '\ud83d\udcac' }, kind = function (t) { var i = t.querySelector('.rp-ic'); return i ? String(i.textContent || '').trim() : ''; };
-    var fresh = function () { var n = all('[data-book]').filter(function (t) { return !had[t.getAttribute('data-book')] && kind(t) === ICON[b.mode]; })[0]; return n ? n.getAttribute('data-book') : null; };
+    // (2.1.85) a book My Books shows in its Finished list is not looked in (a person reads Finished)
+    var fresh = function () { var n = all('[data-book]').filter(function (t) { return !had[t.getAttribute('data-book')] && kind(t) === ICON[b.mode] && !t.closest('.rp-fin'); })[0]; return n ? n.getAttribute('data-book') : null; };
     var mine = function (h) { M.had = (M.had || []).concat([h]); keep(); return h; };
     var waits = function () { return txt(q('[data-wait]')) || 'waiting for My Books'; };
     // (2.1.81, Rich 17 Dec 11:26: "before you order a new book, you should see if there are any unfinished books under that name for the type
@@ -1223,6 +1237,84 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
       .then(function () { M.cur = null; keep(); return next(); });
   }
   return { run: run };
+};function RS2_APLAN(P, S) {
+  var MODES = ['walk', 'call', 'text'];
+  var st = function (k) { return S[k] || (S[k] = { next: 0, tally: { walk: 0, call: 0, text: 0 }, none: {}, O: {}, nid: 0, seq: 0, last: null, lists: [], errs: [], Q: [], depth: 1 }); };
+  var same = function (a, b) { return a.mode === b.mode && a.size === b.size && a.campaign === b.campaign && a.area === b.area; };
+  var alts = function (o, lists) { var b = o.b, out = [];
+    [b, { mode: b.mode, size: b.size, campaign: b.campaign, area: '' }].concat((lists || []).filter(function (ci) { return ci !== b.campaign; }).map(function (ci) { return { mode: b.mode, size: b.size, campaign: ci, area: '' }; }))
+      .forEach(function (x) { if (!out.some(function (y) { return same(x, y); })) out.push(x); }); return out; };
+  // (2.1.27, Rich 14 Nov 22:30: "the A bot should not ask for more than is needed to achieve pitstop. it is ok for Abot to know those goals")
+  // (2.1.34, Rich 15 Nov 12:18-12:22: "when a book is ordered it comes w a quantity. why is that quantity not respected"; "wtf is yield. we have never
+  // discussed it"; "yes") each book counts what its plan says it gives: its 1.0 count, n (75 reference.js plans). 2.1.27-2.1.33 counted a book as its
+  // size times a guessed "yield" measured as books were worked; each move of the guess cancelled books already ordered and ordered others in their
+  // place (run 56: 36 cancelled, 14 of Rich McCoy's text books at once, then a text book of 278). A book with no n (a plan made before 2.1.34, or a
+  // book past the plan's) counts its size
+  var N = function (b) { return b && b.n !== undefined && b.n !== null ? Number(b.n) || 0 : Number(b && b.size) || 0; };
+  // the contacts a mode will have when the books on order are worked (a book being worked: at most its limit)
+  var proj = function (s, m) { var n = s.tally[m]; Object.keys(s.O).forEach(function (id) { var o = s.O[id]; if (o.b.mode === m) n += o.started ? Math.min(o.limit, N(o.b)) : N(o.b); }); return n; };
+  // books made ahead that the counts no longer need (the newest first): taken off the order, and their requests cancelled on the server. With each
+  // book's own count this finds none in a run that goes as planned; it stays for a book that gives more than its plan (a bot's count reached early)
+  // (2.1.36) not for a plan that covers the prebook: its books are its voters, all asked for (a book counts its doors or people there, not contacts)
+  var trim = function (p, s, ans) { if (p.prebook) return; var cnt = p.count || {}; MODES.forEach(function (m) {
+      for (var i = s.Q.length - 1; i >= 0 && proj(s, m) > (cnt[m] || 0); i--) { var id = s.Q[i], o = s.O[id]; if (!o || o.started || o.b.mode !== m) continue;
+        var rest = proj(s, m) - N(o.b); if (rest < (cnt[m] || 0)) break; s.Q.splice(i, 1); delete s.O[id]; (ans.drop = ans.drop || []).push({ id: id, mode: m, size: o.b.size }); } }); };
+  // (2.1.36, Rich 15 Nov 15:44: "if all the prebook pointers have been allocated to a book, then that V is done") a plan that covers the volunteer's
+  // prebook (p.prebook): its books are asked for in turn, all of them, and none past them; when the last is asked for the volunteer has no more
+  // (2.1.40, Rich 15 Nov 15:44, the same rule; 23:28 "make fixes and install") the prebook alone decides: the volunteer's kinds in turn (p.kinds), a
+  // standard book of the kind at a time, until New Books answers that its column is used up (fail: done, s.none); the volunteer is done when every
+  // kind is. 2.1.36-2.1.39 asked for a list of books and called the volunteer done at its end (run 61: rows of 8 columns in no book)
+  // (asked for ahead: only while the books ordered of a kind are short of its column's rows, units; the volunteer's own request goes on to the end,
+  // where New Books answers done)
+  var kindNow = function (p, s, ahead) { s.ord = s.ord || {}; return (p.kinds || []).filter(function (x) { return !s.none[x.mode] && (!ahead || (s.ord[x.mode] || 0) < ((p.units || {})[x.mode] || 0)); })[0] || null; };
+  var choose = function (p, s, ahead) { var B = p.books || [], cnt = p.count || {};
+    if (p.prebook) { var x = kindNow(p, s, ahead); if (!x) return null; s.ord[x.mode] = (s.ord[x.mode] || 0) + (Number(x.size) || 1); return { b: { mode: x.mode, size: Number(x.size) || 1, n: Number(x.size) || 1, campaign: Number(x.campaign) || 0, area: x.area || '' }, extra: false, ai: 0 }; }
+    for (;;) { var b = B[s.next], extra = false;
+      if (!b) { var m2 = MODES.filter(function (m) { return proj(s, m) < (cnt[m] || 0) && !s.none[m]; })[0]; if (!m2) return null;
+        var last = B.filter(function (x) { return x.mode === m2; }).pop() || {}, gap = Math.max(1, (cnt[m2] || 0) - proj(s, m2)); b = { mode: m2, size: gap, n: gap, campaign: last.campaign || 0, area: '' }; extra = true; }
+      else s.next++;
+      if (!extra && proj(s, b.mode) >= (cnt[b.mode] || 0)) continue;
+      return { b: { mode: b.mode, size: Number(b.size) || 1, n: N(b), campaign: Number(b.campaign) || 0, area: b.area || '' }, extra: extra, ai: 0 }; } };
+  var issue = function (s, o) { var id = ++s.nid; s.O[id] = o; return { id: id, ask: alts(o, s.lists)[0] }; };
+  return {
+    state: S,
+    step: function (k, seq, msg, lists) {
+      var p = P[k]; if (!p) return null; var s = st(k);
+      if (seq === s.seq && s.last) return s.last; if (seq < s.seq) return null;
+      if (lists && lists.length) s.lists = lists.map(Number).filter(Boolean);
+      msg = msg || {}; var ans = { t: 'plan', k: k, seq: seq }, o = s.O[msg.id], cnt = p.count || {};
+      s.Q = s.Q || []; s.depth = s.depth || 1;
+      if (msg.kind === 'order') { ans.asks = [];   // (2.1.23) its next book: the first made ahead for it, else a new one
+        while (s.Q.length && (!s.O[s.Q[0]] || (p.prebook && s.none[s.O[s.Q[0]].b.mode]))) { delete s.O[s.Q[0]]; s.Q.shift(); }
+        if (s.Q.length) { var q0 = s.Q.shift(); ans.asks.push({ id: q0, ask: alts(s.O[q0], s.lists)[s.O[q0].ai] }); }
+        else { var c = choose(p, s); if (c) ans.asks.push(issue(s, c)); }
+        if (!ans.asks.length && !Object.keys(s.O).length) { ans.done = true; ans.tally = s.tally; } }
+      else if (msg.kind === 'fail' && o) { var m = o.b.mode;
+        // (2.1.40) the prebook: its column used up, the kind is done (the books asked for ahead of it are taken off the order); another answer three
+        // times, the kind is given up and kept as an error
+        if (p.prebook) { delete s.O[msg.id]; s.Q = s.Q.filter(function (id) { var x = s.O[id]; if (x && x.b.mode === m && /^done: every/.test(msg.why || '')) { delete s.O[id]; return false; } return true; }); ans.asks = [];
+          if (/^done: every/.test(msg.why || '')) { s.none[m] = 1; ans.end = true; }
+          else { s.nf = s.nf || {}; s.nf[m] = (s.nf[m] || 0) + 1; if (s.errs.length < 40) s.errs.push(m + ' ' + o.b.size + ': ' + (msg.why || 'no book')); if (s.nf[m] >= 3) s.none[m] = 1; } }
+        else if (/no voters left/.test(msg.why || '') && o.ai + 1 < alts(o, s.lists).length) { o.ai++; ans.asks = [{ id: msg.id, ask: alts(o, s.lists)[o.ai] }]; }   // the same book asked for elsewhere
+        else { if (s.errs.length < 40) s.errs.push(m + ' ' + o.b.size + ': ' + (msg.why || 'no book')); if (o.extra) s.none[m] = 1; delete s.O[msg.id]; ans.asks = []; } }
+      else if (msg.kind === 'start' && o) { var m1 = o.b.mode, other = 0; s.ts = Number(msg.now) || Date.now();
+        Object.keys(s.O).forEach(function (id) { var x = s.O[id]; if (Number(id) !== Number(msg.id) && x.started && x.b.mode === m1) other += x.limit; });
+        // (2.1.40) a prebook book is worked to its end: its rows are the volunteer's contacts (the count does not cut it short)
+        o.limit = p.prebook ? 1e9 : Math.max(0, (cnt[m1] || 0) - s.tally[m1] - other); o.started = true; ans.limit = o.limit; if (!o.limit) delete s.O[msg.id]; trim(p, s, ans); }
+      else if (msg.kind === 'report' && o) { var made = Number(msg.made) || 0; if (s.ts) { var dt = (Number(msg.now) || Date.now()) - s.ts; s.tp = s.tp ? Math.round(s.tp * 0.7 + dt * 0.3) : dt; } s.tally[o.b.mode] += made; if (o.extra && !made) s.none[o.b.mode] = 1;
+        delete s.O[msg.id]; trim(p, s, ans); }
+      s.depth = s.Q.length; s.seq = seq; s.last = ans; return ans;
+    },
+    // (2.1.27, Rich 14 Nov 22:41-22:49: "depth is to build what a bot needs JIT. too early slows down for other bots. too late and we get bottleneck.
+    // Abot job is jit books"; "or maybe a better algorithm is to build as many ahead as possible but in an order that ensures no bot starves. this is
+    // probably the best approach") how long volunteer k's books in hand last: the contacts left in the book it is in (w.left) and the books made ahead
+    // for it (each at its own count, n), at its pace (w.pace ms a contact). null: nothing more to ask for (its counts are covered)
+    lasts: function (k, w) { var p = P[k]; if (!p) return null; var s = st(k); s.Q = s.Q || []; while (s.Q.length && !s.O[s.Q[0]]) s.Q.shift();
+      var cnt = p.count || {}; if (p.prebook ? !kindNow(p, s, true) : !MODES.some(function (m) { return proj(s, m) < (cnt[m] || 0) && !s.none[m]; })) return null;
+      var n = Number(w && w.left) || 0; s.Q.forEach(function (id) { var o = s.O[id]; if (o) n += N(o.b); }); return n * ((w && w.pace) || 1); },
+    // its next book, asked for ahead -> [{id, ask}] (none when its counts are covered)
+    ahead: function (k) { var p = P[k]; if (!p) return []; var s = st(k); s.Q = s.Q || []; var c = choose(p, s, true); if (!c) return []; var iq = issue(s, c); s.Q.push(iq.id); s.depth = s.Q.length; return [iq]; }
+  };
 };function RS2_CARPLAY(el, opt) {
   'use strict';
   opt = opt || {};
@@ -1448,7 +1540,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.84","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com","walkAreas":["Lake","Bridgman City","Lincoln Township","Chikaming Township","Hagar Township","St. Joseph Charter Township","Benton","St. Joseph City","New Buffalo Township","New Buffalo City","Benton Harbor City"]};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.85","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1530,11 +1622,24 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     if (o.o === 'Not Home - lit') return nm + ', lit drop: lift ' + f4(lit) + ' &times; (1 &minus; P(v) ' + f4(o.pv) + ') = ' + f4(o.tg);
     return nm + ', ' + esc(o.o.toLowerCase()) + ': 0'; }
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  function mathShow() { var M = $('math'); if (!ML.order.length) { M.className = ''; return; }
-    $('mlist').innerHTML = ML.order.slice(0, 40).map(function (k) { var e = ML.ev[k], t = e.rows.reduce(function (n, o) { return n + (o.m === 'Text' ? (o.tc ? Number(o.tc.c) : 0) : Number(o.tg) || 0); }, 0);
+  // (2.1.85, Rich 17 Dec 14:03: "the stop 1 stats were late showing up") a record on the phone shows at once, in 1.0's blue for "on the phone", until
+  // the server's numbers for it come back (the phone's outbox: app.state().items)
+  // (a record stays shown as on its way from when the phone has it until the server's numbers for it come back: it leaves the phone's outbox when the
+  // server has it in its pipe, seconds before the numbers)
+  ML.wait = {}; ML.wo = [];
+  function pendEv() { var it = []; try { it = app ? app.state().items || [] : []; } catch (e) {}
+    it.forEach(function (x) { if (x.k !== 'door' && x.k !== 'call' && x.k !== 'text') return; var bi = Number((/^b(\d+)\./.exec(x.book || '') || [])[1]) || 0;
+      var k = x.k === 'text' ? 't|' + bi + '|' + x.v : (x.k === 'door' ? 'D' : 'C') + '|' + bi + '|' + x.stop; if (ML.wait[k] || ML.ev[k]) return;
+      var a = ML.addr[bi + '#' + x.stop] || '', h = x.k === 'text' ? 'Text' + (ML.names[x.v] ? ' to ' + ML.names[x.v] : '') : (x.k === 'call' ? 'Call' : 'Stop ' + x.stop) + (a ? ' \u00b7 ' + a : '');
+      ML.wait[k] = { k: k, h: h, t: Date.now() }; ML.wo.unshift(k); });
+    ML.wo = ML.wo.filter(function (k) { var w = ML.wait[k]; if (ML.ev[k] || Date.now() - w.t > 180000) { delete ML.wait[k]; return false; } return true; });
+    return ML.wo.map(function (k) { return ML.wait[k]; }); }
+  function mathShow() { var M = $('math'), P = started ? pendEv() : []; ML.ps = P.map(function (e) { return e.k; }).join(','); if (!ML.order.length && !P.length) { M.className = ''; return; }
+    $('mlist').innerHTML = P.map(function (e) { return '<div class="ev"><div class="eh">' + esc(e.h) + '<span class="pq">on the phone</span></div><div class="ln pq">Sent to the server; its numbers come back in a few seconds.</div></div>'; }).join('') + ML.order.slice(0, 40).map(function (k) { var e = ML.ev[k], t = e.rows.reduce(function (n, o) { return n + (o.m === 'Text' ? (o.tc ? Number(o.tc.c) : 0) : Number(o.tg) || 0); }, 0);
       return '<div class="ev"><div class="eh">' + esc(e.h) + '<span>+' + f4(t) + ' votes</span></div>' + e.rows.map(function (o) { return '<div class="ln">' + mathLine(o, e.lit) + '</div>'; }).join('') + '</div>'; }).join('');
     var was = M.className; M.className = 'on ' + (was.indexOf('side') >= 0 ? 'side' : was.indexOf('slim') >= 0 ? 'slim' : ''); fit(); }
-  function math() { if (ML.busy || !started) return; ML.busy = true;
+  // (one ask at a time; an ask with no answer in 20 s no longer holds the next back)
+  function math() { if (ML.busy && Date.now() - ML.busy < 20000 || !started) return; ML.busy = Date.now();
     GW.get('math', [DEMO.kw.key, ML.last === null ? 0 : ML.last]).then(function (r) { ML.busy = false; if (!r || !r.ok) return;
       if (ML.last === null) { ML.last = Math.max(ML.l0 || 0, 0); }   // (the first answer: only this visit's records from here on)
       r.rows.filter(function (o) { return o.r > ML.last && o.u !== 'replaced'; }).forEach(function (o) {
@@ -1583,7 +1688,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   // while memoto is is on phone"), this phone's records the server has not confirmed yet (the phone's outbox, app.state().pend): +N, gone as they are
   var PD = { doors: 0, calls: 0, texts: 0 }, PK = { doors: 'door', calls: 'call', texts: 'text' };
   var score = function () { return '<div class="score"><div class="ti">DEMO CAMPAIGN</div><div class="nr">' + SCF.map(function (f) { return '<div><div class="n">' + Math.round(TH.ss[f]).toLocaleString('en-US') + '</div><div class="l">' + f.toUpperCase() + '</div><div class="pd">' + (PD[f] ? '+' + PD[f] : '') + '</div></div>'; }).join('') + '</div></div>'; };
-  setInterval(function () { var p = {}; try { p = app ? app.state().pend || {} : {}; } catch (e) {} var ch = false; SCF.forEach(function (f) { var n = Number(p[PK[f]]) || 0; if (n !== PD[f]) { PD[f] = n; ch = true; } }); if (ch && TH.v !== null) drawT(TH.shown); }, 300);
+  setInterval(function () { var p = {}; try { p = app ? app.state().pend || {} : {}; } catch (e) {} var ch = false; SCF.forEach(function (f) { var n = Number(p[PK[f]]) || 0; if (n !== PD[f]) { PD[f] = n; ch = true; } }); if (ch && TH.v !== null) drawT(TH.shown);
+    if (started && typeof pendEv === 'function') { var ps = pendEv().map(function (e) { return e.k; }).join(','); if (ps !== ML.ps) mathShow(); } }, 300);
   var f2 = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function drawT(val) { var el = $('thermo'); if (!el) return; if (TH.v === null) { el.innerHTML = ''; return; } var pct = Math.max(0, Math.min(1, val / TH.goal)), g = TH.goal.toLocaleString('en-US');
     if (/\bslim\b/.test(el.className)) { el.innerHTML = '<svg viewBox="0 0 440 58"><text x="0" y="16" font-size="14" font-weight="700" fill="#0B1A4F">Demo campaign</text><text x="440" y="16" font-size="13" text-anchor="end" fill="#5d6170">Votes to Win ' + g + '</text>' +
@@ -1631,22 +1737,33 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     $('car').className = 'on'; fit(); }
   setInterval(function () { if (cp && app && mode === 'walk') try { cp.show(app.car()); } catch (e) {} }, 200);
   // ---------- the bot ----------
-  // the admin bot's part, as the demo needs it: one book of the kind picked. A walk book of 5 doors from the demo's townships in turn (Lake first,
-  // Sawyer's, where Rich's 2.1.73 walk book was: houses on a few streets, to drive to and walk between; the next township when one has no voters
-  // left), worked to its end; a text book of 5 people, worked to its end with Auto Text (Rich 18:07: "change the text demo to use the autotext
-  // option"); a call book of 25 people, 5 calls made and the book given back (the builder makes a 5-person call book of one or two households, often
-  // one: 5 calls show the calling)
+  // (2.1.85, Rich 17 Dec 14:15-14:18: "why are we not using 2.0 code for everything ... why in the worlds would you write your own variant"; "yes", 2.0's
+  // Admin Bot in the demo) the bot's admin bot is 2.0's: RS2_APLAN, as on the test bench's wall, answers the bot's questions (its next book, how many
+  // contacts in it, when it is done) from the visitor's plan: one book, its count. 2.1.73-2.1.84 had a stand-in here that ordered one book when the
+  // bot reached New Books, so every visitor waited for a book to be built.
+  // The books are made ahead by the server (45 bookpipe.js BOOKQ, Rich 14:18: "the books can be made when pitstop loads as long as it's on a server
+  // thread. and make sure you dont build ahead if we already have a full book queue"; "the book que should be agnostic and should bind to a person
+  // when that person is handed it after a reqeust"): the queue is topped up as the pit stop loads, as this page loads and when the bot has been
+  // handed a book (bookq; its answer's wake: no builder running, this page starts one and does not wait for it). The first book is the queue's own:
+  // a walk book of 5 doors in the queue's township (Lake first, where Rich's 2.1.73 walk book was), worked to its end; a text book of 5 people,
+  // worked to its end with Auto Text (Rich 18:07: "change the text demo to use the autotext option"); a call book of 25 people, 5 calls made and
+  // the book given back (5 calls show the calling)
+  var QB = { walk: { mode: 'walk', size: 5, campaign: DEMO.campaign, area: '' }, call: { mode: 'call', size: 25, campaign: DEMO.campaign, area: '' }, text: { mode: 'text', size: 5, campaign: DEMO.campaign, area: '' } };
+  var bookq = function () { return GW.get('bookq', []).then(function (r) { if (r && r.books) QB = r.books; if (r && r.wake) GW.post('build', [270000, r.wake, 'bookq']).catch(function () {}); return r; }); };
+  var QP = bookq().catch(function () {});   // (as the page loads)
+  // the plan: one book (b) and the contacts to make (n); the bot's questions answered by RS2_APLAN; the queue topped up when the bot starts its book.
+  // toEnd: the book worked to its end, so the plan's count is what the book in hand holds: a book of the visitor's the bot took up again (2.1.81: an
+  // unfinished book first; it is open on the phone as the bot starts it) counts the contacts left in it, not the size asked for (else the plan would
+  // be short and RS2_APLAN would order one more book to make up the count)
+  function coachFor(b, n, toEnd) { var P = { 0: { name: DEMO.kw.name, key: DEMO.kw.key, count: {}, books: [b] } }, A = null; P[0].count[b.mode] = n; A = RS2_APLAN(P, {});
+    return function (seq, msg, lists) {
+      if (msg && msg.kind === 'start') { bookq().catch(function () {}); var bk = app && app.book(), s0 = A.state[0];
+        if (toEnd && bk && bk.mode === b.mode && app.left) P[0].count[b.mode] = (s0 ? s0.tally[b.mode] || 0 : 0) + (Number(app.left()) || 0); }
+      return Promise.resolve(A.step(0, seq, msg, lists) || {}); }; }
   function start(m) {
     started = true; all('#modes [data-m]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-m') === m); });
     say('Connecting to the demo campaign\u2026');
-    var areas = m === 'walk' ? DEMO.walkAreas.slice() : [''], ask = function () { var a = { mode: m, size: m === 'call' ? 25 : 5, campaign: DEMO.campaign }; if (areas[0]) a.area = areas[0]; return { asks: [{ id: 1, ask: a }] }; }, asked = false;
-    var coach = function (seq, msg) {
-      if (msg.kind === 'order') { if (asked) return Promise.resolve({ done: true }); asked = true; return Promise.resolve(ask()); }
-      if (msg.kind === 'fail') { areas.shift(); return Promise.resolve(areas.length ? ask() : {}); }
-      if (msg.kind === 'start') return Promise.resolve({ limit: m === 'call' ? 5 : 99 });
-      return Promise.resolve({});
-    };
-    runBot(m, coach);
+    Promise.race([QP, new Promise(function (ok) { setTimeout(ok, 8000); })]).then(function () { var q = QB[m]; runBot(m, coachFor({ mode: m, size: q.size, campaign: q.campaign, area: q.area || '' }, m === 'call' ? 5 : q.size, m !== 'call')); });
   }
   // (2.1.84, Rich 17 Dec 13:03-13:08: "after the walkbook completes, there needs to be an option to continue. so i think after the intial demo is done,
   // then the buttons on top should revert to new books and my books to allow the user to keep going"; "i'd say the user picks new book, then the
@@ -1684,9 +1801,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var a = { mode: md ? md.getAttribute('data-nm') : 'walk', size: sz ? Number(sz.getAttribute('data-ns')) : Number(Z && Z.value) || 5, campaign: L ? Number(L.value) || DEMO.campaign : DEMO.campaign };
     if (R && R.value) a.area = R.options[R.selectedIndex].textContent;
     nbPick = null; $('shield').hidden = false; $('nbbtn').classList.remove('on');
-    var asked = false, coach = function (seq, msg) { if (msg.kind === 'order') { if (asked) return Promise.resolve({ done: true }); asked = true; return Promise.resolve({ asks: [{ id: 1, ask: a }] }); }
-      if (msg.kind === 'start') return Promise.resolve({ limit: 100000 }); return Promise.resolve({}); };
-    setTimeout(function () { runBot(a.mode, coach); }, 300); }, true);
+    // (2.1.85) the visitor's book is the plan: the book picked, worked to its end (its size)
+    setTimeout(function () { runBot(a.mode, coachFor({ mode: a.mode, size: a.size, campaign: a.campaign, area: a.area || '' }, a.size, true)); }, 300); }, true);
   // (2.1.84) the name this visitor was given (anon) is held while the page is open (asked again every minute) and let go when it is closed
   var holdName = function () { setInterval(function () { GW.get('anon', [KEEP.tok]).catch(function () {}); }, 60000);
     addEventListener('pagehide', function () { try { navigator.sendBeacon(DEMO.url, JSON.stringify({ fn: 'anon', args: [KEEP.tok, 1] })); } catch (e) {} }); };
