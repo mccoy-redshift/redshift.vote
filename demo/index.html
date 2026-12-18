@@ -12,7 +12,7 @@
 <style>
 .rp{font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d1d1f;background:#f2f2f7;height:100%;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .rp *{box-sizing:border-box}.rp button{font:inherit;cursor:pointer}
-.rp.tb .rp-top,.rp.tb .rp-pit{display:none}.rp.tb .rp-main{background:#fff}
+.rp.tb .rp-top,.rp.tb .rp-pit,.rp.qw .rp-top,.rp.qw .rp-pit{display:none}.rp.tb .rp-main{background:#fff}
 .rp-top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#b3121b;color:#fff}.rp-title{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;background:#3c3}.rp-dot.yellow{background:#fc0}.rp-dot.red{background:#f33}
 .rp-menu{background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:0 2px 0 10px}.rp-back{background:none;border:0;color:#fff;font-size:26px;line-height:1;padding:0 6px}.rp-badge{font-size:12px;background:rgba(255,255,255,.2);border-radius:10px;padding:2px 8px}.rp-badge.wait{background:#ffd60a;color:#000}
@@ -28,27 +28,7 @@
 .rp-nb{display:block;flex:0 0 auto;width:calc(100% - 20px);margin:16px 10px}.rp-nbk{padding:4px 10px 16px}.rp-nbk h4{margin:14px 0 6px;font-size:14px;color:#444}
 .rp-seg{display:flex;gap:6px;flex-wrap:wrap}.rp-seg button{flex:1;min-width:48px;padding:10px 6px;border:1px solid #ccc;border-radius:10px;background:#fff}.rp-seg button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
 .rp-ic{font-size:24px}.rp-tt{display:flex;flex-direction:column}.rp-tt small{color:#666}
-.rp-map{flex:1;min-height:220px;background:#e5e5ea}.rp-plot{width:100%;height:100%}.rp-g circle{fill:#e53935;stroke:#fff;stroke-width:2}.rp-g text{fill:#fff;font-size:10px;text-anchor:middle;font-weight:700}
-.rp-g.pend circle{fill:#1e88e5}.rp-g.con circle{fill:#2e7d32}.rp-g.tried circle{fill:#f59e0b}.rp-g.gone circle{fill:#757575}.rp-g.on circle{stroke:#fff;stroke-width:5}
-.rp-pin{width:26px;height:26px;border-radius:50%;background:#e53935;color:#fff;font:700 11px/22px sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.rp-pin.pend{background:#1e88e5}.rp-pin.con{background:#2e7d32}.rp-pin.tried{background:#f59e0b}.rp-pin.gone{background:#757575}.rp-pin.on{border-width:4px;transform:scale(1.3)}
-.rp-stop{background:#fff;padding:8px 10px;border-top:1px solid #ddd}.rp-sn,.rp-sh{display:flex;align-items:center;gap:8px}.rp-sn span,.rp-sh span{flex:1;display:flex;flex-direction:column}.rp-sn small,.rp-sh small{color:#666}
-.rp-arrow{border:0;background:#e5e5ea;border-radius:8px;width:40px;height:36px}
-.rp-row{display:flex;gap:8px;margin-top:8px}.rp-btn{flex:1;border:0;border-radius:10px;padding:10px;background:#b3121b;color:#fff;font-weight:600}.rp-btn.alt{background:#e5e5ea;color:#1d1d1f}.rp-btn.sm{flex:0 0 auto;padding:6px 12px}
-.rp-prog{font-size:12px;color:#666;text-align:center;margin-top:6px}
-.rp-sheet{position:absolute;inset:0;background:#f2f2f7;overflow:auto;z-index:1000;padding-bottom:30px}.rp-sh{position:sticky;top:0;background:#fff;padding:8px 10px;border-bottom:1px solid #ddd;z-index:2}
-.rp-box{background:#fff;margin:8px 10px 0;border-radius:12px;padding:10px}.rp-p.on{outline:2px solid #34c759}
-.rp-nh,.rp-yn{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rp-nh button,.rp-yn button,.rp-five button{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:6px 8px}
-.rp-nh button.on,.rp-yn button.on,.rp-five button.on{background:#b3121b;border-color:#b3121b;color:#fff}.rp-five button.z.on{background:#8e8e93;border-color:#8e8e93}
-.rp-ck{display:flex;gap:10px;align-items:flex-start}.rp-ck input{width:22px;height:22px;margin-top:2px}.rp-ck span{display:flex;flex-direction:column}.rp-ck small{color:#666}
-.rp-hd{background:#3a3a3c;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;text-align:center;padding:6px 10px;border-radius:8px;margin:10px 0 6px}.rp-flag{color:#b3121b}.rp-q{margin-top:10px}.rp-q.off{opacity:.6}.rp-qt{font-weight:600;margin-bottom:4px}.rp-five{display:flex;flex-wrap:wrap;gap:4px}.rp-five button{flex:1 1 30%;font-size:13px}
-.rp-note-in{width:100%;min-height:60px;border:1px solid #c7c7cc;border-radius:8px;padding:8px;font:inherit}.rp-msg{color:#b3121b;margin:8px 12px;font-weight:600}
-.rp-sw{display:flex;gap:10px;align-items:center;font-weight:600}.rp-sw input{width:22px;height:22px}
-.rp-num{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.rp-call{border:0;background:#34c759;color:#fff;border-radius:8px;padding:6px 10px}.rp-dot{font-size:12px;color:#666}.rp-dot.w{color:#b3121b}
-.rp-mini{border:1px solid #c7c7cc;background:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
-.rp-lst{padding-bottom:20px}.rp-script{background:#fff;margin:8px 10px;border-radius:12px;padding:10px}.rp-script summary{font-weight:600}.rp-script p{margin:8px 0 0;font-size:14px}
-.rp-hh{display:flex;align-items:center;gap:8px;background:#fff;margin:6px 10px 0;border-radius:12px;padding:10px}.rp-hh.talk{border-left:5px solid #34c759}.rp-hh.nh,.rp-hh.lit{border-left:5px solid #ff9f0a}
-.rp-hha{flex:1;display:flex;flex-direction:column}.rp-hha small{color:#666}.rp-sent{color:#34c759;font-weight:600}
+.rp-btn{flex:1;border:0;border-radius:10px;padding:10px;background:#b3121b;color:#fff;font-weight:600}.rp-btn.alt{background:#e5e5ea;color:#1d1d1f}
 .rp-modal{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;z-index:2000}.rp-modal[hidden]{display:none}
 .rp-card{background:#fff;border-radius:14px;padding:16px;width:86%;display:flex;flex-direction:column;gap:8px}.rp-card h3{margin:0 0 4px;font-size:16px}
 .rp-in{border:1px solid #c7c7cc;border-radius:8px;padding:10px;font:inherit}
@@ -138,13 +118,13 @@ body{background:var(--bg);color:var(--navy);font:15px/1.35 Poppins,system-ui,-ap
 <div id="car"><div id="carbox"></div><div class="cap">CarPlay</div><!-- (2.1.87, Rich 17 Dec 15:57: "drop the note that says in the car and just label it as carplay") --></div>
 <div id="thermo"></div>
 <div id="math"><div class="mh">THE MATH: VOTES GAINED</div><div id="mlist"></div></div>
-<div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or skip to watch Jake Anomy (another Anomy when Jake is already out).</p><div id="whobtn"></div><button id="whoskip">Skip</button></div></div>
+<div id="who"><div class="card"><b>Who’s volunteering?</b><p>Sign in with Google to put your first name and last initial on the demo campaign’s shared Dashboard, or continue as a guest to watch Jake Anomy (another Anomy when Jake is already out).</p><div id="whobtn"></div><button id="whoskip">Continue as guest</button></div></div>
 <div id="dash"><iframe id="dashf" title="Dashboard" sandbox="allow-scripts allow-popups"></iframe></div>
 <div id="stage"><div id="phone"></div><div id="shield"></div>
 <!-- (Rich, 15 Dec 19:37: "the demo screen should just have the 3 red buttons or the 3 blue outline buttons. we dont need them all": the outline buttons stay) --></div>
 <!-- (Rich, 15 Dec 19:36: "on the demo screen, get rid of the line about made up data") -->
 <script>
-// ---------- Red Shift 2.0, as installed (2.1.87): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
+// ---------- Red Shift 2.0, as installed (2.1.88): the phone app, the virtual phone, the test bot, CarPlay; the demo's roads ----------
 var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: function (fn, a) { return api(fn, a); }, post: function (fn, a) { return api(fn, a); } }; },"http":function (url, anon) {
     var ok = function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }, cr = anon ? 'omit' : 'include';
     return { name: 'http', get: function (fn, a) { return fetch(url + '?api=' + encodeURIComponent(fn) + '&a=' + encodeURIComponent(JSON.stringify(a || [])), { credentials: cr }).then(ok); },
@@ -156,11 +136,9 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   '/s/vr/': ['Vote Red. Save Michigan.', 'Vote early or on Nov 3', 'https://redshift.vote/s/bc/vg-front.jpg'], '/s/gr/': ['Please return your absentee ballot.', "Mail, drop box, clerk's office, or in person", 'https://redshift.vote/share-card.png'] };
 // 1.0's Text Blast stylesheet, carried as it is (97q hhlist.js CSS; the side stripes held inside the screen instead of the browser window)
   var HL_CSS = ".hl:before,.hl:after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:22px;z-index:6;pointer-events:none;background:linear-gradient(90deg,#d61628 0 25%,#fff 25% 37%,#0a1a6e 37% 62%,#1ec8e0 62% 75%,#fff 75% 82%,#1a4aff 82%)}.hl:after{left:auto;right:0;transform:scaleX(-1)}.hl{position:relative;background:#fff;color:#16181c;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;margin-top:8px;overflow-x:clip}.hlband{position:sticky;top:0;z-index:5;background:#16181c;color:#f1ece3;padding:10px 34px 12px}.hlin{position:absolute;left:0;right:0;top:100%;margin:0!important;flex-direction:column;align-items:center;pointer-events:none}.hlin>*{pointer-events:auto}.hlin .hlinx{margin:0;padding:10px 16px 12px 36px;background:#16181c;max-width:560px;box-sizing:border-box}.hlband+*{margin-top:44px}.hlck{display:inline-flex;align-items:center;gap:8px;margin:0 12px 0 0;font-size:14px;color:#fff;cursor:pointer}.hlck b{font-weight:600}.hlck input{width:20px;height:20px;margin:0;accent-color:#ff2b3d}.hlband.fold .hlbs,.hlband.fold .hlin,.hlband.fold .hlinx{display:none!important}.hlbs{display:flex;align-items:stretch;gap:8px}.hlin{display:flex;justify-content:center;margin-top:8px}.hlinb{width:230px;height:40px;margin:0;padding:0 0 10px;border:0;border-radius:0;background:#f1ece3;color:#16181c;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%)}.hlinb.up{padding:10px 0 0;clip-path:polygon(50% 0,100% 36%,100% 100%,0 100%,0 36%)}.hlinx{margin:10px 0 2px;padding-left:22px;font-size:16px;line-height:1.45;color:#fff}.hlinx li{margin:4px 0}.hltb.tb{justify-content:space-between}.hltb.tb .rk b{opacity:1}.hlatb{width:auto;margin:0;padding:10px 20px;border:0;border-radius:22px;background:#0b5d2a;color:#fff;font-size:16px;font-weight:700}.hlatb:disabled{opacity:.4}.hlatb.stop{background:#b3121f;margin-left:8px}.hltb.tb .hlatb:first-of-type{margin-left:auto}.hli.tbk{gap:10px;cursor:pointer}.hli.tbk input{-webkit-appearance:none;appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border:2px solid #fff;border-radius:4px;background:transparent;position:relative}.hli.tbk input:checked{background:#fff}.hli.tbk input:checked:after{content:\"\";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid #0b5d2a;border-width:0 3px 3px 0;transform:rotate(45deg)}.hltb{display:flex;justify-content:flex-end;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #3a3f49;font-size:14px;color:#fff}.hltb{flex-wrap:wrap;row-gap:6px}.hltb .rk+.rk{margin-left:22px}.hltb .rk b{white-space:nowrap}.hltb .rk+.rk:before{content:\"\";display:inline-block;width:1px;height:20px;background:#3a3f49;margin-right:22px}.hltb .rk{margin:0}.hltb .rkw{gap:8px}.hlci{position:relative;flex:none;width:20px;height:20px;margin:0 0 0 4px;padding:0;border:0;border-radius:50%;background:#1565c0;color:#fff;font:700 13px/20px Georgia,serif;text-align:center;cursor:pointer}.hlci::after{content:attr(data-si);display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:20;width:max-content;max-width:240px;padding:6px 9px;border-radius:8px;background:#fff;color:#16181c;font:400 13px/1.35 Arial,Helvetica,sans-serif;text-align:left;white-space:pre-line;box-shadow:0 2px 8px rgba(0,0,0,.4)}.hlci:hover::after,.hlci.on::after{display:block}.hltb .rkb{width:auto;margin:0;padding:4px 2px;border:0;background:none;color:#fff;font:700 14px Arial,Helvetica,sans-serif;cursor:pointer}.hltb .rkw.pc .rkb.c,.hltb .rkw:not(.pc) .rkb.p{opacity:.45}.hltb .rkt{display:inline-flex;cursor:pointer;position:relative;flex:0 0 50px;width:50px;height:28px}.rkt i{display:block;flex:0 0 50px;width:50px;height:28px}.rkw .rkb{flex:0 0 auto}.hlnl{display:block;width:140px;margin:0 0 -4px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0b5d2a}.hlnl.ll{color:#b3121f}.hli.num{background:#fff;color:#0b5d2a;border:2px solid #0b5d2a;font-size:15px}.hli.num.ll{background:#fff;color:#b3121f;border-color:#b3121f}.hlbtr{display:flex;align-items:center;gap:10px;margin:0 0 8px}.hllogo{flex:0 0 64px;width:64px;height:64px;border-radius:10px}.hlnav{flex:0 0 auto;display:flex;gap:6px}.hlnav .hlhome{display:none;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #5a6478;border-radius:50%;color:#fff;font-size:22px;line-height:1;text-decoration:none}.hlnav button{width:36px;height:36px;margin:0;padding:0;border:1px solid #5a6478;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1}.hlbt{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;font:700 clamp(17px,5vw,28px)/1.2 Arial,Helvetica,sans-serif;color:#fff;margin:0}.hlst{flex:1 1 0;min-width:0;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}.hlst i{display:block;font-style:normal;font-size:clamp(9px,2.4vw,14px);font-weight:700;letter-spacing:0;text-transform:uppercase;color:#b0b6c0;white-space:normal;line-height:1.15;overflow-wrap:break-word}.hln .bugi{vertical-align:middle;margin-left:4px;color:#9aa1ad}.hlst b{display:block;font-size:clamp(22px,7.5vw,38px);line-height:1.1}.hlband .bugi{align-self:center;margin-left:6px}.hl .hhr{flex-wrap:wrap}.hl .hhr button{flex:1 1 auto;white-space:nowrap;padding:9px 8px;font-size:13px}.hlpv{display:flex;flex-direction:column;width:100%;margin:8px 0 14px;padding:0;border:1px solid #c9ccd3;border-radius:14px;overflow:hidden;background:#e9eaee;text-align:left;cursor:pointer}.hlpv img{display:block;width:100%;max-height:220px;object-fit:cover}.hlpvt{display:block;padding:9px 12px 10px;color:#16181c;font:14px/1.35 system-ui,-apple-system,sans-serif}.hlpvt b{display:block;font-size:15px}.hlpvt span{display:block;color:#3a3f49}.hlpvt i{display:block;font-style:normal;color:#6b717c;font-size:12px;margin-top:3px}.hlpvo{position:fixed;inset:0;z-index:2147483000;background:rgba(0,8,30,.75);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}.hlpvb{position:relative;width:min(420px,100%);height:min(780px,92vh);background:#fff;border-radius:18px;overflow:hidden}.hlpvs{position:absolute;inset:0}.hlpvs iframe{display:block;width:100%;height:100%;border:0}.hlopt{color:#3a3f49;font-size:15px;margin:0 0 14px}.hlpvx{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#16181c;color:#fff;font-size:24px;line-height:40px;cursor:pointer}.hlpend{margin:14px 0 4px;padding:12px 14px;border:2px solid #9aa1ad;border-radius:8px;background:#ecebe7;color:#3a3f49;font-size:15px;font-weight:700;line-height:1.35;text-align:center}.hlh{position:relative;border-bottom:2px solid #16181c;padding:28px 40px 30px;scroll-margin-top:72px}.hlhn{text-align:center;font-size:24px;font-weight:700;letter-spacing:.01em;margin-bottom:2px}.hlexp{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);z-index:2;width:104px;height:46px;margin:0;padding:0 0 12px;border:0;border-radius:0;background:#16181c;color:#f1ece3;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%)}.hlexp.up{padding:12px 0 0;clip-path:polygon(50% 0,100% 36%,100% 100%,0 100%,0 36%)}.hlexp.l{left:calc(50% - 60px);width:116px}.hlexp.r{left:calc(50% + 60px);width:116px}.hlh.lk{opacity:.3;pointer-events:none}.hlm{padding:14px 0}.hlm+.hlm{border-top:1px solid #9aa1ad}.hln{font-size:21px;font-weight:700;line-height:1.2}.hlat{font-size:16px;color:#3a3f49;margin:6px 0 0;padding-left:20px;line-height:1.5}.hlat li{margin:0}.hlmt{display:flex;align-items:flex-start;gap:10px}.hlmt>div:first-child{flex:1 1 0;min-width:0;overflow-wrap:break-word}.hlmt>div:first-child{flex:1;min-width:0}.hlic{display:flex;flex-direction:column;gap:8px;flex:0 1 auto;min-width:0;max-width:62%}.hli0{display:block;width:140px;height:42px}.hlp{display:flex;align-items:center;gap:12px;min-height:56px;font-size:18px}.hlp>span{flex:1}.hlp small{font-size:13px;color:#5a6478;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}.hlcs{margin:8px 0 0;padding:6px 12px;border-radius:8px;background:#ecebe7;color:#3a3f49;font-size:14px;font-weight:700}.hlhc{display:inline-flex;align-items:center;gap:6px;font-size:14px}.hlpd{display:block;width:24px;height:4px;margin:6px 0 0;border-radius:2px;background:#1a73e8;box-shadow:0 0 6px 2px rgba(26,115,232,.75);animation:hlpdg 1.6s ease-in-out infinite}.hlpd[hidden]{display:none}@keyframes hlpdg{0%,100%{opacity:.55;box-shadow:0 0 3px 1px rgba(26,115,232,.5)}50%{opacity:1;box-shadow:0 0 10px 4px rgba(26,115,232,.9)}}.hlhcl{margin-right:8px}.hltxd{display:inline-flex;align-items:center;height:42px;padding:0 14px;border-radius:21px;background:#d9dbe0;color:#333;font-size:15px;font-weight:700;margin-right:6px}.hli{display:flex;align-items:center;justify-content:center;width:140px;height:42px;box-sizing:border-box;border-radius:21px;background:#0b5d2a;color:#fff;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}.hli.ll{background:#b3121f}.hlrs{border:1px solid #b3121f;background:#fff;color:#b3121f;border-radius:16px;padding:6px 12px;font-weight:700;font-size:14px}.hlrsd{color:#2e7d32;font-weight:700;font-size:14px}.hlop{display:flex;align-items:center;justify-content:space-between;gap:8px;width:140px;max-width:100%;box-sizing:border-box;font-size:13px;color:#3a3f49;white-space:normal}.hlop span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.hlop input{flex:0 0 18px}.hlop input{width:18px;height:18px;margin:0}.hlnt{display:flex;align-items:center;justify-content:center;text-align:center;width:140px;min-height:42px;box-sizing:border-box;padding:6px 10px;border-radius:21px;background:#ecebe7;color:#3a3f49;font-size:14px;font-weight:700;line-height:1.2}.hlopl{margin:12px 40px 18px;padding:14px;border:2px solid #16181c;border-radius:10px;background:#fff}.hloptabs{display:flex;gap:8px;margin:0 0 10px}.hloptab{flex:1 1 0;width:auto;margin:0;padding:9px 0;border:1.5px solid #16181c;border-radius:18px;background:#fff;color:#16181c;font-size:15px;font-weight:700}.hloptab.on{background:#16181c;color:#fff}.hlopr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-top:1px solid #d9dbe0;font-size:16px;color:#16181c}.hlopr span{flex:1 1 auto;min-width:0;overflow-wrap:break-word}.hlopr b{letter-spacing:.5px;margin-right:6px}.hlopr input{flex:0 0 22px;width:22px;height:22px;margin:0}.hlopdone{display:block;width:100%;margin:12px 0 0;padding:12px;border:0;border-radius:22px;background:#0b5d2a;color:#fff;font-size:17px;font-weight:700}.hli.on{outline:3px solid #16181c;outline-offset:2px}.hlx{position:relative;box-sizing:border-box;padding:30px 40px 34px;border-bottom:2px solid #16181c}.hlsx{font-size:17px;line-height:1.5;white-space:pre-wrap;margin:10px 0}.hlx textarea{width:100%;box-sizing:border-box;padding:12px;font-size:17px;line-height:1.45;background:#fff;color:#16181c;border:1px solid #9aa1ad;border-radius:6px;overflow:hidden;resize:none;font-family:Arial,Helvetica,sans-serif}.hlbar{display:flex;gap:10px;margin:10px 0}.hlbtn{width:auto;margin:0;padding:12px 22px;background:#16181c;color:#f1ece3;border:1.5px solid #16181c;border-radius:24px;font-size:16px}.hlbtn.ghost{background:transparent;color:#16181c}.hlend{padding:28px 18px;font-size:18px;text-align:center}.hl .hhd{background:#061149;margin:8px 0}.hl .hhd{color:#fff;padding:0 16px 14px 16px}.hl .hhd>summary{margin:0 -16px;padding-left:52px}.hl .hhsv{border-top:1px solid rgba(255,255,255,.18)}.hl .hhsvn{color:#fff;font-weight:700}.hl .hhq,.hl .hhq>div{color:#fff;font-size:16px}.hl .hhd .pick{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:400}.hl .hhd .pick input{accent-color:#c62828}.hl .hhr button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:6px;padding:8px 1px;font-size:12px;line-height:1.15}.hl .hhr button.on{background:#c62828;border-color:#c62828}.hl .hhd textarea{background:#fff;color:#16181c;border:1px solid #9aa1ad;border-radius:6px;padding:8px;font-size:16px}.hl .hhok{background:#c62828;color:#fff;border:0;border-radius:20px;padding:10px 24px;font-weight:700}.hl .hhph{color:#fff}.hl .hhd:not([open]){padding-bottom:0}.hlx+.hlh{padding-top:38px}";
-  var FIVE = ['Did not ask', 'No', 'Probably No', 'Not Sure', 'Probably', 'For Sure'];
-  var NH = [['lit', 'Lit Drop Only'], ['nolit', 'No Lit Drop'], ['aband', 'Abandoned'], ['bad', 'Bad Address']];
   var LINK = { 'bc-body': 'https://redshift.vote/s/bc/', 'pg-ret': 'https://redshift.vote/s/bc/', 'pg-rec': 'https://redshift.vote/s/bc/', 'gr-body': 'https://redshift.vote/s/gr/', 'gr-ret': 'https://redshift.vote/s/gr/', 'gr-rec': 'https://redshift.vote/s/gr/' };
   var VOTE_LINK = 'https://redshift.vote/s/vr/';
-  var S = { books: [], book: null, at: 0, view: 'home', sheet: null, seq: 0, pit: null, net: '', ans: {} };
+  var S = { books: [], book: null, at: 0, view: 'home', seq: 0, pit: null, net: '', ans: {} };
   var later = env.later || function (f, ms) { return setTimeout(f, ms); };   // the platform's timer (a background test tab keeps its pace with it)
   var esc = function (s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   // ---------- the network: one adapter (proxy) between the app and its transport ----------
@@ -219,7 +197,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   var IDLE = function () { return env.idleMs || 120000; };   // (env.idleMs: a test's shorter wait)
   function leave() { if (T.left || T.place === null) return; T.left = true; T.place = null; ++T.gen; call('leave', ['phone:' + pid]).then(null, function () {}); }
   function at(ms) { var g = ++T.gen; later(function () { if (g === T.gen) turn(); }, Math.max(0, ms)); }
-  function confirmed(thru) { if (!(thru > 0)) return; var n0 = OB.items.length; OB.items = OB.items.filter(function (x) { return x.n > thru; }); if (OB.items.length !== n0) { keep(); if (S.book && S.book.mode === 'walk') try { paintPins(); } catch (e) {} } }   // (2.1.78: a confirmed door's balloon takes its final colour)
+  function confirmed(thru) { if (!(thru > 0)) return; var n0 = OB.items.length; OB.items = OB.items.filter(function (x) { return x.n > thru; }); if (OB.items.length !== n0) { keep(); if (QR) QR.ack(); } }   // (2.1.88: a confirmed door record answers the walk app's saves; its balloon takes its final colour)
   function register() {
     T.regs++; T.regIn = 1; T.lastReg = rt(); call('register', ['phone:' + pid]).then(function (r) { T.regIn = 0;
       if (!r || !r.ok) { S.net = (r && r.msg) || 'not signed up yet'; badge(); return later(register, r && r.busy ? 3000 : 15000); }
@@ -287,7 +265,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     if (changed) { put('rs2_orders', O); if (ready) banner('Your book is ready: ' + (ready.nickname || ready.handle), ready.handle); if (S.scr === 'mine') tiles(); }
     if (o.wake) build(0, o.wake); }
   // a banner across the top for 6 s (a book ready: tapping it opens the book); not over a Door or Call Score in progress
-  function banner(t, h) { if (root.querySelector('.rp-sheet:not([hidden])')) return; var b = root.querySelector('.rp-ban'); if (!b) { b = document.createElement('div'); b.className = 'rp-ban'; root.querySelector('.rp').appendChild(b); }
+  function banner(t, h) { if (root.querySelector('.qr1 #sh:not([hidden])')) return; var b = root.querySelector('.rp-ban'); if (!b) { b = document.createElement('div'); b.className = 'rp-ban'; root.querySelector('.rp').appendChild(b); }
     b.textContent = t; b.hidden = false; b.setAttribute('data-ban', h || ''); b.onclick = function () { b.hidden = true; if (h && S.scr === 'mine') go('opening', h); };
     var g = (banner.g = (banner.g || 0) + 1); later(function () { if (banner.g === g) b.hidden = true; }, 6000); }
   var working = 0;
@@ -320,19 +298,17 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   env.onShow(function () { S.side = null; });   // back from a call or a text: no script beside the phone
   // ---------- the frame ----------
   root.innerHTML = '<div class="rp"><header class="rp-top"><button class="rp-back" hidden>&#8249;</button><div class="rp-title">Red Shift</div><div class="rp-badge"></div><button class="rp-menu" aria-label="Menu">&#9776;</button></header>' +
-    '<div class="rp-pit"></div><main class="rp-main"></main><div class="rp-sheet" hidden></div><div class="rp-modal" hidden></div></div>';
+    '<div class="rp-pit"></div><main class="rp-main"></main><div class="rp-modal" hidden></div></div>';
   var $ = function (q) { return root.querySelector(q); };
   $('.rp-back').onclick = function () { go('books'); };   // a book, New Books, or a book not there: back to My Books (the arrow is hidden while a screen waits for an answer)
   // (2.1.74, Rich 16 Dec 15:36: "if you want to switch, that should be the 3 dash") the menu (\u2630): how Go gives directions. Automatic, the default,
-  // picks walking or driving stop by stop (goMode); Always drive and Always walk hold one. Kept on the phone (rs2_dirs). (2.1.78) Maps app: Apple Maps or
-  // Google Maps, the one Go opens (rs2_maps)
+  // picks walking or driving stop by stop (goMode); Always drive and Always walk hold one. Kept on the phone (rs2_dirs). (2.1.88: the maps app is 1.0's
+  // walk app's own, Directions with and its Google / Apple switch; the menu's Maps app, 2.1.78 to 2.1.87, is deleted)
   $('.rp-menu').onclick = function () { var m = $('.rp-modal'), cur = function () { var v = env.get('rs2_dirs'); return v === 'drive' || v === 'walk' ? v : 'auto'; }; m.hidden = false;
     m.innerHTML = '<div class="rp-card"><h3>Directions from Go</h3><div class="rp-seg">' + [['auto', 'Automatic'], ['drive', 'Always drive'], ['walk', 'Always walk']].map(function (x) { return '<button data-dirs="' + x[0] + '"' + (cur() === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') +
       '</div><div class="rp-hint">Automatic: walking to a stop within 0.2 mile of the last one, driving farther.</div>' +
-      '<h3>Maps app</h3><div class="rp-seg">' + [['apple', 'Apple Maps'], ['google', 'Google Maps']].map(function (x) { return '<button data-maps="' + x[0] + '"' + (mapsApp() === x[0] ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') +
-      '</div><div class="rp-hint">Go opens it at once.</div><button class="rp-btn alt" data-act="x">Close</button></div>';
+      '<button class="rp-btn alt" data-act="x">Close</button></div>';
     Array.prototype.forEach.call(m.querySelectorAll('[data-dirs]'), function (x) { x.onclick = function () { env.set('rs2_dirs', x.getAttribute('data-dirs')); Array.prototype.forEach.call(m.querySelectorAll('[data-dirs]'), function (y) { y.className = y === x ? 'on' : ''; }); }; });
-    Array.prototype.forEach.call(m.querySelectorAll('[data-maps]'), function (x) { x.onclick = function () { env.set('rs2_maps', x.getAttribute('data-maps')); Array.prototype.forEach.call(m.querySelectorAll('[data-maps]'), function (y) { y.className = y === x ? 'on' : ''; }); }; });
     m.querySelector('[data-act="x"]').onclick = function () { m.hidden = true; }; };
   // the badge: records still to send (or saved), and the outbox health as a dot (7.2); its title says why
   function badge() { var n = OB.items.length, b = $('.rp-badge'); if (!b) return; b.innerHTML = '<i class="rp-dot ' + H.level + '" data-health="' + H.level + '"></i>' + (n ? n + ' to send' : 'saved');
@@ -371,10 +347,11 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   function go(name, a) {
     var n = ++step, main = $('.rp-main'), live = function () { return n === step; }, asks = { books: 1, lists: 1, asking: 1, opening: 1, ordering: 1 };
     S.scr = name; S.view = name === 'book' ? 'book' : name === 'lists' || name === 'form' || name === 'asking' || name === 'ordering' ? 'new' : 'home';
-    if (name !== 'book') { if (S.book) keepProg(S.book); S.book = null; }   // (2.1.85) the book's count kept as it is left
+    if (name !== 'book') { if (QR) { QR.stop(); QR = null; } if (S.book) keepProg(S.book); S.book = null; }   // (2.1.85) the book's count kept as it is left; (2.1.88) the walk app let go
     $('.rp-back').hidden = name === 'mine' || !!asks[name];
     $('.rp-title').textContent = S.book ? (S.book.nickname || S.book.key) : S.view === 'new' ? 'New Books' : 'My Books';
     root.querySelector('.rp').classList.toggle('tb', name === 'book' && S.book.mode === 'text');   // the Text Blast has 1.0's own header (its band)
+    root.querySelector('.rp').classList.toggle('qw', name === 'book' && (S.book.mode === 'walk' || S.book.mode === 'call'));   // (2.1.88) so have the walk and call books (1.0's red bar)
     badge();
     var note = function (t, w) { main.innerHTML = '<div class="rp-note" data-wait="' + (w || name) + '">' + t + '</div>'; };
     var again = function (r) { note(r && r.msg ? 'The server said: ' + esc(r.msg) + '. Trying again&hellip;' : 'No signal. Trying again&hellip;', 'again');
@@ -432,7 +409,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
         if (!b || b.ok === false) return again(b);
         gt('open', t0); DB.put('book:' + a, b).then(null, function () {}); show(b); }); };
       return DB.get('book:' + a).then(function (cb) { if (!live()) return; if (cb && cb.handle) return show(cb); fetch(); }, function () { if (live()) fetch(); }); }
-    if (S.book.mode === 'walk') walk(); else if (S.book.mode === 'call') list('call'); else blast();
+    if (S.book.mode === 'walk' || S.book.mode === 'call') book1(); else blast();
   }
   // (2.1.85, Rich 17 Dec 14:03: "the walk book labels should show competion status or fully conplete") 1.0's My Books (rs/app.js; Rich 24 Oct:
   // "each book shows Finished or how many are left"; "the mybook shows 4 doors left, but inside the book is 21/21": the count is the book's own
@@ -505,66 +482,187 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   }
   var keepAns = function () { put('rs2_ans:' + S.book.handle, S.ans); };
   // a stop's state on this phone (what this phone saved) or from the book (anyone's)
-  // (2.1.78, Rich 16 Dec 23:31: "why is every house bubble a different color. that is not how our code is suppose to work") a balloon's colour, 1.0's
-  // rule (34 qrwalk.js gcol; Rich 10 Oct: "green contacted, amber tried today"; 20 Oct: "turn the baloon blue while memoto is is on phone and then
-  // the final color once you have write confirmation"): todo red; pend blue (its record still in the outbox, not yet confirmed by the server); con
-  // green (someone contacted); tried amber (done, no one contacted: not home, literature, a note); gone grey (abandoned, a bad address). 2.1.15 to
-  // 2.1.77 coloured each balloon by its outcome (grey to do; green, blue, orange, purple)
-  function pinState(s) { var b = S.book, a = S.ans[s.n];
-    if (b && OB.items.some(function (x) { return (x.k === 'door' || x.k === 'call') && x.r && x.r.book === b.handle && x.r.stop === s.n; })) return 'pend';
-    if (a && (a.nh === 'aband' || a.nh === 'bad')) return 'gone';
-    var st = stopState(s); return st === 'talk' ? 'con' : st ? 'tried' : 'todo'; }
   function stopState(s) {
     var a = S.ans[s.n]; if (a) return a.nh ? (a.nh === 'lit' ? 'lit' : 'nh') : a.ppl && a.ppl.some(function (p) { return p.c; }) ? 'talk' : 'note';
     var p = s.people[0] && s.people[0].state; if (!p) return '';
     return p.knocked ? (/talk/.test(p.last) ? 'talk' : p.lit ? 'lit' : 'nh') : '';
   }
-  // (2.1.84, Rich 17 Dec 13:03: "there needs to be some type of acknowlegment tha tthe book is complete. i am sure we had all this in 1.0") 1.0's
-  // pop-up when a walk book's last door is scored (34 qrwalk.js wCongrats; Rich 24 Oct: "once i got to 21/21 you should have pop up a congrats"):
-  // back on the map with every door scored, "Congratulations! You finished this book." and OK, once a book (the Text Blast's own is the same)
-  var CGW = {};
-  function walkDone(b) { if (b && b.mode === 'walk') keepProg(b); if (!b || b.mode !== 'walk' || !b.stops.length || CGW[b.handle] || !b.stops.every(function (s) { return stopState(s); })) return; CGW[b.handle] = 1;
-    var m = $('.rp-modal'); m.hidden = false;
-    m.innerHTML = '<div class="rp-card" style="text-align:center"><div style="font-size:22px;font-weight:bold">Congratulations!</div><div>You finished this book.</div><button class="rp-btn" data-act="cg-ok">OK</button></div>';
-    m.querySelector('[data-act="cg-ok"]').onclick = function () { m.hidden = true; }; }
-  // ---------- the walk book ----------
-  // (2.1.80, Rich 10 Nov 00:50: "the walk book does not have 'a list' ... when you hit back to map, that is it"; 17 Dec 01:06: "this is old wb code
-  // that should be deleted") the map with its balloons, the stop bar (◀ ▶), Go and Door Score. The address list (List) that 2.0 had from 8 Nov to
-  // 2.1.79 was mine, never asked for: deleted
-  var map = null, marks = [];
-  function walk() {
+  // ---------- the walk book and the call book: 1.0's walk app, on 2.0's book and saves ----------
+  // (Rich 17 Dec 16:05: "look at the effing 1.0 screens that we actually built"; "i cannot understand why you are not using the code that we arelry
+  // ironed out"; 16:12: "yes") The walk book is 1.0's walk app (34 qrwalk.js: the map and its balloons, Go, Door Score, Auto / Manual, Google /
+  // Apple, the drive demo, My location), carried as it is (QR1_RUN, below); the call book is the same app's call list (1.0: the households, Call
+  // Score, No Answer, each number's tel and its status dot). 2.0's walk and call screens (8 Nov to 2.1.87: the map, the stop bar, Go, the call list,
+  // their Door Score and Call Score) are deleted. What 1.0's walk app asked 1.0's server for (rpc) is answered here, from the book opened and 2.0's
+  // outbox (qrx):
+  //   qrOpen   the walk as 1.0's server gave it: the stops and their voters, and this phone's answers (S.ans) and everyone's work as the book was opened
+  //            (its rows' Knocked, Lit Dropped, Last Outcome)
+  //   qrSave   a door's (a household's) whole state, kept as this phone's answer (S.ans); one door (call) record a visit goes into the outbox
+  //            (queue('door'), queue('call')) when the volunteer leaves the door (Back to Map / List, ◀ ▶), the book, or the app (2.0 counts a door
+  //            or a call for each record: 72 pipe.js dct_); answered {ack: sid} once the server has confirmed that record (1.0's blue balloon until the
+  //            write is confirmed: Rich 20 Oct)
+  //   qrLive   nothing new ({skip: true}): the book carries everyone's work as it was when opened
+  //   qrName   nothing: the volunteer is the Google sign-in (2.1.68)
+  //   qrStop   "Stopped."
+  //   qrOrder  not in 2.0 (the pencil stays hidden)
+  // Its map: Google Maps with 1.0's key (Rich 17 Dec 16:20: "go with google maps. we will most likely not exceed 10k per month"); OpenStreetMap when
+  // Google refuses the key or its script does not load (Rich: "if the key is refused, can you fall back to open street?"). A tel: link is handed to the
+  // phone (env.open), with the person called beside the phone (S.side, the wall's script)
+  var QR = null;   // the walk app on screen (its qrx)
+  function book1() {
     var b = S.book, main = $('.rp-main');
-    main.innerHTML = '<div class="rp-map" id="rpmap"></div><div class="rp-stop"></div>';
-    drawMap(); stopBar();
+    if (QR) QR.stop();
+    var X = QR = qrx(b, main);
+    gmaps(function (g) { if (QR === X) X.run(g); });
   }
-  function drawMap() {
-    var b = S.book, el = $('.rp-map'), pts = b.stops.filter(function (s) { return s.lat && s.lon; });
-    marks = [];
-    if (window.L && pts.length) {
-      if (map) { try { map.remove(); } catch (e) {} }
-      map = window.L.map(el, { zoomControl: false, attributionControl: true }); map.attributionControl.setPrefix('Leaflet');
-      window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
-      window.L.polyline(pts.map(function (s) { return [s.lat, s.lon]; }), { color: '#555', weight: 2, opacity: .6, dashArray: '4 4' }).addTo(map);
-      b.stops.forEach(function (s, i) {
-        if (!s.lat || !s.lon) return;
-        var m = window.L.marker([s.lat, s.lon], { icon: window.L.divIcon({ className: '', html: '<div class="rp-pin ' + pinState(s) + (i === S.at ? ' on' : '') + '">' + s.n + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
-        m.on('click', function () { S.at = i; stopBar(); paintPins(); }); marks[i] = m;
-      });
-      map.fitBounds(window.L.latLngBounds(pts.map(function (s) { return [s.lat, s.lon]; })), { padding: [24, 24] });
-    } else {   // no map tiles: the doors plotted in place
-      var la = pts.map(function (s) { return s.lat; }), lo = pts.map(function (s) { return s.lon; }), x0 = Math.min.apply(null, lo), x1 = Math.max.apply(null, lo), y0 = Math.min.apply(null, la), y1 = Math.max.apply(null, la);
-      var X = function (v) { return 20 + (v - x0) / Math.max(1e-9, x1 - x0) * 320; }, Y = function (v) { return 20 + (y1 - v) / Math.max(1e-9, y1 - y0) * 200; };
-      el.innerHTML = '<svg viewBox="0 0 360 240" class="rp-plot"><polyline fill="none" stroke="#888" stroke-dasharray="4 4" points="' + pts.map(function (s) { return X(s.lon) + ',' + Y(s.lat); }).join(' ') + '"/>' +
-        b.stops.map(function (s, i) { return s.lat ? '<g data-pin="' + i + '" class="rp-g ' + pinState(s) + (i === S.at ? ' on' : '') + '"><circle cx="' + X(s.lon) + '" cy="' + Y(s.lat) + '" r="10"/><text x="' + X(s.lon) + '" y="' + (Y(s.lat) + 4) + '">' + s.n + '</text></g>' : ''; }).join('') + '</svg>';
-      Array.prototype.forEach.call(el.querySelectorAll('[data-pin]'), function (g) { g.onclick = function () { S.at = Number(g.getAttribute('data-pin')); stopBar(); paintPins(); }; });
-    }
+  // Google Maps, loaded once a page (1.0's loader: the script with callback __wbm; 1.0 had no map when the script did not load); OpenStreetMap when the
+  // script does not load in 10 s, fails, or Google refuses the key (gm_authFailure: every walk app on the page starts again on OpenStreetMap)
+  function gmaps(then) {
+    var w = typeof window !== 'undefined' ? window : null, G = gmState(); if (!w) return then(null);
+    if (G.st === 'ok') return then(w.google); if (G.st === 'no') return then(osmMaps());
+    G.q.push(then); if (G.st === 'loading') return; G.st = 'loading';
+    var done = function (ok) { if (G.st !== 'loading') return; G.st = ok ? 'ok' : 'no'; var q = G.q; G.q = []; q.forEach(function (f) { f(ok ? w.google : osmMaps()); }); };
+    w.__wbm = function () { done(!!(w.google && w.google.maps)); };
+    w.gm_authFailure = function () { G.st = 'no'; G.apps.forEach(function (x) { if (!x.dead) x.run(osmMaps()); }); };
+    var s = document.createElement('script'); s.src = 'https://maps.googleapis.com/maps/api/js?key=' + QR1_KEY + '&callback=__wbm'; s.async = true;
+    s.onerror = function () { done(false); }; setTimeout(function () { done(false); }, 10000); document.head.appendChild(s);
   }
-  function paintPins() {
-    S.book.stops.forEach(function (s, i) {
-      var m = marks[i]; if (m && m.getElement) { var d = m.getElement() && m.getElement().firstChild; if (d) d.className = 'rp-pin ' + pinState(s) + (i === S.at ? ' on' : ''); }
-      var g = root.querySelector('[data-pin="' + i + '"]'); if (g) g.setAttribute('class', 'rp-g ' + pinState(s) + (i === S.at ? ' on' : ''));
+  // (2.1.88) the page's own rules kept off 1.0's walk app: a rule of the page that names one of its ids or classes (QR1_NAMES; the Owner's Home's site
+  // stylesheet has its own #sh and #me, .box, .on ...) gets :not(.qr1 *) on what it styles, so it no longer reaches inside the app, as 1.0's app had
+  // its page to itself. The page's own elements keep the rule. A stylesheet from another site (the maps') cannot be read and is left as it is
+  function qr1Fence() {
+    if (typeof document === 'undefined' || !document.styleSheets) return; var W = window, done = W.__qr1f = W.__qr1f || [];
+    var re = new RegExp('(' + QR1_NAMES.map(function (n) { return n.replace(/[.#-]/g, '\\$&'); }).join('|') + ')(?![\\w-])');
+    var fix = function (sel) { return sel.split(',').map(function (x) { x = x.trim(); if (!x || /:not\(\.qr1 \*\)/.test(x) || !re.test(x)) return x;
+      var m = /::?(before|after|placeholder|selection|first-line|first-letter|marker|backdrop|-webkit-[\w-]+)$/.exec(x); return m ? x.slice(0, m.index) + ':not(.qr1 *)' + m[0] : x + ':not(.qr1 *)'; }).join(','); };
+    var walk = function (R) { for (var i = 0; i < R.length; i++) { var r = R[i]; if (r.selectorText) { if (re.test(r.selectorText)) try { r.selectorText = fix(r.selectorText); } catch (e) {} } else if (r.cssRules) walk(r.cssRules); } };
+    // a stylesheet from another address the page cannot read (the gateway's page with redshift.vote's site stylesheet): fetched (GitHub Pages
+    // answers any page); if it names one of the app's ids or classes it is put in again as the page's own (its url()s made whole), fenced, and the
+    // fetched one turned off
+    var other = function (sh) { var n = sh.ownerNode, u = sh.href; if (!u || !n || typeof fetch !== 'function') return;
+      fetch(u).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { if (!t || !re.test(t)) return;
+        var st = document.createElement('style'); st.textContent = t.replace(/url\(\s*(['"]?)(?!data:|[a-z]+:|\/\/|#)([^'")]+)\1\s*\)/gi, function (m, q, x) { return 'url(' + q + new URL(x, u).href + q + ')'; });
+        n.parentNode.insertBefore(st, n.nextSibling); sh.disabled = true; done.push(st.sheet); try { walk(st.sheet.cssRules); } catch (e) {} }).catch(function () {}); };
+    Array.prototype.forEach.call(document.styleSheets, function (sh) { var n = sh.ownerNode; if (done.indexOf(sh) >= 0 || (n && n.closest && n.closest('.rp-main'))) return; done.push(sh);
+      var R = null; try { R = sh.cssRules; } catch (e) {} if (R) walk(R); else other(sh); });
+  }
+  function gmState() { var w = typeof window !== 'undefined' ? window : {}; return (w.__rs2gm = w.__rs2gm || { st: '', q: [], apps: [] }); }
+  // OpenStreetMap (Leaflet) in Google Maps' shape, the parts 1.0's walk app uses: Map (fitBounds, panTo), Marker (label, symbol icon, setIcon,
+  // setZIndex, setMap, addListener, getPosition, setPosition), LatLngBounds, SymbolPath.CIRCLE
+  function osmMaps() {
+    var L = typeof window !== 'undefined' && window.L; if (!L) return null;
+    var ll = function (p) { return [p.lat, p.lng]; };
+    var dot = function (o) { var ic = o.icon || {}, r = ic.scale || 10, w = ic.strokeWeight || 0, d = 2 * (r + w), lb = o.label || {};
+      return L.divIcon({ className: '', iconSize: [d, d], iconAnchor: [d / 2, d / 2], html: '<div style="box-sizing:content-box;width:' + 2 * r + 'px;height:' + 2 * r + 'px;border-radius:50%;background:' + (ic.fillColor || '#e53935') +
+        ';border:' + w + 'px solid ' + (ic.strokeColor || '#fff') + ';color:' + (lb.color || '#fff') + ';font:' + (lb.fontWeight || 400) + ' ' + (lb.fontSize || '12px') + ' Arial,sans-serif;display:flex;align-items:center;justify-content:center">' + esc(lb.text || '') + '</div>' }); };
+    function Bounds() { this.b = null; }
+    Bounds.prototype.extend = function (p) { if (this.b) this.b.extend(ll(p)); else this.b = L.latLngBounds([ll(p), ll(p)]); };
+    // (the map's panes kept under the app's pop-ups, as Google's are)
+    function GMap(el) { el.style.isolation = 'isolate'; this.m = L.map(el, { zoomControl: false }); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(this.m); }
+    GMap.prototype.fitBounds = function (b, pad) { if (b.b) this.m.fitBounds(b.b, { padding: [pad || 0, pad || 0], maxZoom: 18 }); };
+    GMap.prototype.panTo = function (p) { this.m.panTo(ll(p)); };
+    function Marker(o) { this.o = o; this.m = L.marker(ll(o.position), { icon: dot(o), zIndexOffset: (o.zIndex || 0) * 1000 }); if (o.map) this.m.addTo(o.map.m); }
+    Marker.prototype.setMap = function (m) { if (m) this.m.addTo(m.m); else this.m.remove(); };
+    Marker.prototype.addListener = function (e, f) { this.m.on(e, function () { f(); }); };
+    Marker.prototype.setIcon = function (ic) { this.o.icon = ic; this.m.setIcon(dot(this.o)); };
+    Marker.prototype.setZIndex = function (z) { this.m.setZIndexOffset(z * 1000); };
+    Marker.prototype.getPosition = function () { return this.o.position; };
+    Marker.prototype.setPosition = function (p) { this.o.position = p; this.m.setLatLng(ll(p)); };
+    return { maps: { Map: GMap, Marker: Marker, LatLngBounds: Bounds, SymbolPath: { CIRCLE: 0 } } };
+  }
+  // 1.0's five-point answer as it is kept (34 qrwalk.js rad: [null, 10, 35, 50, 70, 95]) and back (its ten: 1-2 No ... 9-10 For Sure, Rich's conversion)
+  var QV = [null, 10, 35, 50, 70, 95], qten = function (v) { if (v === null || v === undefined) return 0; v = Number(v); return v <= 20 ? 1 : v <= 45 ? 2 : v <= 55 ? 3 : v <= 85 ? 4 : 5; };
+  var qday = function (t) { var d = new Date(t); if (isNaN(d)) return undefined; return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
+  // one walk app: its screen (inside the phone's main area), its storage, listeners, timers and server calls
+  function qrx(b, main) {
+    var X = { dead: false, L: [], I: [], C: {}, H: {} }, K = b.handle, D = {}, call = b.mode === 'call';
+    b.stops.forEach(function (st, i) { D['d' + st.n] = i; });
+    var G = gmState(); G.apps.push(X);
+    X.get = function (k) { if (k === 'rs_wname_skip') return '1'; var v = env.get('qr1:' + k); return v === undefined ? null : v; };
+    X.set = function (k, v) { env.set('qr1:' + k, v); };
+    X.h = function () { return X.root ? X.root.clientHeight : 0; };
+    X.on = function (t, ev, f, cap) { t.addEventListener(ev, f, !!cap); X.L.push([t, ev, f, !!cap]); };
+    X.every = function (f, ms) { var i = setInterval(f, ms); X.I.push(i); return i; };
+    X.wid = function () { return pid; };
+    X.wo = function () { return walk1(b); };
+    X.home = function () { go('books'); };
+    var idx = function (g) { var i = g && g[0] ? D[g[0][4]] : undefined; return i === undefined ? -1 : i; };
+    X.walk = function (g) { var i = idx(g); return i >= 0 && goMode(b, i) === 'walk'; };
+    // (2.1.74, 86 carplay.js) the stop Go was tapped for, the one before it and walking or driving, for the car's screen
+    // (1.0 opened the maps app in a new tab, _blank: its page stays open behind it)
+    X.open = function (u, g) { var i = idx(g); if (i >= 0) { S.at = i; S.go = { h: b.handle, i: i, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: goMode(b, i), at: rt() }; } env.open(u, '_blank'); };
+    var out1 = function () { try { return JSON.parse(X.get('rs_qr_out:' + K) || '{}') || {}; } catch (e) { return {}; } };
+    // a door's state (1.0's qrSave x) as this phone's answer (S.ans) and as 2.0's door record
+    var rec = function (x) { var i = D[x.door], st = b.stops[i]; if (!st) return null;
+      var ppl = st.people.map(function (p) { var v = x.v && x.v[String(p.r)], g = (v && v.g) || {}, k = {};
+        Object.keys(g.k || {}).forEach(function (c) { if (g.k[c] && v.k && v.k[c] !== undefined) k[c] = qten(v.k[c]); });
+        return { r: p.r, v: p.v, c: !!(v && v.c), t: v && g.t ? qten(v.t) : 0, rep: v && g.r ? qten(v.r) : 0, k: k, pav: String(p.PAV) === '1' ? 'Y' : '', ph: v && v.ph && Object.keys(v.ph).length ? v.ph : undefined }; });
+      return { st: st, nh: x.nh ? (call ? 'na' : x.nhk || 'lit') : '', note: x.note || '', ppl: ppl }; };
+    var answer = function (x) { var o = rec(x); if (!o) return;
+      if (o.nh || o.note.trim() || o.ppl.some(function (p) { return p.c; })) S.ans[o.st.n] = { nh: o.nh, note: o.note, ppl: o.ppl, saved: 1, day: day() }; else delete S.ans[o.st.n];
+      keepAns(); };
+    // the visits' door records (kept on the phone with the book, so a save sent again after the app was closed is not a second record): a door's sid
+    // committed, the record's number in the outbox, and the saves it answers once the server confirms it
+    var CK = 'qr1c:' + K; X.C = J(CK, {});
+    var keepC = function () { var o = {}; Object.keys(X.C).forEach(function (d) { o[d] = { sid: X.C[d].sid, n: X.C[d].n }; }); put(CK, o); };
+    var done = function (c) { return !OB.items.some(function (x) { return x.n === c.n; }); };
+    // (the door's latest state is this phone's answer too: a save held back while another was waiting (1.0's busy) has not been answered yet)
+    var commit = function (door, x) { if (!x || (X.C[door] && X.C[door].sid === x.sid)) return; var o = rec(x); if (!o) return; answer(x);
+      queue(call ? 'call' : 'door', { book: b.handle, stop: o.st.n, door: o.st.door, nh: o.nh, note: o.note, call: call, ppl: o.ppl.map(function (p) { var q = {}; for (var f in p) if (p[f] !== undefined) q[f] = p[f]; return q; }) });
+      X.C[door] = { sid: x.sid, n: OB.n, h: X.H[door] || [] }; X.H[door] = []; keepC(); };
+    X.left = function (door) { commit(door, out1()[door]); };
+    // the server confirmed records: the saves a confirmed door record covers are answered (a newer save of that door is sent again by the app)
+    X.ack = function () { Object.keys(X.C).forEach(function (door) { var c = X.C[door]; if (!c.h || !c.h.length || !done(c)) return;
+      var h = c.h; c.h = []; h.forEach(function (f) { f[1]({ ack: f[0] }); }); }); };
+    X.rpc = function (fn, a, ok) { if (X.dead) return;
+      setTimeout(function () { if (X.dead) return;
+        if (fn === 'qrOpen') return ok(walk1(b));   // (the walk handed over at start, X.wo, is the same)
+        if (fn === 'qrLive') return ok({ skip: true });
+        if (fn === 'qrName' || fn === 'qrOrder') return ok({ ok: false });
+        if (fn === 'qrStop') return ok({ ok: true, msg: 'Stopped.' });
+        if (fn === 'qrSave') { var x = a[2], c = X.C[x.door]; answer(x);
+          if (c && c.sid === x.sid) { if (done(c)) return ok({ ack: x.sid }); (c.h = c.h || []).push([x.sid, ok]); return; }
+          (X.H[x.door] = X.H[x.door] || []).push([x.sid, ok]); }   // the door still being scored: answered when its visit's record is confirmed
+      }, 0); };
+    // the app starts (again, on OpenStreetMap when Google refuses the key): a door left in the outbox when the app or the book was left is committed
+    X.run = function (gm) { if (X.dead) return;
+      X.L.forEach(function (x) { x[0].removeEventListener(x[1], x[2], x[3]); }); X.I.forEach(clearInterval); X.L = []; X.I = [];
+      qr1Fence(); main.innerHTML = '<style>' + QR1_CSS + '</style><div class="qr1 qld">' + QR1_HTML + '</div>'; X.root = main.querySelector('.qr1');
+      X.gm = function () { return gm; };
+      var o = out1(); Object.keys(o).forEach(function (d) { commit(d, o[d]); });
+      X.on(X.root, 'click', function (e) { var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]'); if (!a) return; e.preventDefault();
+        var u = a.getAttribute('href'), d = u.replace(/^(tel|sms):/, '').replace(/[?&].*$/, '').replace(/\D/g, '');
+        if (/^tel:/.test(u)) b.stops.forEach(function (st) { st.people.forEach(function (p) { if (String(p.Mobile || '').replace(/\D/g, '') === d || String(p.Landline || '').replace(/\D/g, '') === d) S.side = { kind: 'call', p: p }; }); });
+        env.open(u); }, true);
+      QR1_RUN(X, K, !gm || call, call ? 'call' : ''); };
+    X.stop = function () { var o = out1(); Object.keys(o).forEach(function (d) { commit(d, o[d]); });
+      X.dead = true; X.L.forEach(function (x) { x[0].removeEventListener(x[1], x[2], x[3]); }); X.I.forEach(clearInterval); G.apps = G.apps.filter(function (y) { return y !== X; }); };
+    return X;
+  }
+  // the walk as 1.0's server gave it (34 qrwalk.js qrOpen): stops [n, address, lat, lng, door, voters]; a voter [key, name, P(v), type, T / N
+  // (inactive), gender, age, the inactive label, PAV '1', first name]; res: this phone's answers, and everyone's work as the book was opened. A call
+  // book's: call {ph: each voter's numbers [cell, landline] (a number on the Do Not Call list left out), sv and lk: no survey or page link (2.0's
+  // texts are the Text Blast's), county}
+  function walk1(b) {
+    var res = { voters: {}, nh: {}, nhk: {}, nhDay: {}, notes: {} }, call = b.mode === 'call', ph = {};
+    var num = function (n, dnc) { var d = String(n || '').replace(/\D/g, ''); return d.length === 10 && !/true/i.test(String(dnc)) ? d.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3') : ''; };
+    var stops = b.stops.map(function (st) {
+      var id = 'd' + st.n, a = S.ans[st.n];
+      var vs = st.people.map(function (p) { var inact = /^inactive/i.test(String(p.Status || '')), pv = p.PV === '' || p.PV === null || p.PV === undefined ? null : Number(p.PV);
+        if (call) { var c1 = num(p.Mobile, p['Mobile DNC']), l1 = num(p.Landline, p['Landline DNC']); if (c1 || l1) ph[String(p.r)] = [c1, l1]; }
+        return [String(p.r), [p['First Name'], p['Last Name']].filter(Boolean).join(' '), pv, p.Type || '', inact ? 'N' : 'T', p.Gender || '', p.Age || '', inact ? String(p.Status) : '', String(p.PAV) === '1' ? '1' : '', p['First Name'] || '']; });
+      if (a) {
+        if (a.nh) { res.nh[id] = 1; res.nhk[id] = a.nh; if (a.day) res.nhDay[id] = a.day; }
+        if (a.note) res.notes[id] = a.note;
+        (a.ppl || []).forEach(function (x, k) { if (!vs[k]) return; var kk = {}, gk = {}; Object.keys(x.k || {}).forEach(function (c) { if (x.k[c]) { kk[c] = QV[x.k[c]]; gk[c] = true; } });
+          res.voters[vs[k][0]] = { o: a.nh || '', c: !!x.c, t: x.t ? QV[x.t] : null, r: x.rep ? QV[x.rep] : null, k: kk, pav: false, pv: '', ph: x.ph, g: { t: !!x.t, r: !!x.rep, k: gk } }; });
+      } else st.people.forEach(function (p, k) { var z = p.state, did = z && (call ? z.called : z.knocked);
+        if (did && /talk/i.test(z.last || '')) res.voters[vs[k][0]] = ['Scored'];
+        else if (did) { res.nh[id] = 1; res.nhk[id] = call ? 'lit' : z.lit ? 'lit' : 'nolit'; var d = qday(z.at); if (d) res.nhDay[id] = d; } });
+      return [st.n, st.addr + (st.unit ? ' ' + st.unit : ''), Number(st.lat) || null, Number(st.lon) || null, id, vs];
     });
-    if (map && marks[S.at]) try { map.panTo(marks[S.at].getLatLng()); } catch (e) {}
+    return { name: b.nickname || b.key, day: day(), walker: (me() || {}).name || '', stops: stops, res: res, k: null,
+      cands: (b.camps || []).map(function (c) { return { el: String(c.ci), name: c.name }; }), tiers: {}, tierOf: {}, signs: {}, labels: {},
+      call: call ? { ph: ph, sv: {}, lk: {}, intro: '', county: '' } : null };
   }
   // (2.1.74) walk or drive to stop i of book b (the menu set to Automatic): within 0.2 mile (straight line) of where the volunteer was last sent in
   // this book, else of the stop before it in the book: walk; farther, no place known, or the book's first Go: drive
@@ -573,101 +671,617 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     if (!f && S.go && S.go.h === b.handle) f = i > 0 ? b.stops[i - 1] : null;
     var la1 = Number(t && t.lat), lo1 = Number(t && t.lon), la0 = Number(f && f.lat), lo0 = Number(f && f.lon); if (!la1 || !lo1 || !la0 || !lo0) return 'drive';
     var r = Math.PI / 180, x = (lo1 - lo0) * r * Math.cos((la0 + la1) / 2 * r), y = (la1 - la0) * r; return Math.sqrt(x * x + y * y) * 6371000 <= 322 ? 'walk' : 'drive'; }
-  // (2.1.78) the maps app Go opens: the ☰ menu's, else Apple Maps on an iPhone, iPad or Mac and Google Maps on anything else
-  function mapsApp() { var v = env.get('rs2_maps'); if (v === 'apple' || v === 'google') return v; return env.ios || (typeof navigator !== 'undefined' && /Macintosh/.test(navigator.userAgent || '')) ? 'apple' : 'google'; }
-  // (1.0's nextUndone, 34 qrwalk.js) the first stop from i on that is not done, else i
-  function nextTodo(i) { var B = S.book.stops; for (var k = i; k < B.length; k++) if (!stopState(B[k])) return k; return i; }
-  function stopBar() {
-    var b = S.book, s = b.stops[S.at], done = b.stops.filter(function (x) { return stopState(x); }).length;
-    $('.rp-stop').innerHTML = '<div class="rp-sn"><button class="rp-arrow" data-act="prev">&#9664;</button><span><b>Stop ' + s.n + ' of ' + b.stops.length + '</b><small>' + esc(s.addr) + (s.unit ? ' ' + esc(s.unit) : '') + '</small></span>' +
-      '<button class="rp-arrow" data-act="next">&#9654;</button></div><div class="rp-row"><button class="rp-btn alt" data-act="go">Go</button><button class="rp-btn" data-act="score">Door Score</button></div><div class="rp-prog">' + done + ' of ' + b.stops.length + ' doors scored</div>';
-    $('[data-act="prev"]').onclick = function () { if (S.at > 0) { S.at--; stopBar(); paintPins(); } };
-    $('[data-act="next"]').onclick = function () { if (S.at < b.stops.length - 1) { S.at++; stopBar(); paintPins(); } };
-    $('[data-act="score"]').onclick = function () { askName(function () { sheet(S.at, false); }); };
-    // (2.1.78, Rich 16 Dec 23:30: "you are still selecting the map type between houses. not cool"; 15:34: "you do not and should not need to select
-    // the map type between houses"; 15:36: "if you want to switch, that should be the 3 dash") Go opens the volunteer's maps app at once (mapsApp):
-    // no card, no choice between houses. The mode is goMode's (2.1.74): walking when this stop is within 0.2 mile (322 m, straight line) of the stop
-    // the volunteer was last sent to in this book (else the stop before it in the book), driving otherwise and for the book's first Go; Apple Maps
-    // opens with dirflg=w or d, Google Maps with travelmode=walking or driving. (2.1.72-2.1.77: a card at every Go, Google Maps and Apple Maps
-    // buttons; 2.1.74 read Rich's "map type" as walking or driving.) The stop Go was tapped for, the one before it and the mode are kept (S.go) for
-    // what the car's screen shows (car(), 86 carplay.js): CarPlay shows the maps app, and the maps app gets a stop only from this tap
-    // (Rich 17 Dec 16:00: "the sequence should be door score, back to map, go. that's it. that is how 1.0 worked"; 1.0's Go, Rich 10 Oct: "Go opens
-    // the chosen maps app at the next door not done, from this one on", 34 qrwalk.js pick) Go goes to the next door not done from the stop in the bar
-    // on (this one when it is not done), and the bar moves there
-    $('[data-act="go"]').onclick = function () {
-      var t = nextTodo(S.at); if (t !== S.at) { S.at = t; stopBar(); paintPins(); }
-      var at = S.at, s = b.stops[at], q = encodeURIComponent(s.addr + (s.jur ? ', ' + s.jur : '') + ', MI'), gm = goMode(b, at), dest = s.lat ? s.lat + ',' + s.lon : q;
-      S.go = { h: b.handle, i: at, from: S.go && S.go.h === b.handle ? S.go.i : -1, mode: gm, at: env.ms() };
-      env.open(mapsApp() === 'apple' ? 'https://maps.apple.com/?daddr=' + dest + '&dirflg=' + (gm === 'walk' ? 'w' : 'd') : 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=' + (gm === 'walk' ? 'walking' : 'driving'));
-    };
-  }
-  // ---------- the Door Score (a walk door, or a household called) ----------
-  function sheet(i, call) {
-    var b = S.book, s = b.stops[i], a = S.ans[s.n] = S.ans[s.n] || { nh: '', note: '', ppl: s.people.map(function (p) { return { r: p.r, v: p.v, c: false, t: 0, rep: 0, k: {}, pav: '', ph: {} }; }) };
-    var sh = $('.rp-sheet'); sh.hidden = false; S.sheet = { i: i, call: call };
-    var nm = function (p) { return String(p['First Name'] || 'this person'); };
-    var q = function (id, text, n, off) { var h = '<div class="rp-q' + (off ? ' off' : '') + '"><div class="rp-qt">' + text + '</div><div class="rp-five" data-q="' + id + '">';
-      for (var k = 0; k <= 5; k++) h += '<button data-v="' + k + '" class="' + (k === n ? 'on' : '') + (k === 0 ? ' z' : '') + '"' + (off ? ' disabled' : '') + '>' + FIVE[k] + '</button>'; return h + '</div></div>'; };
-    var h = '<div class="rp-sh"><button class="rp-arrow" data-act="sprev"' + (call ? ' hidden' : '') + '>&#9664;</button><span><b>' + (call ? 'Call Score' : 'Stop ' + s.n) + '</b><small>' + esc(s.addr) + '</small></span>' +
-      '<button class="rp-arrow" data-act="snext"' + (call ? ' hidden' : '') + '>&#9654;</button><button class="rp-btn alt sm" data-act="close">Back to ' + (call ? 'List' : 'Map') + '</button></div>';
-    h += call ? '<div class="rp-box"><label class="rp-sw"><input type="checkbox" data-act="na"' + (a.nh ? ' checked' : '') + '> No Answer</label></div>'
-      // (Rich, 9 Nov 14:47: "Change it 'No Contact' vs 'Contact Made' and make them two symmetric headings/header bars to divide the two sections" —
-      // 1.0's heading was "No one to talk to?")
-      : '<div class="rp-hd">No Contact</div><div class="rp-box"><div class="rp-nh">' + NH.map(function (x) { return '<button data-nh="' + x[0] + '" class="' + (a.nh === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
-    if (!call && !a.nh) h += '<div class="rp-hd">Contact Made</div>';
-    if (!a.nh || call) s.people.forEach(function (p, k) {
-      var x = a.ppl[k], pav = String(p.PAV) === '1', inact = /^inactive/i.test(String(p.Status || ''));
-      var sub = inact ? '<span class="rp-flag">Inactive registration: ask if they still live here, and will they register and vote</span>' : (p.PV === '' || p.PV === undefined ? '' : Math.round(Number(p.PV) * 100) + '% P(v)') + (p.Type ? ' &middot; ' + esc(p.Type) : '') + (p.chase ? ' &middot; ballot out' : '');
-      h += '<div class="rp-box rp-p' + (x.c ? ' on' : '') + '" data-v="' + p.v + '"><label class="rp-ck"><input type="checkbox" data-ck="' + k + '"' + (x.c ? ' checked' : '') + (a.nh && call ? ' disabled' : '') + '><span><b>' + esc(p['First Name']) + ' ' + esc(p['Last Name']) + '</b>' +
-        (p.Age ? ' <small>' + esc(p.Gender || '') + ' ' + esc(p.Age) + '</small>' : '') + '<small>' + sub + '</small></span></label>' + (call ? phones(p, x, k) : '');
-      if (x.c && !a.nh) {
-        h += q(k + '|t', 'Will ' + esc(nm(p)) + ' vote?' + (pav ? ' <small>(PAV)</small>' : ''), pav ? 5 : x.t, pav);
-        h += q(k + '|rep', 'Will ' + esc(nm(p)) + ' vote a straight Republican ticket?', x.rep, false);
-        // (no PAV question on the card: Rich, 20 Oct "take the PAV question off"; a voter on the PAV list has turnout fixed)
-        b.camps.forEach(function (c) { h += q(k + '|k|' + c.ci, 'Will ' + esc(nm(p)) + ' vote for ' + esc(c.name) + '?', x.k[c.ci] || 0, false); });
+  // ===== 1.0's walk app (34 qrwalk.js), carried as it is: BEGIN (made by qr1/gen_block.js from 1.0's own source; do not edit here) =====
+  // (Rich 17 Dec 16:05-16:12: "look at the effing 1.0 screens that we actually built"; "i cannot understand why you are not using the code that we
+  // arelry ironed out"; "yes") its stylesheet (under .qr1, held inside the phone), its page markup and its client code. The integration edits:
+  //   - server calls go to 2.0 (QRX.rpc) in place of google.script.run
+  //   - the walker is the phone (its id), in place of 1.0's cookie / IndexedDB id
+  //   - its walk comes from the book opened (QRX.wo), as a walk handed out with its walk did (window.RS_WO)
+  //   - no walk asked for while the map loaded (1.0's __qrp)
+  //   - its elements are looked for inside its own screen
+  //   - what it keeps on the phone, in the phone's own store
+  //   - its page is its screen (document.body)
+  //   - the screen's height is the phone's
+  //   - no scrolling of the page around the phone
+  //   - listeners and timers let go when the book is left
+  //   - listeners let go (document)
+  //   - timers let go
+  //   - the drive demo's focus, inside its screen
+  //   - Google Maps, or OpenStreetMap when Google refuses it (QRX.gm)
+  //   - its maps (google), the one QRX gives it
+  //   - the maps app is opened by the phone (its walking rule, CarPlay)
+  //   - Go: walking when the next door is within 0.2 mile (2.0, 2.1.74)
+  //   - Go tapped: the phone opens the maps app
+  //   - no route order in 2.0 (the pencil stays hidden)
+  //   - the Door Score's headings (Rich, 9 Nov 14:47: "Change it 'No Contact' vs 'Contact Made' and make them two symmetric headings/header bars")
+  //   - Congratulations on the phone's screen
+  //   - leaving a door ends its visit: one door record a visit (2.0 counts a door per record)
+  //   - Contact Made
+  var QR1_CSS = ".qr1{margin:0;font-family:system-ui,Arial,sans-serif;background:#000;color:#fff}.qr1 #cel{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}.qr1 #cel .cb{position:relative;overflow:hidden;max-width:340px;background:#14246b;border:2px solid #fff;border-radius:18px;padding:22px 20px 18px;text-align:center;animation:celin .35s ease-out}.qr1 #cel .ct{font-size:26px;font-weight:900;margin-bottom:8px}.qr1 #cel p{margin:8px 0;font-size:17px;line-height:1.35}.qr1 #cel button{margin-top:10px;width:auto;padding:10px 28px;border:0;border-radius:22px;background:#ff2b3d;color:#fff;font-size:17px;font-weight:700}.qr1 #cel i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:celf 1.6s ease-in forwards}@keyframes celf{to{transform:translateY(420px) rotate(540deg);opacity:0}}@keyframes celin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}.qr1 #top{background:#b71c1c;padding:8px 12px}.qr1 #t1{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:16px}.qr1 #t1 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr1.qld #bot,.qr1.qld #ed,.qr1.qld #dmo{opacity:.45;pointer-events:none}.qr1 #t2{font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr1 #m{width:100%;height:420px;background:#e5e3df}.qr1 #bot{background:#111;padding:6px 8px 10px}.qr1 .r{display:flex;gap:6px;margin-top:6px}.qr1 .r>*{flex:1;text-align:center;border:0;border-radius:10px;padding:11px 4px;font-size:15px;font-weight:700;text-decoration:none;color:#fff;background:#2a2a2a}.qr1 .r.ic{align-items:center;gap:4px}.qr1 .r.ic>*{flex:none}.qr1 .icb{width:34px;height:34px;padding:0!important;font-size:16px!important;border-radius:8px!important}.qr1 .rock{display:inline-flex;border:1px solid #555;border-radius:8px;overflow:hidden;margin-left:auto}.qr1 .rock+.rock{margin-left:0}.qr1 .rock button{border:0;background:#1c1c1c;color:#bbb;font-size:12px;font-weight:700;padding:8px 6px}.qr1 .rock button.on{background:#fff;color:#b71c1c}.qr1 #go{background:#1a4aff;line-height:1.15}.qr1 .nhr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.qr1 .nhr button{padding:10px 4px;font-size:15px;font-weight:700;border-radius:8px;background:#262626;color:#fff;border:1px solid #555}.qr1 .nhr button.on{background:#fff;color:#b71c1c;border-color:#fff}.qr1 .phd{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid #fff;background:#fff;margin-right:8px;vertical-align:middle;padding:0;flex:none}.qr1 #ap{background:#333}.qr1 .big{background:linear-gradient(145deg,#e53935 0%,#8e24aa 100%)!important;font-size:17px!important}.qr1 #sh{position:absolute;inset:0;background:#000;overflow-y:auto;z-index:20;padding:0 0 30px}.qr1 #sh h3{margin:0;font-size:17px}.qr1 .shh{position:sticky;top:0;background:#b71c1c;padding:10px 12px;display:flex;align-items:center;gap:8px;z-index:2}.qr1 .shh span{flex:1;min-width:0}.qr1 .shh small{display:block;font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr1 .shh button{border:0;border-radius:8px;background:#fff;color:#b71c1c;font-weight:700;padding:8px 11px;font-size:15px}.qr1 .box{margin:10px 12px;padding:10px 12px;border:1px solid #333;border-radius:12px;background:#0d0d0d}.qr1 .vn{font-weight:700;font-size:16px}.qr1 .vm{color:#bbb;font-size:13px}.qr1 .tq{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}.qr1 .rad{display:flex;gap:3px}.qr1 .rad button{flex:1;min-width:0;margin:0;padding:6px 1px;font-size:12px;line-height:1.15;font-weight:700;border-radius:8px;background:#262626;color:#fff;border:1px solid #555}.qr1 .rad button.on{background:linear-gradient(145deg,#e53935,#8e24aa);border-color:#fff}.qr1 .rad button.z{color:#aaa}.qr1 .rad button.z.on{background:#555}.qr1 .tb.off .rad button{opacity:.45}.qr1 .rad.yn button{flex:0 0 72px}.qr1 .sm2{margin-top:10px;width:100%;padding:8px;font-size:15px}.qr1 .pp.fold{opacity:.85}.qr1 .tb{margin-top:10px}.qr1 .tbl{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#ddd}.qr1 .tbl b{font-size:22px;color:#fff;min-width:44px;text-align:right}.qr1 .bar{position:relative;height:34px;border-radius:17px;background:#262626;margin-top:4px;touch-action:none}.qr1 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:17px;background:linear-gradient(90deg,#e53935,#8e24aa)}.qr1 .tick{position:absolute;top:8px;bottom:8px;width:1px;background:#444}.qr1 .rk{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700}.qr1 .sw{position:relative;width:54px;height:30px;border-radius:15px;background:#444;border:0;padding:0}.qr1 .sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.qr1 .sw.on{background:#2e7d32}.qr1 .sw.on i{left:27px}.qr1 .sg summary{cursor:pointer;padding:4px 0}.qr1 .sg[open] summary{margin-bottom:4px}.qr1 .sg label{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px}.qr1 .sg input{width:22px;height:22px}.qr1 .sgh{color:#aaa;font-size:13px;margin-top:6px}.qr1 .plus{border:1px solid #555;background:#1c1c1c;color:#fff;border-radius:10px;padding:8px 14px;font-size:15px}.qr1 textarea{width:100%;box-sizing:border-box;min-height:70px;font-size:16px;background:#141414;color:#fff;border:1px solid #444;border-radius:8px;padding:8px;margin-top:8px}.qr1 #ro{margin-top:4px;font-size:14px;background:#000;color:#ffb4ab;border-radius:6px;padding:4px 8px}.qr1 #st{margin:6px 12px;color:#aaa;font-size:13px;min-height:16px}.qr1 #nm{position:absolute;inset:0;background:rgba(0,0,0,.8);z-index:30;display:flex;align-items:center;justify-content:center}.qr1 [hidden]{display:none!important}.qr1 #nm .box{width:84%;max-width:360px}.qr1 #nm input{width:100%;box-sizing:border-box;font-size:17px;padding:10px;border-radius:8px;border:1px solid #555;background:#141414;color:#fff;margin:10px 0}.qr1 #nm button{width:100%;border:0;border-radius:10px;padding:12px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(145deg,#e53935 0%,#8e24aa 100%);margin-top:6px}.qr1 #nm button.alt{background:#2a2a2a}.qr1 .hint{margin:10px 12px 0;color:#bbb;font-size:15px}.qr1 .pp.on{border-color:#8e24aa}.qr1 .ck{display:flex;gap:12px;align-items:flex-start}.qr1 .ck input{width:28px;height:28px;margin:2px 0 0;flex:none;accent-color:#8e24aa}.qr1 .ck>span{display:flex;flex-direction:column;min-width:0}.qr1 .vn small{font-weight:400;color:#bbb;font-size:14px}.qr1 .flag{color:#ffb74d}.qr1 .rk.sm{font-size:14px;margin-top:10px}.qr1 .tb.off{opacity:.55}.qr1 .ii{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border-radius:50%;background:#7f1d1d;border:1px solid #fff;color:#fff;font:italic 700 13px serif;vertical-align:middle}.qr1 #dd{position:absolute;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;gap:10px;padding:52px 10px 90px;overflow:auto}.qr1 .dm-ctl{position:absolute;left:8px;top:8px;z-index:41;display:flex;gap:6px}.qr1 .dm-ctl button{border:1px solid #777;border-radius:8px;background:#1c1c1c;color:#fff;padding:7px 11px;font-size:14px}.qr1 .dm-cap{position:absolute;left:8px;right:8px;bottom:14px;z-index:41;background:rgba(20,20,20,.95);border:1px solid #444;border-radius:10px;padding:10px 12px;font-size:15px;line-height:1.35;text-align:center}.qr1 #dcar{width:100%;max-width:520px}.qr1 #dcar svg{width:100%;display:block}.qr1 #dph{width:190px}.qr1 .dscr{border:6px solid #333;border-radius:22px;background:#111;padding:8px;overflow:hidden}.qr1 .dtop{background:#b71c1c;font-size:11px;font-weight:700;padding:4px 6px;border-radius:6px}.qr1 .dmap{width:100%;display:block;margin:6px 0}.qr1 .dbt{display:flex;gap:4px;margin-top:4px}.qr1 .dbt span{flex:1;text-align:center;font-size:11px;font-weight:700;background:#2a2a2a;border-radius:6px;padding:5px 2px}.qr1 #dnx{background:#2e7d32}.qr1 #den{background:linear-gradient(145deg,#e53935,#8e24aa)}.qr1 #dcard{margin-top:6px}.qr1 .dck{font-size:12px;margin:5px 0 2px}.qr1 .dck small{color:#bbb}.qr1 .dun{color:#bbb}.qr1 .dbar{height:9px;border-radius:5px;background:#262626;margin:3px 0}.qr1 .dbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#e53935,#8e24aa)}.qr1 .dlab{text-align:center;color:#aaa;font-size:12px;margin-top:4px}.qr1 .dfoc{outline:3px solid #ffd600;outline-offset:2px;border-radius:6px}.qr1 .ed{font:700 14px system-ui,sans-serif;font-style:normal}.qr1 #hp{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;font-size:17px;font-weight:700;color:#ffd600}.qr1 #hp span{animation:rsb 1.1s step-end infinite}@keyframes rsb{50%{opacity:.2}}.qr1 #eo{position:absolute;inset:0;background:#000;z-index:25;overflow-y:auto;padding-bottom:40px}.qr1 .eoh{position:sticky;top:0;z-index:2;background:#b71c1c;display:flex;gap:8px;align-items:center;padding:10px 12px}.qr1 .eoh b{flex:1;font-size:17px}.qr1 .eoh button{border:0;border-radius:8px;background:#fff;color:#b71c1c;font-weight:700;padding:8px 12px;font-size:15px}.qr1 .eon{margin:10px 12px;color:#bbb;font-size:14px}.qr1 .eot{width:100%;border-collapse:collapse;font-size:15px}.qr1 .eot th{color:#aaa;font-weight:400;text-align:left;padding:4px 8px}.qr1 .eot td{padding:6px 8px;border-top:1px solid #222}.qr1 .eot td.n{width:44px;font-weight:700;font-size:17px}.qr1 .eot td.w{width:76px}.qr1 .eot input{width:62px;font-size:17px;padding:6px;border-radius:8px;border:1px solid #555;background:#141414;color:#fff}.qr1 .eot tr.ch td{background:#2a1d00}.qr1 .eot tr.ch input{border-color:#f59e0b;color:#ffd600}.qr1 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:baseline;border:1px solid #fff}.qr1.call #m{height:auto!important;background:#000}.qr1 .cl{padding:4px 8px}.qr1 .ci{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 40px 10px 12px;border-radius:10px;border:1px solid #333;background:#0d0d0d;color:#fff;font-size:16px;position:relative}.qr1 .ci small{display:block;color:#bbb;font-size:13px;margin-top:2px}.qr1 .ci.dn{opacity:.6}.qr1 .ci i{position:absolute;right:14px;top:12px;font-style:normal;color:#66bb6a;font-size:18px}.qr1 .cr{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px}.qr1 .cr span{flex:1}.qr1 .ci2{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2e7d32;color:#fff;flex:none}.qr1 .ci2.tx{background:#1a4aff}.qr1 .cr0{color:#aaa;font-size:13px;margin-top:6px}.qr1 .shr{display:flex;gap:14px;align-items:center}.qr1 .wsi{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1c1c1c;border:1px solid #555;color:#fff;padding:0}.qr1{position:relative;flex:1;min-height:0;overflow:auto}.qr1 .qhd{background:#3a3a3c;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;text-align:center;padding:6px 10px;border-radius:8px;margin:10px 0 6px}";
+  var QR1_HTML = "<div id=\"top\"><div id=\"t1\"><span id=\"bk\"></span><span><button type=\"button\" id=\"ed\" class=\"ii ed\" aria-label=\"Change the route order\" hidden>&#9998;</button> <button type=\"button\" id=\"dmo\" class=\"ii\" aria-label=\"How a drive book works\">i</button> <span id=\"pg\"></span> <a class=\"ii\" id=\"hm\" href=\"https://redshift.vote/home\" target=\"_top\" aria-label=\"Home\" style=\"font:400 15px system-ui,sans-serif;text-decoration:none\">&#8962;</a></span></div><div id=\"t2\">Loading your walkbook</div></div><div id=\"m\"></div><div id=\"dd\" hidden><div class=\"dm-ctl\"><button id=\"dd-play\">&#9654; Watch</button><button id=\"dd-pause\" hidden>&#10074;&#10074;</button><button id=\"dd-stop\" hidden>&#9632;</button><button id=\"dd-x\">Close</button></div><div id=\"dcar\"><svg viewBox=\"0 0 320 150\"><rect width=\"320\" height=\"150\" rx=\"12\" fill=\"#1b1d22\"/><path d=\"M0 40H320M0 105H320M70 0V150M190 0V150M270 0V150\" stroke=\"#3a3d44\" stroke-width=\"9\"/><path id=\"drt\" d=\"M20 105H70V40H190V105H270\" fill=\"none\" stroke=\"#2f7cf6\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"600\" stroke-dashoffset=\"600\"/><g id=\"dpin\"><circle cx=\"270\" cy=\"105\" r=\"9\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2\"/></g><g id=\"dcarI\"><path d=\"M0-8L7 7L0 3L-7 7Z\" fill=\"#fff\"/></g><g id=\"darr\" opacity=\"0\"><rect x=\"60\" y=\"112\" width=\"200\" height=\"30\" rx=\"8\" fill=\"#fff\"/><text x=\"160\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" font-family=\"system-ui\" fill=\"#111\">Arrived &#183; Continue to next stop</text></g></svg><div class=\"dlab\">Car screen</div></div><div id=\"dph\"><div class=\"dscr\"><div class=\"dtop\">Sawyer 6 &#183; 3 / 24</div><svg viewBox=\"0 0 120 120\" class=\"dmap\"><rect width=\"120\" height=\"120\" fill=\"#e5e3df\"/><path d=\"M0 30H120M0 85H120M30 0V120M85 0V120\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"#757575\"/><circle cx=\"85\" cy=\"30\" r=\"6\" fill=\"#757575\"/><circle id=\"dc3\" cx=\"85\" cy=\"85\" r=\"7\" fill=\"#2e7d32\" stroke=\"#fff\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"85\" r=\"6\" fill=\"#e53935\"/></svg><div class=\"dbt\"><span id=\"dnx\">Google Maps 10</span><span id=\"dtm\">&#9654; 0:42</span></div><div class=\"dbt\"><span id=\"den\">Door Score</span></div><div id=\"dcard\" hidden><div class=\"dck\">&#9745; Jane Doe <small>F 54</small></div><div class=\"dbar\"><i style=\"width:80%\"></i></div><div class=\"dbar\"><i style=\"width:95%\"></i></div><div class=\"dck dun\">&#9744; John Doe <small>M 57</small></div><div class=\"dbar\"><i id=\"dosm\" style=\"width:45%\"></i></div></div></div><div class=\"dlab\">Your phone</div></div><div id=\"dd-cap\" class=\"dm-cap\" hidden></div></div><div id=\"bot\"><div class=\"r ic\"><button id=\"pv\" class=\"icb\" aria-label=\"Previous stop\">&#9664;</button><button id=\"nx\" class=\"icb\" aria-label=\"Next stop\">&#9654;</button><button id=\"me\" class=\"icb\" aria-label=\"Show my location\">&#8982;</button><span class=\"rock\"><button type=\"button\" id=\"mA\">Auto</button><button type=\"button\" id=\"mM\">Manual</button></span><span class=\"rock\"><button type=\"button\" id=\"aG\">Google</button><button type=\"button\" id=\"aA\">Apple</button></span></div><div class=\"r\"><a id=\"go\" target=\"_blank\" rel=\"noopener\">Go &#9654;</a><button id=\"en\" class=\"big\">Door Score</button></div></div><div id=\"sh\" hidden></div><div id=\"nm\" hidden></div><div id=\"eo\" hidden></div>";
+  var QR1_KEY = 'AIzaSyBw5EHaW3FnJCjsOdqc9NSdGxjtfutA7yg';   // 1.0's MAPS_KEY (6 book.js)
+  // its ids and classes (its markup, its client and its stylesheet): the page's own rules that name one are kept off it (qr1Fence)
+  var QR1_NAMES = ["#aA","#aG","#ap","#bk","#bot","#cel","#celx","#darr","#dc3","#dcar","#dcarI","#dcard","#dd","#dd-cap","#dd-pause","#dd-play","#dd-stop","#dd-x","#den","#dmo","#dnx","#dosm","#dph","#dpin","#drt","#dtm","#ed","#en","#eo","#eom","#eos","#eox","#go","#hm","#hp","#m","#mA","#mM","#ma","#me","#mg","#more","#nh","#nm","#nmi","#nmo","#nmp","#nms","#np","#nt","#nx","#pg","#pv","#ro","#sec","#sh","#sn","#sp","#st","#sx","#t1","#t2","#top","#wtipn","#wtipx",".alt",".bar",".big",".box",".call",".cb",".ch",".ci",".ci2",".ck",".cl",".cr",".cr0",".ct",".dbar",".dbt",".dck",".dfoc",".dlab",".dm-cap",".dm-ctl",".dmap",".dn",".dot",".dscr",".dtop",".dun",".ed",".eoh",".eon",".eot",".fill",".flag",".fold",".hint",".ic",".icb",".ii",".n",".nhr",".off",".on",".phd",".plus",".pp",".qld",".r",".rad",".rk",".rock",".sg",".sgh",".shh",".shr",".sm",".sm2",".sw",".tb",".tbl",".tick",".tq",".tx",".vm",".vn",".w",".wsi",".yn",".z"];
+  // QR1_RUN: one walk app on its screen (QRX: its screen, storage, listeners and server calls, from 2.0)
+  function QR1_RUN(QRX, K, noMap, C) {
+  function qrClient_(K, noMap, C) {   // C: the call / text list's signature (no map)
+    var $ = function (i) { return QRX.root.querySelector('#' + i); };
+    var google = QRX.gm();
+    var esc = function (t) { return String(t === null || t === undefined ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var LS = { get: function (k) { return QRX.get(k); }, set: function (k, v) { QRX.set(k, v); } };
+    function walkerId(then) { then(QRX.wid()); }   // (2.0: the phone's own id)
+    function run(fn, args, ok, bad) { QRX.rpc(fn, args, ok || function () {}, bad || function () {}); }
+    var S = null, WID = '', cur = 0, G = [], marks = [], map = null, me = null, meWatch = null, seg = 10;
+    var done = {};   // doorId -> 1 when Not Home or any voter scored
+    // Rich, 10 Oct: colours from everyone's work, live (qrLive every 15 s since 11 Oct): green contacted, amber tried today, red not yet.
+    var LV = { c: {}, a: {} }, MLN = null;
+    function con(s) { return s[5].some(function (p) { var x = S.res.voters[p[0]]; return LV.c[p[0]] || (x && (Array.isArray(x) ? x[0] === 'Scored' : x.c === true)); }); }
+    function tried(s) { var r = S.res, d = r.nhDay && r.nhDay[s[4]]; return !!LV.a[s[4]] || (!!r.nh[s[4]] && (!d || d === S.day)); }
+    function isDone(s) { return con(s) || tried(s) || gone(s); }
+    function gone(s) { var k = S.res.nhk && S.res.nhk[s[4]]; return !!S.res.nh[s[4]] && (k === 'aband' || k === 'bad'); }   // not visited again
+    // Rich, 20 Oct: "turn the baloon blue while memoto is is on phone and then the final color once you have write confirmation"
+    var PEND = {};
+    function gcol(g) { return g.some(function (s) { return PEND[s[4]]; }) ? '#1e88e5' : g.every(gone) ? '#757575' : g.every(function (s) { return con(s) || gone(s); }) ? '#2e7d32' : g.every(isDone) ? '#f59e0b' : '#e53935'; }
+    function live() {
+      if (!S || document.hidden) return;
+      // 75 momentos.js (Rich, 11 Oct, PR stage 1): the phone sends the number of the last change it has (MLN) and gets only the voters
+      // changed since; it adds them. No number / a new day / a start-over: the full lists.
+      run('qrLive', [K, WID, C || '', MLN], function (r) {
+        if (!r || r.off || r.skip) return;
+        if (r.d) { (r.c || []).forEach(function (k) { LV.c[k] = 1; }); (r.a || []).forEach(function (k) { LV.a[k] = 1; }); }
+        else { var c = {}, a = {}; (r.c || []).forEach(function (k) { c[k] = 1; }); (r.a || []).forEach(function (k) { a[k] = 1; }); LV = { c: c, a: a }; }
+        MLN = r.ml || null; if (r.day) S.day = r.day; paint();
+      });
+    }
+    function groupDone(g) { return g.every(function (s) { return isDone(s); }); }
+    function fit() { if (S && S.call) { $('m').style.height = 'auto'; return; } var h = Math.max(QRX.h(), 520) - $('top').offsetHeight - $('bot').offsetHeight; $('m').style.height = Math.max(240, h - 10) + 'px'; }   // Rich, 10 Oct: Door Score on the first screen, no scrolling
+    walkerId(function (id) {
+      WID = id;
+      // 25 Oct (Rich: "i want it faster"): a walk book just handed out on redshift.vote brings its walk with it (window.RS_WO, 99zzzyu): no second trip
+      var pre = QRX.wo();
+      // 26 Oct (Rich: "the screen was totally frozen"): the walk asked for while the map loaded is used; no answer in 15 s: asked again
+      // (whichever answer comes first is drawn, once)
+      var P0 = null;
+      var got = false, tries = 0, again = null;
+      var ok = function (r) {
+        if (got) return; got = true; clearTimeout(again);
+        if (!r || r.off) { QRX.root.innerHTML = '<div style="font:18px system-ui,sans-serif;padding:24px">This map link is not active.</div>'; return; }
+        S = r; if (!S.walker && LS.get('rs_wname') && !S.ro) { S.walker = LS.get('rs_wname'); run('qrName', [K, WID, S.walker, LS.get('rs_wph4') || '']); }
+        QRX.root.classList.remove('qld'); start();
+      };
+      var bad = function () { if (!got) $('t2').textContent = 'No connection. Pull down to reload.'; };
+      var ask = function () {
+        if (got) return; tries++; clearTimeout(again);
+        again = setTimeout(function () { if (!got && tries < 4) { $('t2').textContent = 'Loading your walkbook'; ask(); } }, 15000);
+        // a walk already in hand is drawn on the next turn: drawn at once, start() ran before this function's later parts were set
+        // (26 Oct: "ll is not a function" on every walk book handed out with its walk; no buttons, no Directions with)
+        if (tries === 1 && pre && pre.stops) return setTimeout(function () { ok(pre); }, 0);
+        if (tries === 1 && P0) { if (P0.r !== undefined) { var r0 = P0.r; return setTimeout(function () { ok(r0); }, 0); } if (P0.e) return bad(); P0.f.push([ok, bad]); return; }
+        run('qrOpen', [K, WID, C || ''], ok, bad);
+      };
+      ask();
+    });
+    // 27 Oct (Rich: "the first time someone goes into a walk book, put up a pop up that says after you speak to a voter, hit the door score button.
+    // and provide a check box to do not show this again"): shown each time a walk book opens until the box is ticked (kept on the phone)
+    function wTip() {
+      if (S.call || S.ro || LS.get('rs_wtip1') || $('cel')) return;
+      var d = document.createElement('div'); d.id = 'cel';
+      d.innerHTML = '<div class="cb"><p style="font-size:19px;font-weight:700">After you speak to a voter, hit the <b>Door Score</b> button.</p><label style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;font-size:16px"><input type="checkbox" id="wtipn" style="width:22px;height:22px;margin:0"> Do not show this again</label><button type="button" id="wtipx">OK</button></div>';
+      QRX.root.appendChild(d);
+      $('wtipx').onclick = function () { if ($('wtipn').checked) LS.set('rs_wtip1', '1'); if (d.parentNode) d.parentNode.removeChild(d); };
+    }
+    function start() {
+      $('bk').textContent = S.name;
+      if (S.call) {   // Rich, 10 Oct: the call / text list: the voters instead of the map; Call Score; No Answer for Not Home
+        QRX.root.classList.add('call'); $('dmo').hidden = true; $('bk').textContent = S.name + ' \u00b7 Call / text';
+        var rws = $('bot').querySelectorAll('.r'); rws[0].hidden = true; $('go').hidden = true; if (!S.ro) $('en').textContent = 'Call Score';
       }
-      h += '</div>';
-    });
-    h += '<div class="rp-box"><textarea class="rp-note-in" placeholder="Notes">' + esc(a.note) + '</textarea></div><div class="rp-msg"></div>';
-    sh.innerHTML = h; sh.scrollTop = 0;
-    var msg = function (t) { sh.querySelector('.rp-msg').textContent = t; };
-    var scored = function () { return !!a.nh || a.note.trim() || a.ppl.some(function (p) { return p.c; }); };
-    // leaving a door sends its save; a walk door with nothing scored cannot be left (Rich, 27 Oct)
-    var leave = function (go) {
-      if (!scored()) { if (!call) return msg('Score this door before you go back: tap a No Contact choice, or check at least one person under Contact Made.'); sh.hidden = true; S.sheet = null; return go(); }
-      if (a.dirty) { a.saved = 1; a.dirty = 0; keepAns(); queue(call ? 'call' : 'door', { book: b.handle, stop: s.n, door: s.door, nh: a.nh, note: a.note, call: !!call, ppl: a.ppl.map(function (p, k) { return { r: p.r, v: p.v, c: p.c, t: p.t, rep: p.rep, k: p.k, pav: String(s.people[k].PAV) === '1' ? 'Y' : '', ph: Object.keys(p.ph || {}).length ? p.ph : undefined }; }) }); }
-      sh.hidden = true; S.sheet = null; go();
-    };
-    var redraw = function () { a.dirty = 1; keepAns(); sheet(i, call); };
-    // (Rich 17 Dec 16:00: "door score, back to map, go"; 1.0's closeSheet, Rich 10 Oct, Auto) Back to Map after a door is done puts the next door not
-    // done in the stop bar, so Go goes there with no ▶
-    sh.querySelector('[data-act="close"]').onclick = function () { leave(function () { if (b.mode === 'walk') { if (stopState(b.stops[S.at])) S.at = nextTodo(S.at); stopBar(); paintPins(); walkDone(b); } else list(b.mode); }); };
-    if (!call) {
-      sh.querySelector('[data-act="sprev"]').onclick = function () { if (i > 0) leave(function () { S.at = i - 1; stopBar(); paintPins(); sheet(i - 1, false); }); };
-      sh.querySelector('[data-act="snext"]').onclick = function () { if (i < b.stops.length - 1) leave(function () { S.at = i + 1; stopBar(); paintPins(); sheet(i + 1, false); }); };
-      Array.prototype.forEach.call(sh.querySelectorAll('[data-nh]'), function (x) { x.onclick = function () { var k = x.getAttribute('data-nh'); a.nh = a.nh === k ? '' : k; if (a.nh) a.ppl.forEach(function (p) { p.c = false; }); redraw(); }; });
-    } else sh.querySelector('[data-act="na"]').onchange = function (e) { a.nh = e.target.checked ? 'na' : ''; if (a.nh) a.ppl.forEach(function (p) { p.c = false; }); redraw(); };
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-ck]'), function (x) { x.onchange = function () { a.ppl[Number(x.getAttribute('data-ck'))].c = x.checked; redraw(); }; });
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-q] button'), function (x) { x.onclick = function () {
-      var f = x.parentNode.getAttribute('data-q').split('|'), p = a.ppl[Number(f[0])], v = Number(x.getAttribute('data-v'));
-      if (f[1] === 't') p.t = v; else if (f[1] === 'rep') p.rep = v; else { if (v) p.k[f[2]] = v; else delete p.k[f[2]]; } redraw(); }; });
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-tel]'), function (x) { x.onclick = function () { var f = x.getAttribute('data-tel').split('|'), p = a.ppl[Number(f[0])];
-      p.ph = p.ph || {}; if (!p.ph[f[1]]) p.ph[f[1]] = ['a', day()]; a.dirty = 1; keepAns(); S.side = { kind: 'call', p: s.people[Number(f[0])] }; env.open('tel:' + f[1]); }; });
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-wrong]'), function (x) { x.onclick = function () { var f = x.getAttribute('data-wrong').split('|'), p = a.ppl[Number(f[0])];
-      p.ph = p.ph || {}; p.ph[f[1]] = p.ph[f[1]] && p.ph[f[1]][0] === 'w' ? ['a', day()] : ['w', day()]; redraw(); }; });
-    sh.querySelector('.rp-note-in').oninput = function (e) { a.note = e.target.value; a.dirty = 1; keepAns(); };
+      if (S.ro) { $('en').textContent = 'View results'; $('top').insertAdjacentHTML('beforeend', '<div id="ro">' + esc(S.why) + '</div>'); }
+      fit(); QRX.on(window, 'resize', fit);
+      if (!noMap && google && google.maps)
+        map = new google.maps.Map($('m'), { gestureHandling: 'greedy', clickableIcons: false, mapTypeControl: false, streetViewControl: false, fullscreenControl: false,
+          styles: [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }] });
+      build(true);
+      paint(); pick(0, true);
+      $('nx').onclick = function () { pick(cur + 1); };
+      $('pv').onclick = function () { pick(cur - 1); };
+      $('en').onclick = openSheet;
+      $('go').onclick = function (e) { e.preventDefault(); var nx = nextUndone(cur); openMaps(G[nx] || G[cur]); };   // (2.0: the phone opens it)
+      $('hm').onclick = function (e) { e.preventDefault(); QRX.home(); };   // (2.0: home is My Books)
+      demo();
+      if (false) { $('ed').hidden = false; $('ed').onclick = editor; }   // (2.0: no route order store)
+      // Rich, 10 Oct: Auto / Manual (kept on the phone) and Google / Apple (asked each time a guest opens the app)
+      var mode = LS.get('rs_mode') || 'auto';
+      var rock = function () { $('mA').className = mode === 'auto' ? 'on' : ''; $('mM').className = mode === 'auto' ? '' : 'on'; $('aG').className = MAPS === 'g' ? 'on' : ''; $('aA').className = MAPS === 'a' ? 'on' : ''; pick(cur, true); fit(); };
+      $('mA').onclick = function () { mode = 'auto'; LS.set('rs_mode', mode); rock(); };
+      $('mM').onclick = function () { mode = 'manual'; LS.set('rs_mode', mode); rock(); };
+      $('aG').onclick = function () { MAPS = 'g'; rock(); }; $('aA').onclick = function () { MAPS = 'a'; rock(); };
+      S.auto = function () { return mode === 'auto'; };
+      // Rich, 10 Oct: first name and last 4 of the phone as the link opens (once per phone), then the maps choice.
+      rock(); if (!S.ro) askName(function () { if (!S.call) askMaps(function () { rock(); wTip(); }); });
+      live(); QRX.every(live, 15000); QRX.on(document, 'visibilitychange', function () { if (!document.hidden) live(); });
+      $('me').onclick = function () { LS.set('rs_geo', '1'); locate(true); };
+      // Back to the front (from Google Maps / CarPlay): jump to the balloon you are at.
+      QRX.on(document, 'visibilitychange', function () { if (document.visibilityState === 'visible' && LS.get('rs_geo')) locate(false); });
+      QRX.on(window, 'online', flush);
+      if (LS.get('rs_geo')) locate(false);
+      flush();
+    }
+    // The balloons, in stop order (doors on one spot share one). Again after the route order changes (the pencil).
+    function build(first) {
+      var spots = {}, order = [];
+      S.stops.forEach(function (s) { var key = s[2] ? s[2].toFixed(5) + ',' + s[3].toFixed(5) : 'x' + s[0]; if (!spots[key]) { spots[key] = []; order.push(key); } spots[key].push(s); });
+      G = order.map(function (k) { return spots[k]; });
+      marks.forEach(function (m) { if (m) m.setMap(null); }); marks = [];
+      if (!map) return;
+      var b = new google.maps.LatLngBounds(), any = false;
+        G.forEach(function (g, i) {
+          if (!g[0][2]) { marks.push(null); return; }
+          var p = { lat: g[0][2], lng: g[0][3] }; b.extend(p); any = true;
+          var mk = new google.maps.Marker({ map: map, position: p, label: { text: String(g[0][0]) + (g.length > 1 ? '+' : ''), color: '#fff', fontSize: '12px', fontWeight: '700' } });
+          mk.addListener('click', function () { if (i === cur) openSheet(); else pick(i); });
+          marks.push(mk);
+        });
+      if (any && first) map.fitBounds(b, 40);
+    }
+    function icon(i) {
+      var g = G[i], on = i === cur, dn = groupDone(g);
+      return { path: google.maps.SymbolPath.CIRCLE, scale: on ? 17 : 13, fillColor: gcol(g), fillOpacity: 1, strokeColor: '#fff', strokeWeight: on ? 5 : 2 };   // current: bigger, thick white ring
+    }
+    var WPREV = null, WCG = false;
+    function wCongrats() {
+      var d = document.createElement('div'); d.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:2147483646';
+      d.innerHTML = '<div style="background:#fff;color:#111;max-width:320px;margin:16px;padding:24px 20px;border-radius:14px;text-align:center;font:17px/1.4 Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)"><div style="font-size:22px;font-weight:bold;margin-bottom:6px">Congratulations!</div><div style="margin-bottom:18px">You finished this book.</div><button type="button" style="font:bold 16px Arial,sans-serif;padding:10px 28px;border:0;border-radius:10px;background:#0a1a6e;color:#fff">OK</button></div>';
+      d.querySelector('button').onclick = function () { d.remove(); }; QRX.root.appendChild(d);
+    }
+    function paint() {
+      PEND = {}; try { PEND = JSON.parse(LS.get('rs_qr_out:' + K) || '{}') || {}; } catch (e) { PEND = {}; }
+      if (S.call && $('sh').hidden) list();
+      marks.forEach(function (m, i) { if (m) { m.setIcon(icon(i)); m.setZIndex(i === cur ? 5 : 1); } });
+      var n = 0; S.stops.forEach(function (s) { if (isDone(s)) n++; });
+      $('pg').textContent = n + ' / ' + S.stops.length;
+      // Rich, 24 Oct ("the mybook shows 4 doors left, but inside the book is 21/21 ... once i got to 21/21 you should have pop up a congrats"):
+      // redshift.vote's My Books shows this count (the same phone), the finished book is let go there, and reaching the end shows Congratulations
+      try { LS.set('rs_walkprog:' + K, JSON.stringify({ n: n, t: S.stops.length, at: Date.now() })); if (S.stops.length && n === S.stops.length) LS.set('rs_bookdone:k:' + K, String(Date.now())); } catch (e) {}
+      if (S.stops.length && n === S.stops.length && WPREV !== null && WPREV < n && !WCG) { WCG = true; setTimeout(wCongrats, 600); }
+      WPREV = n;
+      // (the network light is replaced by the blue balloons: Rich, 21 Oct: "network light is replaced by blue baloons"; "yes.  take out.")
+    }
+    var ll = function (g) { return g[0][2] + ',' + g[0][3]; };
+    function pick(i, quiet) {
+      if (!G.length) return;
+      cur = Math.max(0, Math.min(G.length - 1, i));
+      var g = G[cur];
+      $('t2').textContent = g.map(function (s) { return '#' + s[0] + ' ' + s[1]; }).join(', ');
+      // Rich, 10 Oct: no 10-stop launch; Go opens the chosen maps app at the next door not done, from this one on.
+      var nx = nextUndone(cur), tg = G[nx] || g;
+      $('go').href = dirUrl(tg); $('go').innerHTML = 'Go to #' + tg[0][0] + ' &#9654;';
+      paint();
+      if (map && marks[cur] && !quiet) map.panTo(marks[cur].getPosition());
+    }
+    var MAPS = 'g';
+    // Directions to a stop: Google Maps starts turn-by-turn by itself when it can (dir_action=navigate); Apple Maps opens the route.
+    function dirUrl(g) { var w = QRX.walk(g); return MAPS === 'a' ? 'https://maps.apple.com/?daddr=' + ll(g) + '&dirflg=' + (w ? 'w' : 'd') : 'https://www.google.com/maps/dir/?api=1&destination=' + ll(g) + '&travelmode=' + (w ? 'walking' : 'driving') + '&dir_action=navigate'; }
+    function nextUndone(i) { for (var k = i; k < G.length; k++) if (!groupDone(G[k])) return k; return i; }
+    function openMaps(g) { QRX.open(dirUrl(g), g); }
+    function askMaps(then) {
+      var nm = $('nm'); nm.innerHTML = '<div class="box"><div class="vn">Directions with</div><button type="button" id="mg">Google Maps</button><button type="button" class="alt" id="ma">Apple Maps</button></div>';
+      nm.hidden = false;
+      $('mg').onclick = function () { MAPS = 'g'; nm.hidden = true; then(); }; $('ma').onclick = function () { MAPS = 'a'; nm.hidden = true; then(); };
+    }
+    // My location: the blue dot; the nearest balloon within 80 m becomes the current one.
+    function locate(pan) {
+      if (!navigator.geolocation) return;
+      var use = function (pos) {
+        var p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        if (map) { if (!me) me = new google.maps.Marker({ map: map, position: p, zIndex: 9, icon: { path: google.maps.SymbolPath.CIRCLE, scale: 8, fillColor: '#1e88e5', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } }); else me.setPosition(p); if (pan) map.panTo(p); }
+        var best = -1, bd = 80;
+        G.forEach(function (g, i) { if (!g[0][2]) return; var k = Math.cos(p.lat * Math.PI / 180), dx = (g[0][3] - p.lng) * 111320 * k, dy = (g[0][2] - p.lat) * 110540, d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = i; } });
+        if (best >= 0 && best !== cur) pick(best, true);
+      };
+      navigator.geolocation.getCurrentPosition(use, function () {}, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+      if (pan && meWatch === null) meWatch = navigator.geolocation.watchPosition(function (pos) { if (me) me.setPosition({ lat: pos.coords.latitude, lng: pos.coords.longitude }); }, function () {}, { enableHighAccuracy: true, maximumAge: 5000 });
+    }
+    // ---------- Rich, 10 Oct: "before hitting play show a pencil icon and a flashing 'hit play to begin'" ----------
+    function hpShow() {}
+    // ---------- the route order (Rich, 10 Oct): two columns, the stop's number now and its new number. Typing a new number moves that stop
+    // there; the stops in between move up or down one (a number already taken is an insert, never a duplicate or a gap). Save = for everyone.
+    function editor() {
+      if (S.ro) return;
+      var N = S.stops.length, order = S.stops.map(function (s, i) { return i; }), pos = function (i) { return order.indexOf(i); };
+      var render = function () {
+        var y = $('eo').scrollTop;
+        $('eo').innerHTML = '<div class="eoh"><b>Route order</b><button type="button" id="eox">Cancel</button><button type="button" id="eos">Save</button></div>' +
+          '<div class="eon">Type a new number for a stop that should move. The stops in between move up or down to make room. Save changes the order for everyone on this book; fix your paper with a pen.</div>' +
+          '<table class="eot"><tr><th>Now</th><th>New</th><th>Address</th></tr>' + S.stops.map(function (s, i) { var p = pos(i) + 1;
+            return '<tr' + (p !== i + 1 ? ' class="ch"' : '') + '><td class="n">' + s[0] + '</td><td class="w"><input type="number" inputmode="numeric" min="1" max="' + N + '" data-i="' + i + '" value="' + p + '"></td><td>' + esc(s[1]) + '</td></tr>'; }).join('') +
+          '</table><div id="eom" class="eon"></div>';
+        $('eo').scrollTop = y;
+        $('eox').onclick = function () { $('eo').hidden = true; };
+        Array.prototype.forEach.call($('eo').querySelectorAll('input[data-i]'), function (inp) {
+          inp.onchange = function () { var i = Number(inp.getAttribute('data-i')), n = Math.round(Number(inp.value)); if (n >= 1) { n = Math.min(N, n); order.splice(pos(i), 1); order.splice(n - 1, 0, i); } render(); };
+        });
+        $('eos').onclick = function () {
+          var bt = this; if (order.every(function (i, n) { return i === n; })) { $('eo').hidden = true; return; }
+          bt.disabled = true; $('eom').textContent = 'Saving...';
+          run('qrOrder', [K, WID, order.map(function (i) { return S.stops[i][4]; })], function (r) {
+            bt.disabled = false; if (!r || !r.ok) { $('eom').textContent = (r && r.msg) || 'Not saved.'; return; }
+            run('qrOpen', [K, WID, C || ''], function (o) { if (o && o.stops) { S.stops = o.stops; } $('eo').hidden = true; build(false); paint(); pick(0, true); $('t2').textContent = r.msg; },
+              function () { $('eo').hidden = true; $('t2').textContent = r.msg + ' Reload the page to see it.'; });
+          }, function () { bt.disabled = false; $('eom').textContent = 'No signal. Try again when you have one.'; });
+        };
+      };
+      render(); $('eo').hidden = false; $('eo').scrollTop = 0;
+    }
+    // ---------- the call / text list (Rich, 10 Oct) ----------
+    function list() {
+      $('m').innerHTML = '<div class="cl">' + S.stops.map(function (s, i) {
+        var nm = s[5].map(function (p) { return esc(p[9] || p[1]); }).join(', '), np = s[5].some(function (p) { return S.call.ph[p[0]]; }), dn = con(s);
+        return '<button type="button" class="ci' + (dn ? ' dn' : '') + '" data-at="' + i + '"><span class="dot" style="background:' + gcol([s]) + '"></span><b>#' + s[0] + '</b> ' + esc(s[1]) + '<small>' + nm + (np ? '' : ' \u00b7 no phone') + '</small>' + (dn ? '<i>&#10003;</i>' : '') + '</button>';
+      }).join('') + '</div>';
+      Array.prototype.forEach.call($('m').querySelectorAll('[data-at]'), function (b) { b.onclick = function () { at = Number(b.getAttribute('data-at')); draw(); $('sh').hidden = false; QRX.root.scrollTop = 0; }; });
+    }
+    var PH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+    var TX = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
+    // Rich, 10 Oct: the text, with the voter's own survey link.
+    // 97m (Rich, 14 Oct): a book whose script has parts texts Intro + the voter's own page link ({me} = the walker)
+    function smsBody(p) { var L = S.call.lk && S.call.lk[p[0]]; if (L && S.call.intro) { var me = String(S.walker || 'a volunteer').split(/\s+/)[0], f = function (t) { return String(t || '').replace(/\{me\}/g, me).replace(/\{first\}/g, p[9] || String(p[1] || '').split(/\s+/)[0]); };
+      return f(S.call.intro) + ' ' + L; }
+      return 'Hi, I\'m ' + (S.walker || 'a volunteer') + ' from the ' + S.call.county + ' County GOP. Today I\'m asking you to commit to vote Republican this Nov 3 so we can stop the socialists from a Michigan takeover. Please take this short survey so we know we can count on your vote. ' + S.call.sv[p[0]]; }
+    function callRow(p) {
+      if (!S.call) return '';
+      var ph = S.call.ph[p[0]]; if (!ph) return '<div class="cr0">No phone number</div>';
+      var ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+      var x = card(p), one = function (lab, n, txt) { var d = n.replace(/\D/g, ''), st = (x.ph || {})[d] || [], col = x.c ? '#2e7d32' : st[0] === 'w' ? '#e53935' : st[0] === 'a' && st[1] === S.day ? '#f59e0b' : '#fff';
+        // Rich, 10 Oct: white = not called, amber = tried today, green = talked, red = wrong number. Tap the dot: not called -> tried -> wrong.
+        return '<div class="cr"><button type="button" class="phd" data-phs="' + esc(p[0]) + '|' + d + '" style="background:' + col + '" aria-label="Number status"></button><span>' + lab + ' ' + esc(n) + '</span><a class="ci2" href="tel:' + d + '" aria-label="Call ' + esc(n) + '">' + PH + '</a>' +
+          (txt && (S.call.sv[p[0]] || (S.call.lk && S.call.lk[p[0]])) ? '<a class="ci2 tx" target="_top" data-sms="1" href="' + esc('sms:' + d + (ios ? '&body=' : '?body=') + encodeURIComponent(smsBody(p))) + '" aria-label="Text ' + esc(n) + '">' + TX + '</a>' : '') + '</div>'; };
+      return (ph[0] ? one('Cell', ph[0], true) : '') + (ph[1] ? one('Landline', ph[1], false) : '');
+    }
+    // ---------- results in the car ----------
+    var at = 0;   // index into S.stops of the door shown
+    function openSheet() { at = S.stops.indexOf(G[cur][0]); draw(); $('sh').hidden = false; QRX.root.scrollTop = 0; }
+    // B265 (Rich, 12 Oct): "a celebration pop up after every 'back to map' if a 'done with' button was pressed. the popup should say you just
+    // got xx vote and it only took xx min. Awesome job. and so far today your total is XX votes in only YY --keep up the good work".
+    // The numbers come with the door's save (qrSave cel); if the save is still going, the popup waits for it (30 s at most).
+    var CEL = { want: {}, res: {}, show: null, t: 0 };
+    function celV(x) { x = Number(x) || 0; return x >= 1 ? Math.round(x).toLocaleString('en-US') : x.toFixed(2); }
+    function celM(m) { m = Math.max(1, Math.round(Number(m) || 0)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : ''); }
+    function celShow(c) {
+      if (!c || !(c.v > 0)) return;   // a door that gained no votes gets no party
+      var old = $('cel'); if (old) old.remove();
+      var d = document.createElement('div'); d.id = 'cel';
+      var bits = ''; for (var i = 0; i < 24; i++) bits += '<i style="left:' + Math.round(Math.random() * 100) + '%;background:' + ['#ff2b3d', '#fff', '#4fc3f7', '#ffb020'][i % 4] + ';animation-delay:' + (Math.random() * 0.6).toFixed(2) + 's"></i>';
+      var v = celV(c.v);
+      d.innerHTML = '<div class="cb">' + bits + '<div class="ct">Awesome job!</div><p>You just got <b>' + v + (v === '1' ? ' vote' : ' votes') + '</b> and it only took <b>' + celM(c.m) + '</b>.</p>' +
+        '<p>So far today your total is <b>' + celV(c.dv) + ' votes</b> in only <b>' + celM(c.dm) + '</b>. Keep up the good work!</p><button type="button" id="celx">Thanks!</button></div>';
+      QRX.root.appendChild(d);
+      var go = function () { if (d.parentNode) d.parentNode.removeChild(d); };
+      $('celx').onclick = go; d.onclick = function (e) { if (e.target === d) go(); };
+    }
+    function closeSheet() {
+      var dk = S.stops[at] && S.stops[at][4];
+      if (dk && CEL.want[dk]) { delete CEL.want[dk]; if (outbox()[dk]) { CEL.show = dk; CEL.t = Date.now(); } else celShow(CEL.res[dk]); }
+      $('sh').hidden = true; var gi = 0; G.forEach(function (g, i) { if (g.indexOf(S.stops[at]) >= 0) gi = i; });
+      if (!S.call && S.auto && S.auto() && groupDone(G[gi])) { var n = nextUndone(gi); if (n !== gi || !groupDone(G[n])) { pick(n, false); openMaps(G[n]); return; } }   // Rich, 10 Oct: Auto
+      pick(gi, true);
+    }
+    var SGO = {};   // doors whose Sign requests the walker opened (kept open while the card redraws)
+    function tierHtml(s) {
+      var t = S.tiers[S.tierOf[s[4]]] || { m: [], p: [], s: [] }, have = S.signs[s[4]] || {}, lab = function (k) { return S.labels[k] || k; };
+      var box = function (k) { return '<label><input type="checkbox" data-sign="' + esc(k) + '"' + (have[k] ? ' checked' : '') + (have[k] && have[k] !== 'requested' ? ' disabled' : '') + '> ' + esc(lab(k)) + (have[k] && have[k] !== 'requested' ? ' (' + esc(have[k]) + ')' : '') + '</label>'; };
+      if (!t.m.length && !t.p.length && !t.s.length) return '';
+      var more = t.s.some(function (k) { return have[k]; });
+      // Rich, 20 Oct: "make the signes into a colapsed area that a user can bring up optionally other wise leave closed"
+      return '<details class="box sg" data-sgo="' + esc(s[4]) + '"' + (SGO[s[4]] ? ' open' : '') + '><summary class="vn">Sign requests</summary>' + t.m.map(box).join('') + t.p.map(box).join('') +
+        (t.s.length ? '<button type="button" class="plus" id="more"' + (more ? ' hidden' : '') + '>+ more signs</button><div id="sec"' + (more ? '' : ' hidden') + '>' + t.s.map(box).join('') + '</div>' : '') + '</details>';
+    }
+    // ---------- B98 (Rich, 4 Oct): "a 'drive book' demo where we have a car play screen landscap and a iphone screen
+    // portrait and a focus outrline and a subtilel to explain visually how a drive book works"; "car play actually shows the car
+    // on the blue line with once you arrive it says contnue". A generic car screen (not Apple's); play / pause / stop. ----------
+    function demo() {
+      var D = { on: false, paused: false, t: [], i: 0 }, el = function (i) { return $(i); };
+      var later = function (f, ms) { D.t.push(setTimeout(f, ms / (window.DRIVE_DEMO_SPEED || 1))); };
+      var cap = function (h) { el('dd-cap').hidden = !h; el('dd-cap').innerHTML = h || ''; };
+      var foc = function (id) { [].slice.call(QRX.root.querySelectorAll('#dd .dfoc')).forEach(function (x) { x.classList.remove('dfoc'); }); if (id) el(id).classList.add('dfoc'); };
+      var pts = [[20, 105], [70, 105], [70, 40], [190, 40], [190, 105], [270, 105]];
+      var carAt = function (f) {   // f 0..1 along the route
+        var L = [], tot = 0; for (var k = 1; k < pts.length; k++) { var d = Math.abs(pts[k][0] - pts[k - 1][0]) + Math.abs(pts[k][1] - pts[k - 1][1]); L.push(d); tot += d; }
+        var want = f * tot, k2 = 0; while (k2 < L.length - 1 && want > L[k2]) { want -= L[k2]; k2++; }
+        var a = pts[k2], b = pts[k2 + 1], r = L[k2] ? want / L[k2] : 0, x = a[0] + (b[0] - a[0]) * r, y = a[1] + (b[1] - a[1]) * r, ang = b[0] > a[0] ? 90 : b[0] < a[0] ? -90 : b[1] < a[1] ? 0 : 180;
+        el('dcarI').setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + ang + ')');
+      };
+      var reset = function () { el('drt').style.transition = 'none'; el('drt').setAttribute('stroke-dashoffset', '600'); carAt(0); el('darr').setAttribute('opacity', '0'); el('dcard').hidden = true; foc(''); cap(''); };
+      var ui = function () { el('dd-play').hidden = D.on; el('dd-pause').hidden = el('dd-stop').hidden = !D.on; };
+      var steps = [
+        function (n) { reset(); foc('dph'); cap('A <b>drive book</b>: your doors on the phone, the route on the car screen.'); later(n, 3200); },
+        function (n) { foc('dnx'); cap('Tap <b>Google Maps 10</b>: the next ten doors you have not done go to Google Maps.'); later(n, 3000); },
+        function (n) { foc('dcar'); cap('The car screen shows the route. Your car follows the <b>blue line</b>.'); el('drt').style.transition = 'stroke-dashoffset 1.2s'; el('drt').setAttribute('stroke-dashoffset', '0');
+          var f = 0, go = function () { if (!D.on) return; if (D.paused) return later(go, 200); f += 0.02; carAt(Math.min(1, f)); if (f < 1) later(go, 90); else n(); }; later(go, 900); },
+        function (n) { el('darr').setAttribute('opacity', '1'); foc('darr'); cap('At the door: park and knock. Then tap <b>Continue</b> for the next stop.'); later(n, 3600); },
+        function (n) { el('darr').setAttribute('opacity', '0'); foc('den'); cap('Back in the car, tap <b>Door Score</b>.'); later(n, 2600); },
+        function (n) { el('dcard').hidden = false; foc('dcard'); cap('Check who you contacted, then set their <b>turnout</b> and <b>support</b> bars. The rest of the household gets the osmosis credit.'); later(n, 4400); },
+        function (n) { foc('dtm'); cap('The timer counts your walk. <b>Pause</b> for breaks; <b>Stop</b> sends your walk report.'); later(n, 3600); },
+        function (n) { foc(''); cap('That is a drive book. Your turn!'); later(n, 2600); }
+      ];
+      var run = function () { if (!D.on) return; if (D.paused) return later(run, 200); var f = steps[D.i++]; if (f) f(run); else stop(); };
+      var stop = function () { D.t.forEach(clearTimeout); D.t = []; D.on = false; D.paused = false; el('dd-pause').innerHTML = '&#10074;&#10074;'; ui(); reset(); };
+      el('dmo').onclick = function () { el('dd').hidden = false; reset(); ui(); };
+      el('dd-x').onclick = function () { stop(); el('dd').hidden = true; };
+      el('dd-play').onclick = function () { if (D.on) return; D.on = true; D.i = 0; ui(); run(); };
+      el('dd-pause').onclick = function () { D.paused = !D.paused; this.innerHTML = D.paused ? '&#9654;' : '&#10074;&#10074;'; };
+      el('dd-stop').onclick = stop;
+      // B102 (Rich, 4 Oct: "the first one will be the carplay iphone demo"): it plays by itself the first time this phone opens
+      // a walk (not a read-only one); afterwards the (i) replays it.
+      // Rich, 10 Oct: "do not default to demo mode": no autoplay. The (i) at the top opens it; it plays only on Play.
+    }
+    // ---------- B95 (Rich, 4 Oct: "the share icons should work for every wb and be based on claim status"): the walk's
+    // link to text or mail (to yourself or a partner) or copy, at the bottom; not on a read-only walk ----------
+    function shareRow() {
+      if (S.ro || !S.url) return '';
+      var ios = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent), body = 'My Red Shift walk: ' + S.name + '\n' + S.url;
+      var T = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
+      var M = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+      var C = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+      return '<div class="box shr"><a class="wsi" target="_top" aria-label="Text" href="' + esc((ios ? 'sms:&body=' : 'sms:?body=') + encodeURIComponent(body)) + '">' + T + '</a>' +
+        '<a class="wsi" target="_top" aria-label="Mail" href="' + esc('mailto:?subject=' + encodeURIComponent('My Red Shift walk: ' + S.name) + '&body=' + encodeURIComponent(body)) + '">' + M + '</a>' +
+        '<button type="button" class="wsi" aria-label="Copy link" onclick="var t=document.createElement(\'textarea\');t.value=' + esc(JSON.stringify(S.url)) + ';QRX.root.appendChild(t);t.select();try{document.execCommand(\'copy\');this.nextSibling.textContent=\'Link copied.\'}catch(e){}t.remove()">' + C + '</button><span class="vm"></span></div>';
+    }
+    // ---------- the walk timer (B90, Rich 4 Oct: "put a count up timer on the app with a pause play stop control to allow
+    // for breaks"); kept on the phone per book and day; Stop sends the minutes and the walk report ----------
+    var TM = 'rs_tm:' + K + ':' + new Date().toDateString();
+    function tget() { try { var t = JSON.parse(LS.get(TM) || 'null'); return t && typeof t.ms === 'number' ? t : { ms: 0, since: 0, on: 0 }; } catch (e) { return { ms: 0, since: 0, on: 0 }; } }
+    function tms() { var t = tget(); return t.ms + (t.since ? Date.now() - t.since : 0); }
+    function tmins() { var t = tget(); return t.on ? Math.round(tms() / 60000) : null; }
+    function tshow() {
+      var t = tget(), ms = tms(), m = Math.floor(ms / 60000);
+      $('tt').textContent = m >= 60 ? Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2) + ' h' : m + ':' + ('0' + Math.floor(ms / 1000) % 60).slice(-2);
+      $('ti').innerHTML = t.since ? '&#10074;&#10074;' : '&#9654;';
+    }
+    function timer() {
+      if (S.ro) { $('tp').disabled = $('ts').disabled = true; }
+      tshow(); QRX.every(tshow, 1000);
+      $('tp').onclick = function () { var t = tget(); if (t.since) { t.ms += Date.now() - t.since; t.since = 0; } else { t.since = Date.now(); t.on = 1; } LS.set(TM, JSON.stringify(t)); tshow(); };
+      $('ts').onclick = function () {
+        var t = tget(); if (!t.on) return; if (t.since) { t.ms += Date.now() - t.since; t.since = 0; } LS.set(TM, JSON.stringify(t)); tshow();
+        run('qrStop', [K, WID, Math.round(t.ms / 60000)], function (r) { $('t2').textContent = (r && r.msg) || 'Stopped.'; }, function () { $('t2').textContent = 'No signal. Press Stop again later.'; });
+      };
+    }
+    // ---------- the door score card (Rich, 4 Oct; claude/WALK_SCORING_V2.md) ----------
+    // Every person at the door, first name, gender and age on the label. Check off who you talked to (usually one); once
+    // someone is checked every bar can move. Bars: turnout P(v)' (starts at the model's P(v); 0 for an inactive registrant),
+    // Republican (starts at P(c) for the voter's type), then a bar per Active campaign in the book, which follows the
+    // Republican bar until it is grabbed. An unchecked person's turnout starts at osmosis: P(v) + the osmosis share x the
+    // average turnout lift of the people checked (can go negative), until the volunteer moves it. PAV (on the list, or agrees
+    // to join) fixes turnout at the PAV return rate. Tap a number to put that bar back.
+    var card = function (p) { var x = S.res.voters[p[0]]; if (!x || Array.isArray(x)) x = S.res.voters[p[0]] = { o: '', c: false, t: null, r: null, k: {}, pav: false, g: {} }; x.k = x.k || {}; x.g = x.g || {}; x.g.k = x.g.k || {}; return x; };
+    var refT = function (p) { return p[4] === 'N' || p[2] === null ? 0 : Math.round(p[2] * 100); };
+    var refC = function (p) { var v = S.k && S.k.pc ? S.k.pc[p[3]] : null; return v === null || v === undefined ? null : Math.round(v * 100); };
+    var pavT = function () { return S.k && S.k.pav !== null && S.k.pav !== undefined ? Math.round(S.k.pav * 100) : null; };
+    var onPav = function (p) { return p[8] === '1' || card(p).pav === true; };
+    function anyChecked(s) { return s[5].some(function (p) { var x = S.res.voters[p[0]]; return x && !Array.isArray(x) && x.c === true; }); }
+    function lift(s) {   // the average turnout lift of the people checked, in points
+      var n = 0, sum = 0;
+      s[5].forEach(function (p) { var x = S.res.voters[p[0]]; if (x && !Array.isArray(x) && x.c === true) { n++; sum += eff(s, p).t - refT(p); } });
+      return n ? sum / n : 0;
+    }
+    function eff(s, p, noOsm) {   // what the bars show: {t, r, k: {el: v}}
+      var x = card(p), o = { k: {} };
+      if (onPav(p) && pavT() !== null) o.t = pavT();
+      else if (x.g.t && x.t !== null) o.t = x.t;
+      else if (!x.c && !noOsm && S.k && S.k.osm !== null && p[4] !== 'N') o.t = Math.max(0, Math.min(100, Math.round(refT(p) + S.k.osm * lift(s))));
+      else o.t = refT(p);
+      o.r = x.g.r && x.r !== null ? x.r : refC(p);
+      (S.cands || []).forEach(function (c) { o.k[c.el] = x.g.k[c.el] && x.k[c.el] !== null && x.k[c.el] !== undefined ? x.k[c.el] : o.r; });
+      return o;
+    }
+    // Rich, 10 Oct: "the tap bars should be 1-10 radio buttons ... put a 0 selection which is Did not ask ... the question spelled along the
+    // top". 0 = did not ask (the model's own value stays); 1-10 = 10%-100%.
+    function rad(id, q, n, on) {
+      var FL = ['0', 'No', 'Probably No', 'Not Sure', 'Probably', 'For Sure'];   // Rich, 14 Oct: the 5-point scale (0 = did not ask)
+      var b = ''; for (var i = 0; i <= 5; i++) b += '<button type="button" data-v="' + i + '" class="' + (i === n ? 'on' : '') + (i === 0 ? ' z' : '') + '"' + (on ? '' : ' disabled') + '>' + FL[i] + '</button>';
+      return '<div class="tb' + (on ? '' : ' off') + '"><div class="tq">' + q + '</div><div class="rad" data-rad="' + esc(id) + '">' + b + '</div></div>';
+    }
+    // Rich, 10 Oct: PAV Y/N like the paper form. Tap the lit one again to clear (blank = not discussed).
+    function yn(id, q, v, on) {
+      return '<div class="tb' + (on ? '' : ' off') + '"><div class="tq">' + q + '</div><div class="rad yn" data-yn="' + esc(id) + '">' + ['Y', 'N'].map(function (c) { return '<button type="button" data-v="' + c + '" class="' + (v === c ? 'on' : '') + '"' + (on ? '' : ' disabled') + '>' + c + '</button>'; }).join('') +
+        '</div><div class="hint">Leave blank if not discussed. Tap again to clear.</div></div>';
+    }
+    // the stored % back to its choice (1-5); old 1-10 answers read as Rich's conversion: 1-2 No, 3-4 Probably No, 5 Not Sure, 6-8 Probably, 9-10 For Sure
+    var ten = function (got, v) { if (!got || v === null || v === undefined) return 0; v = Number(v); return v <= 20 ? 1 : v <= 45 ? 2 : v <= 55 ? 3 : v <= 85 ? 4 : 5; };
+    function bar(id, label, v, on) {
+      var ticks = ''; for (var t = 1; t < 10; t++) ticks += '<span class="tick" style="left:' + (t * 10) + '%"></span>';
+      return '<div class="tb' + (on ? '' : ' off') + '"><div class="tbl"><span>' + esc(label) + '</span><b data-reset="' + esc(id) + '">' + (v === null || v === undefined ? '&ndash;' : v) + '</b></div>' +
+        '<div class="bar" data-bar="' + esc(id) + '">' + ticks + '<div class="fill" style="width:' + (v === null || v === undefined ? 0 : v) + '%"></div></div></div>';
+    }
+    function person(s, p, open) {
+      var x = card(p), e = eff(s, p), pav = onPav(p), ga = [p[5], p[6]].filter(Boolean).join(' ');
+      var sub = p[4] === 'N' ? '<span class="flag">' + esc(p[7] || 'Inactive') + ' registration: ask if they still live here, and will they register and vote</span>'
+        : (p[2] === null ? '' : Math.round(p[2] * 100) + '% P(v)') + (p[3] ? (p[2] === null ? '' : ' \u00b7 ') + esc(p[3]) : '') + (p[4] === 'H' ? ' \u00b7 lives here' : '');
+      var h = '<div class="box pp' + (x.c ? ' on' : '') + '"><label class="ck"><input type="checkbox" data-ck="' + esc(p[0]) + '"' + (x.c ? ' checked' : '') + '><span><span class="vn">' + esc(p[9] || p[1]) + (ga ? ' <small>' + esc(ga) + '</small>' : '') + '</span>' +
+        '<span class="vm">' + esc(p[1]) + '</span><span class="vm">' + sub + '</span></span></label>' + callRow(p);
+      if (!open) return h + '</div>';
+      var nm = esc(p[9] || String(p[1] || '').split(/\s+/)[0] || 'this person');
+      if (x.c && x.hide) return h.replace('<div class="box pp', '<div class="box pp fold') + '<button type="button" class="alt sm2" data-show="' + esc(p[0]) + '">Show answers</button></div>';
+      h += rad(p[0] + '|t', 'Will ' + nm + ' vote?' + (pav ? ' <small>(PAV)</small>' : ''), pav ? 5 : ten(x.g.t, x.t), !pav);
+      h += rad(p[0] + '|r', 'Will ' + nm + ' vote a straight Republican ticket?', ten(x.g.r, x.r), true);
+      (S.cands || []).forEach(function (c) { h += rad(p[0] + '|k|' + c.el, 'Will ' + nm + ' vote for ' + esc(c.name || c.label) + '?', ten(x.g.k[c.el], x.k[c.el]), true); });
+      // (the PAV question is off the door card: Rich, 20 Oct: "take the PAV question off")
+      if (x.c && S.call) h += '<button type="button" class="alt sm2" data-hide="' + esc(p[0]) + '">Done with ' + nm + '</button>';   // folds the questions away; still talked to (27 Oct: the walk card has no Done; every tap saves)
+      return h + '</div>';
+    }
+    // Rich, 10 Oct: in place of Not Home. Lit Drop Only earns the lit-drop credit; the others do not; Abandoned and Bad Address are not visited again.
+    var NHK = [['lit', 'Lit Drop Only'], ['nolit', 'No Lit Drop'], ['aband', 'Abandoned'], ['bad', 'Bad Address']];
+    function nhkOf(s) { return (S.res.nhk && S.res.nhk[s[4]]) || 'lit'; }
+    function scoredDoor(s) { var r = S.res, sg = S.signs[s[4]] || {}; return isDone(s) || anyChecked(s) || !!String(r.notes[s[4]] || '').trim() || Object.keys(sg).some(function (k) { return !!sg[k]; }); }
+    function draw() {
+      var keep = $('sh').scrollTop;
+      var s = S.stops[at], r = S.res, nh = !!r.nh[s[4]], note = r.notes[s[4]] || '', open = anyChecked(s);
+      var h = '<div class="shh"><button type="button" id="sp" aria-label="Previous door">&#9664;</button><span><h3>Stop ' + s[0] + '</h3><small>' + esc(s[1]) + '</small></span>' +
+        '<button type="button" id="sn" aria-label="Next door">&#9654;</button><button type="button" id="sx">&#9664; Back to ' + (S.call ? 'List' : 'Map') + '</button></div>' +
+        (S.call ? '<div class="box"><div class="rk"><span>No Answer</span><button type="button" class="sw' + (nh ? ' on' : '') + '" id="nh" role="switch" aria-checked="' + nh + '"><i></i></button></div></div>'
+          : '<div class="qhd">No Contact</div><div class="box"><div class="nhr">' + NHK.map(function (q) { return '<button type="button" data-nhk="' + q[0] + '" class="' + (nh && nhkOf(s) === q[0] ? 'on' : '') + '">' + q[1] + '</button>'; }).join('') + '</div></div>');
+      if (nh && S.call) h += s[5].map(function (p) { return person(s, p, false); }).join('');   // No Answer: the numbers stay, to call again
+      if (!nh) h += (S.call ? '' : '<div class="qhd">Contact Made</div>') + (open ? '<div class="hint">Ask when you can. Either way, use your best judgment to score each one.<br>0 = don&rsquo;t know &middot; 1 = no &middot; 5 = unsure &middot; 10 = yes</div>' : '<div class="hint">Check who you talked to.</div>') + s[5].map(function (p) { return person(s, p, open); }).join('');
+      h += tierHtml(s) + '<div class="box"><button type="button" class="plus" id="np"' + (note ? ' hidden' : '') + '>+ Notes</button><textarea id="nt"' + (note ? '' : ' hidden') + ' placeholder="Notes">' + esc(note) + '</textarea></div><div id="st"></div>' + (S.script ? '<div class="box"><a target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:10px;background:#c62828;color:#fff;font-weight:700;text-decoration:none" href="' + esc(S.script.url) + '">Script: ' + esc(S.script.name) + '</a></div>' : '') + shareRow();   // IF20 (97e scripts.js)
+      $('sh').innerHTML = h; $('sh').scrollTop = keep;
+      // 27 Oct (Rich: "get rid of done and have go back to map do a save. but if the user does not make any adjustments to the survey ... do not let
+      // them exit until they do"; "at least they have to type lit drop or something"): leaving a door (Back to Map, the arrows) sends its save; a walk
+      // door with nothing scored (no one checked, no Lit Drop / No one to talk to choice, no note, no sign request) cannot be left
+      var leave = function (go) { if (!S.call && !S.ro && !scoredDoor(s)) { var m = $('st'); if (m) { m.textContent = 'Score this door before you go back: tap Not Home, or answer for at least one person.'; m.style.color = '#ff6b6b'; m.style.fontWeight = '700'; m.scrollIntoView({ block: 'center' }); } return; } QRX.left(s[4]); if (outbox()[s[4]]) { clearTimeout(timers[s[4]]); flush(); } go(); };
+      $('sx').onclick = function () { leave(closeSheet); };
+      $('sp').onclick = function () { if (at > 0) leave(function () { at--; $('sh').scrollTop = 0; draw(); }); };
+      $('sn').onclick = function () { if (at < S.stops.length - 1) leave(function () { at++; $('sh').scrollTop = 0; draw(); }); };
+      var setNh = function (on, k) { r.nhk = r.nhk || {}; if (on) { r.nh[s[4]] = 1; r.nhk[s[4]] = k; r.nhDay = r.nhDay || {}; r.nhDay[s[4]] = S.day; } else { delete r.nh[s[4]]; delete r.nhk[s[4]]; }
+        s[5].forEach(function (p) { var x = card(p); if (on) { x.o = k; x.c = false; } else x.o = ''; });
+        draw(); queue(s); };
+      if ($('nh')) $('nh').onclick = function () { setNh(!r.nh[s[4]], 'lit'); };
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-nhk]'), function (b) { b.onclick = function () { var k = b.getAttribute('data-nhk'); setNh(!(r.nh[s[4]] && nhkOf(s) === k), k); }; });
+      if ($('np')) $('np').onclick = function () { $('np').hidden = true; $('nt').hidden = false; $('nt').focus(); };
+      $('nt').oninput = function () { r.notes[s[4]] = $('nt').value; queue(s, 1200); };
+      if ($('more')) $('more').onclick = function () { $('more').hidden = true; $('sec').hidden = false; };
+      var byKey = {}; s[5].forEach(function (p) { byKey[p[0]] = p; });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-sign]'), function (c) {
+        c.onchange = function () { var have = S.signs[s[4]] = S.signs[s[4]] || {}; if (c.checked) have[c.getAttribute('data-sign')] = 'requested'; else delete have[c.getAttribute('data-sign')]; queue(s); };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-ck]'), function (c) {
+        c.onchange = function () {
+          var id = c.getAttribute('data-ck'), x = card(byKey[id]); x.c = c.checked; draw(); queue(s);
+          // Rich, 20 Oct: "when a person is selected on the door score, the app needs to auto scroll to that persons score"
+          if (x.c) try {
+            var sh = $('sh'), el = sh.querySelector('[data-ck="' + id + '"]'), bx = el && el.closest('.box'), hd = sh.querySelector('.shh');
+            if (bx) sh.scrollTop += bx.getBoundingClientRect().top - sh.getBoundingClientRect().top - (hd ? hd.offsetHeight : 0) - 6;
+          } catch (e) {}
+        };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-sgo]'), function (d) { d.addEventListener('toggle', function () { SGO[d.getAttribute('data-sgo')] = d.open; }); });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-pav]'), function (b) {
+        b.onclick = function () { var x = card(byKey[b.getAttribute('data-pav')]); x.pav = !x.pav; draw(); queue(s); };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-rad] button'), function (bt) {
+        bt.onclick = function () {
+          var a = bt.parentNode.getAttribute('data-rad').split('|'), p = byKey[a[0]], x = card(p), n = Number(bt.getAttribute('data-v')), v = n ? [null, 10, 35, 50, 70, 95][n] : null;
+          if (a[1] === 't') { if (onPav(p)) return; x.t = v; x.g.t = !!n; }
+          else if (a[1] === 'r') { x.r = v; x.g.r = !!n; }
+          else if (a[1] === 'p') { if (p[8] === '1') return; x.pv = n; x.pav = n === 10; }
+          else { if (n) x.k[a[2]] = v; else delete x.k[a[2]]; x.g.k[a[2]] = !!n; }
+          draw(); queue(s);
+        };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-phs]'), function (b) {
+        b.onclick = function () { var a = b.getAttribute('data-phs').split('|'), x = card(byKey[a[0]]), st = (x.ph = x.ph || {})[a[1]] || [];
+          var nx = st[0] === 'w' ? '' : st[0] === 'a' && st[1] === S.day ? 'w' : 'a';
+          if (nx) x.ph[a[1]] = [nx, S.day]; else delete x.ph[a[1]]; draw(); queue(s); };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-sms]'), function (a) {   // the text carries the caller's name: ask it first
+        a.onclick = function (e) { if (S.walker || LS.get('rs_wname_skip')) return; e.preventDefault(); asked = false; askName(function () { draw(); say('Now tap the text button again.'); }); };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-yn] button'), function (bt) {
+        bt.onclick = function () {
+          var p = byKey[bt.parentNode.getAttribute('data-yn')], x = card(p), c = bt.getAttribute('data-v'), was = x.pav ? 'Y' : x.pv === 'N' ? 'N' : '';
+          if (p[8] === '1') return;
+          if (was === c) { x.pav = false; x.pv = ''; } else { x.pav = c === 'Y'; x.pv = c === 'N' ? 'N' : ''; }
+          draw(); queue(s);
+        };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-hide],[data-show]'), function (b) {
+        b.onclick = function () { var id = b.getAttribute('data-hide') || b.getAttribute('data-show'), x = card(byKey[id]); x.hide = !!b.getAttribute('data-hide'); if (x.hide && S.stops[at]) CEL.want[S.stops[at][4]] = 1; draw(); };
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-bar]'), function (el) {
+        el.addEventListener('click', function (ev) {
+          var a = el.getAttribute('data-bar').split('|'), p = byKey[a[0]], x = card(p), e = eff(s, p);
+          if (a[1] === 't' && onPav(p)) return;
+          var rc = el.getBoundingClientRect(), v = Math.round(Math.max(0, Math.min(1, (ev.clientX - rc.left) / rc.width)) * 20) * 5;
+          if (a[1] === 't') { x.t = v; x.g.t = true; }
+          else if (a[1] === 'r') { x.r = v; x.g.r = true; }
+          else { x.k[a[2]] = v; x.g.k[a[2]] = true; }
+          draw(); queue(s);
+        });
+      });
+      Array.prototype.forEach.call($('sh').querySelectorAll('[data-reset]'), function (b) {
+        b.onclick = function () { var a = b.getAttribute('data-reset').split('|'), x = card(byKey[a[0]]);
+          if (a[1] === 't') { x.t = null; x.g.t = false; } else if (a[1] === 'r') { x.r = null; x.g.r = false; } else { delete x.k[a[2]]; x.g.k[a[2]] = false; }
+          draw(); queue(s); };
+      });
+      paint();
+    }
+    // ---------- saving: one door at a time, its whole state; an outbox on the phone keeps what has no signal ----------
+    var OUT = 'rs_qr_out:' + K, timers = {}, busy = false;
+    function outbox() { try { return JSON.parse(LS.get(OUT) || '{}'); } catch (e) { return {}; } }
+    function state(s) {
+      var r = S.res, v = {};
+      // Each person's card as the bars show it (an unchecked inactive registrant is sent only if a bar was moved).
+      s[5].forEach(function (p) {
+        var x = card(p), e = eff(s, p), moved = x.g.t || x.g.r || Object.keys(x.g.k).some(function (q) { return x.g.k[q]; });
+        if (p[4] === 'N' && !x.c && !moved) { v[p[0]] = null; return; }
+        v[p[0]] = { c: x.c === true, t: e.t, r: e.r, k: e.k, pav: onPav(p), pv: x.pv === 'N' ? 'N' : '', ph: x.ph || undefined, g: { t: !!x.g.t, r: !!x.g.r, k: x.g.k } };
+      });
+      return { door: s[4], cs: S.call ? C : undefined, nh: !!r.nh[s[4]], v: v, note: r.notes[s[4]] || '', tm: null, nhk: r.nhk && r.nhk[s[4]] || '', signs: (function () { var o = {}, have = S.signs[s[4]] || {}, t = S.tiers[S.tierOf[s[4]]] || { m: [], p: [], s: [] };
+        t.m.concat(t.p, t.s).forEach(function (k) { o[k] = !!have[k]; }); return o; })() };
+    }
+    // Rich, 14 Oct: "each write is a momento saved on the client and until the server verifies it has been persisted it remains on the
+    // client in a que"; Rich, 20 Oct: "the 'saving' message on lit drop never goes away. it needs to go away as soon as the local momento is
+    // stored"; "make sure you have protocol for confirming the record was written".
+    // Each save carries its own ID (sid). The server answers {ack: sid} only after the rows are written; only that answer takes the save
+    // off the phone. A refusal keeps the save on the phone with its reason and tries again a minute later; nothing wipes the unsent saves.
+    function queue(s, wait) {
+      if (S.ro) { draw(); say(S.why); return; }
+      var o = outbox(), x = state(s); x.sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      o[s[4]] = x; LS.set(OUT, JSON.stringify(o));
+      say(outbox()[s[4]] ? '' : 'This phone did not keep the save. Keep this page open until it is sent.');
+      paint();
+      clearTimeout(timers[s[4]]); timers[s[4]] = setTimeout(flush, wait || 500);   // Rich, 10 Oct: no name prompt before saving
+    }
+    function say(t) { var e = $('st'); if (e) e.textContent = t; }
+    function held(o) { var n = 0, why = ''; Object.keys(o).forEach(function (d) { if (o[d] && o[d].err) { n++; why = why || o[d].err; } }); return n ? n + (n === 1 ? ' door' : ' doors') + ' not saved yet, kept on this phone: ' + why : ''; }
+    // 24 Oct (Rich: "does the walk and call app share all  the same fixes you made for the text blast tonight? ... all the apps should use the same
+    // plumbing"): the Text Blast lock-up was a request that never answered (neither done nor failed), so the page waited for it forever. The same
+    // here: a save with no answer in 30 s is sent again (a door's save is its whole state, so a second copy changes nothing); coming back to the
+    // front sends what is waiting; the steps are marked for the timing log.
+    var BT = 0;
+    function mk(t) { try { if (window.RST) window.RST.mark(t); } catch (e) {} }
+    QRX.on(document, 'visibilitychange', function () { if (!document.hidden) setTimeout(flush, 700); });
+    function flush() {
+      if (busy) { if (Date.now() - BT < 30000) return; busy = false; mk('door save: no answer in 30 s, sending again'); }
+      var o = outbox(), now0 = Date.now(), ids = Object.keys(o);
+      if (!ids.length) { say(''); return; }
+      var go = ids.filter(function (d) { return !o[d].err || now0 - (o[d].ea || 0) > 60000; });
+      if (!go.length) { say(held(o)); setTimeout(flush, 15000); return; }
+      var id = go[0]; if (!o[id].sid) { o[id].sid = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); LS.set(OUT, JSON.stringify(o)); }   // a save kept from before IDs
+      busy = true; BT = Date.now(); mk('door save sent'); var x = o[id], send = {}; Object.keys(x).forEach(function (q) { if (q !== 'err' && q !== 'ea') send[q] = x[q]; });
+      if (window.RS_PID) send.pid = window.RS_PID;   // opened from a book link: the phone's id, so the first Door Score ties it to the link's guest (99zzzf)
+      run('qrSave', [K, WID, send], function (r) {
+        busy = false; mk(r && r.ack === send.sid ? 'door save confirmed' : 'door save not confirmed');
+        var now = outbox();
+        if (r && r.ok !== false && r.ack && r.ack === send.sid) {
+          if (now[id] && now[id].sid === send.sid) { delete now[id]; LS.set(OUT, JSON.stringify(now)); }   // a newer save of this door stays
+          if (r.cel) { CEL.res[id] = r.cel; if (CEL.show === id && !outbox()[id]) { CEL.show = null; if (Date.now() - CEL.t < 30000) celShow(r.cel); } }
+        } else if (now[id] && now[id].sid === send.sid) {
+          now[id].err = (r && r.msg) || 'The server did not confirm the save.'; now[id].ea = Date.now(); LS.set(OUT, JSON.stringify(now));
+          if (r && r.ro) { S.ro = true; S.why = r.msg; }
+        }
+        say(held(outbox())); paint(); if (Object.keys(outbox()).length) setTimeout(flush, 200);
+      }, function () { busy = false; mk('door save failed: no signal'); paint(); say('No signal. Saved on this phone; it goes when the signal is back.'); setTimeout(flush, 15000); });
+    }
+    // The walker's name, asked once before the first save (without one the results carry "Guest N").
+    var asked = false;
+    function askName(then) {
+      if ((S.walker && LS.get('rs_wph4')) || asked || LS.get('rs_wname_skip')) return then();
+      asked = true;
+      var nm = $('nm'); nm.innerHTML = '<div class="box"><div class="vn">Please provide your first name and last 4 of your phone #</div>' +   // Rich, 10 Oct: just this line
+        '<input id="nmi" autocomplete="given-name" placeholder="First name" value="' + esc(S.walker || '') + '"><input id="nmp" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Last 4 of phone #">' +
+        '<button type="button" id="nmo">OK</button><button type="button" class="alt" id="nms">Skip</button></div>';
+      nm.hidden = false; $('nmi').focus();
+      $('nmo').onclick = function () {
+        var v = $('nmi').value.trim(), p4 = $('nmp').value.replace(/\D/g, '');
+        if (!v) { $('nmi').focus(); return; } if (p4.length !== 4) { $('nmp').focus(); return; }
+        S.walker = v; LS.set('rs_wname', v); LS.set('rs_wph4', p4); nm.hidden = true; run('qrName', [K, WID, v, p4], function () { then(); }, function () { then(); }); };
+      $('nms').onclick = function () { LS.set('rs_wname_skip', '1'); nm.hidden = true; then(); };
+    }
   }
-  // a person's numbers on the call card: tel: and the number's status (tried today, wrong number)
-  function phones(p, x, k) {
-    var out = '', ph = x.ph || {};
-    [['Mobile', p.Mobile, p['Mobile DNC']], ['Landline', p.Landline, p['Landline DNC']]].forEach(function (n) {
-      var d = String(n[1] || '').replace(/\D/g, ''); if (d.length !== 10 || /true/i.test(String(n[2]))) return;
-      var st = ph[d] ? ph[d][0] : '';
-      out += '<div class="rp-num"><button class="rp-call" data-tel="' + k + '|' + d + '">&#128222; ' + n[0] + ' ' + d.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3') + '</button>' +
-        '<span class="rp-dot ' + st + '">' + (st === 'w' ? 'wrong number' : st === 'a' ? 'tried' : '') + '</span><button class="rp-mini" data-wrong="' + k + '|' + d + '">' + (st === 'w' ? 'not wrong' : 'wrong #') + '</button></div>';
-    });
-    return out || '<div class="rp-num"><small>No number to call</small></div>';
+  qrClient_(K, noMap, C);
   }
+  // ===== 1.0's walk app: END =====
   // ---------- call and text books ----------
   function script(p) {
     var sc = S.book.scripts || {}, L = sc.own || (p && p.chase ? sc.chase : sc.vote) || [];
@@ -678,33 +1292,6 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var L = script(p), parts = [], link = '';
     L.forEach(function (x) { if (x.k === 'text') parts.push(fill(x.text, p)); else if (x.k === 'link' && !link) link = LINK[x.id] || VOTE_LINK; });
     return [link, parts.join('\n\n')].filter(String).join('\n');   // 1.0's order (97q textFor, Rich 21 Oct: "picture first, then the text script")
-  }
-  function list(mode) {
-    var b = S.book, main = $('.rp-main'), T = J('rs2_txt:' + b.handle, {});
-    var first = b.stops[0] && b.stops[0].people[0];
-    var sc = script(first).filter(function (x) { return x.k === 'text'; });
-    var h = '<details class="rp-script"><summary>Script' + (b.scripts && b.scripts.own ? '' : first && first.chase ? ' (Ballot Chase)' : ' (Vote Red)') + '</summary>' + sc.map(function (x) { return '<p>' + esc(fill(x.text, first)).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</details>';
-    b.stops.forEach(function (s, i) {
-      if (mode === 'call') {
-        var st = stopState(s);
-        h += '<div class="rp-hh ' + st + '"><div class="rp-hha"><b>' + esc(s.addr) + '</b><small>' + s.people.map(function (p) { return esc(p['First Name'] + ' ' + p['Last Name']); }).join(', ') + '</small></div>' +
-          '<button class="rp-btn sm" data-cs="' + i + '">' + (st ? 'Called' : 'Call') + '</button></div>';
-      } else s.people.forEach(function (p) {
-        var d = String(p.Mobile || '').replace(/\D/g, ''), ok = d.length === 10 && !/true/i.test(String(p['Mobile DNC'])), t = T[p.r];
-        if (!ok) return;
-        h += '<div class="rp-hh ' + (t === 's' ? 'talk' : '') + '"><div class="rp-hha"><b>' + esc(p['First Name'] + ' ' + p['Last Name']) + '</b><small>' + esc(s.addr) + (p.chase ? ' &middot; ballot out' : '') + '</small></div>' +
-          (t === 's' ? '<button class="rp-mini" data-undo="' + p.r + '">Undo</button><span class="rp-sent">Sent</span>' : '<button class="rp-btn sm" data-sms="' + p.r + '">Text</button>') + '</div>';
-      });
-    });
-    main.innerHTML = '<div class="rp-lst">' + h + '</div>';
-    var byR = {}; b.stops.forEach(function (s) { s.people.forEach(function (p) { byR[p.r] = p; }); });
-    Array.prototype.forEach.call(main.querySelectorAll('[data-cs]'), function (x) { x.onclick = function () { askName(function () { sheet(Number(x.getAttribute('data-cs')), true); }); }; });
-    Array.prototype.forEach.call(main.querySelectorAll('[data-sms]'), function (x) { x.onclick = function () { askName(function () {
-      var p = byR[x.getAttribute('data-sms')], d = String(p.Mobile).replace(/\D/g, '');
-      T[p.r] = 's'; put('rs2_txt:' + b.handle, T); queue('text', { book: b.handle, r: p.r, v: p.v });
-      env.open('sms:' + d + (env.ios ? '&body=' : '?body=') + encodeURIComponent(textBody(p))); list(mode); }); }; });
-    Array.prototype.forEach.call(main.querySelectorAll('[data-undo]'), function (x) { x.onclick = function () {
-      var p = byR[x.getAttribute('data-undo')]; delete T[p.r]; put('rs2_txt:' + b.handle, T); queue('text', { book: b.handle, r: p.r, v: p.v, undo: true }); list(mode); }; });
   }
   // ---------- the text book: 1.0's Text Blast (97q hhlist.js, carried as it is; Rich, 10 Nov 00:53: "the text app runs off auto text with a ...
   // count down ... there is not a checkbox in the button. you are suppose to implment the UI exactly as 1.0") ----------
@@ -823,7 +1410,7 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     giveBack: giveBack, side: side, car: car,
     orders: function () { return orders(); },
     health: function () { return { level: H.level, why: H.why }; }, gets: function () { return S.gt; }, turns: function () { return { place: T.place, cap: T.cap, inflight: T.inflight }; },
-    state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, sheet: S.sheet, health: H.level,
+    state: function () { return { view: S.view, scr: S.scr, book: S.book && S.book.handle, at: S.at, outbox: OB.items.length, stored: stored, seq: S.seq, health: H.level,
       pend: OB.items.reduce(function (o, x) { o[x.k] = (o[x.k] || 0) + 1; return o; }, {}),   // (2.1.82) pend: the records on the phone not yet confirmed, by kind (door, call, text, giveback)
       // (2.1.85) and each one: its kind, book, stop (a door, a household called), the people (Voter Book Index) of a door or call, the person texted
       items: OB.items.map(function (x) { var r = x.r || {}; return { k: x.k, book: r.book, stop: r.stop, v: r.v, undo: !!r.undo, ppl: (r.ppl || []).map(function (p) { return p.v; }) }; }) }; } };
@@ -973,8 +1560,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // call by the household's address, text by the person's name); day0, when its volunteer began. Everything else it reads off the phone's screen:
   // My Books' tiles, New Books, the title, the stop bar, the List, the call list, the Text Blast, Door Score and Call Score. It never asks the app's
   // own state. o.mem: the bot's own memory ({get, set}), kept across a reload of its tab (as a person remembers what they did)
-  var home = function () { var b = q('.rp-back'); return !!b && b.hidden && !q('.rp.tb') && !q('.rp-modal:not([hidden]) [data-f="name"]'); };   // My Books in front
-  var SCR = { walk: '.rp-stop', call: '.rp-lst', text: '#pt-card' };   // a walk book's map and stop bar, the call list, the Text Blast
+  var home = function () { var b = q('.rp-back'); return !!b && b.hidden && !q('.rp.tb') && !q('.rp.qw') && !q('.rp-modal:not([hidden]) [data-f="name"]'); };   // My Books in front
+  var SCR = { walk: '.qr1:not(.qld) #bot', call: '.qr1.call:not(.qld) .cl', text: '#pt-card' };   // a walk book and a call book (1.0's walk app and its call list, loaded: 2.1.88), the Text Blast
   var shows = function (m) { return !home() && !!q(SCR[m]); };
   var say = function (t) { if (o.status) try { o.status(t); } catch (e) {} did(t, 1); };
   var txt = function (el) { return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
@@ -1001,10 +1588,19 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var p = Promise.resolve();
     if (!ph.os.hidden) { var x = ph.os.querySelector('[data-os="end"],[data-os="deny"],[data-os="cancel"],[data-os="back"]'); if (x) p = p.then(function () { return tap(x); }); }
     return p.then(function () { var m = q('.rp-modal:not([hidden]) [data-act="cg-ok"],.rp-modal:not([hidden]) [data-act="gb-no"]'); if (m) return tap(m); })
-      .then(function () { if (q('.rp-sheet:not([hidden])')) return tapQ('[data-act="close"]'); });
+      .then(pops).then(function () { var x = q('.qr1 #sh:not([hidden]) #sx'); if (x) return tap(x).then(pops); });   // (2.1.88) 1.0's walk app: its pop-ups, its Door Score
+  }
+  // (2.1.88) 1.0's walk app's pop-ups, answered as a person answers them: Directions with (Google Maps, 1.0's own first choice), the Door Score tip
+  // (Do not show this again ticked, then OK), Congratulations (OK), the celebration (Thanks!)
+  var cong1 = function () { return all('.qr1 > div button').filter(function (b) { return /Congratulations/.test(txt(b.parentNode)); })[0] || null; };
+  function pops() {
+    var x = q('.qr1 #nm:not([hidden]) #mg'); if (x) return tap(x).then(function () { return sleep(300); }).then(pops);
+    if (q('.qr1 #wtipx')) { var c = q('.qr1 #wtipn'); return (c && !c.checked ? tap(c) : Promise.resolve()).then(function () { var k = q('.qr1 #wtipx'); if (k) return tap(k); }).then(pops); }
+    var g = cong1() || q('.qr1 #celx'); if (g) return tap(g).then(pops);
+    return Promise.resolve();
   }
   function goHome() { if (home()) return Promise.resolve();
-    return tidy().then(function () { return tap(q('.rp.tb') ? q('[data-nav="back"]') : q('.rp-back')); }).then(function () { return wait(home); }); }   // the Text Blast's own back (its band)
+    return tidy().then(function () { return tap(q('.rp.tb') ? q('[data-nav="back"]') : q('.rp.qw') ? q('.qr1 #hm') : q('.rp-back')); }).then(function () { return wait(home); }); }   // the Text Blast's own back (its band); 1.0's walk app's home
   // ---------- signing in, New Books, My Books ----------
   // (Rich 13 Nov 23:12: "a bot should wake up and assume the identity of a Volunteer") the app asks who is using it first
   // (2.1.13) the app is started when it shows My Books' New Books, or New Books itself (a phone opened again while it waited for a book it asked for)
@@ -1019,8 +1615,8 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   var LISTS = [];   // the lists New Books offers (read off its List)
   // (2.1.81) what is left in the book on the screen: a walk book's doors not scored (its stop bar's "k of N doors scored"), a call book's households
   // with Call still on them, a Text Blast's people with a box
-  var leftIn = function (m) { if (m === 'walk') { var p = /^(\d+) of (\d+)/.exec(txt(q('.rp-prog'))); return !!p && Number(p[1]) < Number(p[2]); }
-    if (m === 'call') return all('.rp-lst .rp-hh').some(function (x) { var c = x.querySelector('[data-cs]'); return !!c && !/\b(talk|nh|lit)\b/.test(x.className) && txt(c) === 'Call'; });
+  var leftIn = function (m) { if (m === 'walk') { var p = prog1(); return !!p && p.k < p.n; }
+    if (m === 'call') return all('.qr1 .cl .ci').some(todo1);
     return all('[data-sel]').length > 0; };
   var opened = null;   // the book ask() looked in and left open to be worked (not kept in the memory: a reloaded tab opens its book again)
   function ask(b) {
@@ -1084,76 +1680,94 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
   // the give-back X on its tile, and Give back
   function giveBack(h) { ev('p', 'giving back book ' + h); if (o.onGive) try { o.onGive(h); } catch (e) {} return goHome().then(function () { return tapQ('[data-gb="' + h + '"]'); }).then(function () { return tapQ('[data-act="gb-ok"]'); }).then(function () { return wait(function () { return home() && !q('[data-book="' + h + '"]'); }); }); }
   // ---------- one contact ----------
-  // the people on a Door or Call Score: their boxes by the name each shows
-  var boxes = function () { var o2 = {}; all('.rp-sheet:not([hidden]) .rp-p').forEach(function (b) { var n = txt(b.querySelector('.rp-ck b')); if (!o2[n]) o2[n] = b; }); return o2; };
-  // the answers the sheet entry gives, tapped on the screen: each person talked to ticked, then their answers; the note typed
-  function answers(e) {
+  // ---------- a walk book: 1.0's walk app (2.1.88) ----------
+  // (Rich 17 Dec 16:05-16:12: the walk book is 1.0's walk app) what its screen shows: the balloon picked, in its red bar ("#12 1442 Main St"; doors on
+  // one spot share a balloon: "#12 …, #13 …"); its count ("3 / 25": doors done of the book's); Go's label ("Go to #14 ▶": the next door not done from
+  // the balloon picked on); its Door Score: "Stop 12" and the address, No Contact's choices, each person's box (the name in full) and questions
+  var prog1 = function () { var p = /^(\d+) \/ (\d+)/.exec(txt(q('.qr1 #pg'))); return p ? { k: Number(p[1]), n: Number(p[2]) } : null; };
+  var goTo1 = function () { var g = /#(\d+)/.exec(txt(q('.qr1 #go'))); return g ? Number(g[1]) : 0; };
+  var atStop = function () { var t = txt(q('.qr1 #t2')), ns = [], m, re = /(?:^|, )#(\d+) /g; while ((m = re.exec(t))) ns.push(Number(m[1]));
+    if (!ns.length) return null; var p = prog1(), a = /^#\d+ (.*?)(?:, #\d+ |$)/.exec(t); return { n: ns[0], ns: ns, of: p ? p.n : ns[0], addr: a ? a[1] : '' }; };
+  var boxes1 = function () { var o2 = {}; all('.qr1 #sh .box.pp').forEach(function (b) { var n = txt(b.querySelector('.vm')); if (n && !o2[n]) o2[n] = b; }); return o2; };
+  // the answers the sheet entry gives, tapped on 1.0's Door Score: each person talked to ticked, then their answers (its five-point buttons: will they
+  // vote, a straight Republican ticket, each campaign); the note typed (+ Notes first)
+  function answers1(e) {
     var seq = Promise.resolve(), talked = 0;
     Object.keys(e.ppl || {}).forEach(function (n) { var a = e.ppl[n];
-      seq = seq.then(function () { var b = boxes()[n]; if (!b) return; var ck = b.querySelector('[data-ck]'); if (ck.disabled) throw new Error(n + ' cannot be ticked'); talked++; if (!ck.checked) return tap(ck); })
-        .then(function () { var b = boxes()[n]; if (!b) return; var k = b.querySelector('[data-ck]').getAttribute('data-ck'), picks = [];
-          if (a.t) picks.push('[data-q="' + k + '|t"] [data-v="' + a.t + '"]');
-          if (a.rep) picks.push('[data-q="' + k + '|rep"] [data-v="' + a.rep + '"]');
-          Object.keys(a.k || {}).forEach(function (ci) { if (a.k[ci]) picks.push('[data-q="' + k + '|k|' + ci + '"] [data-v="' + a.k[ci] + '"]'); });
-          return picks.reduce(function (p2, sel) { return p2.then(function () { var x = q(sel); if (x && !x.disabled && !x.classList.contains('on')) return tap(x); }); }, Promise.resolve()); }); });
-    return seq.then(function () { if (e.note) return type(q('.rp-note-in'), e.note); }).then(function () { return talked; });
+      seq = seq.then(function () { var b = boxes1()[n]; if (!b) return; var ck = b.querySelector('[data-ck]'); talked++; if (!ck.checked) return tap(ck); })
+        .then(function () { var b = boxes1()[n]; if (!b) return; var k = b.querySelector('[data-ck]').getAttribute('data-ck'), picks = [];
+          if (a.t) picks.push('[data-rad="' + k + '|t"] [data-v="' + a.t + '"]');
+          if (a.rep) picks.push('[data-rad="' + k + '|r"] [data-v="' + a.rep + '"]');
+          Object.keys(a.k || {}).forEach(function (ci) { if (a.k[ci]) picks.push('[data-rad="' + k + '|k|' + ci + '"] [data-v="' + a.k[ci] + '"]'); });
+          return picks.reduce(function (p2, sel) { return p2.then(function () { var x = q('.qr1 #sh ' + sel); if (x && !x.disabled && !x.classList.contains('on')) return tap(x); }); }, Promise.resolve()); }); });
+    return seq.then(function () { if (!e.note) return; var np = q('.qr1 #sh #np:not([hidden])'); return (np ? tap(np) : Promise.resolve()).then(function () { return type(q('.qr1 #sh #nt'), e.note); }); })
+      .then(function () { return talked; });
   }
-  // the stop the stop bar shows ("Stop 12 of 25") and its address
-  var atStop = function () { var b = q('.rp-sn b'), m = b && /^Stop (\d+) of (\d+)/.exec(b.textContent); return m ? { n: Number(m[1]), of: Number(m[2]), addr: txt(q('.rp-sn small')) } : null; };
-  // (Rich 15:46: "you need to click goto #x and then door score and then back to map. 3 clicks") the stop the bot is at, or (the book opened again)
-  // reached with the stop bar's ◀ ▶, as a volunteer does (2.1.80: the walk book has no address list, Rich 10 Nov 00:50: "the walk book does not have
-  // 'a list'"): toward n, and back the other way if an end of the book comes first
-  function goStop(n) { var c = atStop(); if (c && c.n === n) return Promise.resolve();
-    var dir = c && c.n > n ? 'prev' : 'next', turned = false, left = 2 * ((c && c.of) || 1) + 2;
-    var step = function () { var a = atStop(); if (!a) throw new Error('no stop bar'); if (a.n === n) return;
+  // the balloon for stop n picked with 1.0's ◀ ▶ (the book opened again, or a door away from where Go points), toward n, and back the other way if an
+  // end of the book comes first
+  function goStop(n) { var c = atStop(); if (c && c.ns.indexOf(n) >= 0) return Promise.resolve();
+    var dir = c && c.n > n ? 'pv' : 'nx', turned = false, left = 2 * ((c && c.of) || 1) + 2;
+    var step = function () { var a = atStop(); if (!a) throw new Error('no balloon picked'); if (a.ns.indexOf(n) >= 0) return;
       if (left-- <= 0) throw new Error('stop ' + n + ' is not in this book');
-      return tapQ('[data-act="' + dir + '"]').then(function () { return until(function () { var b = atStop(); return b && b.n !== a.n ? b : null; }, 1500).catch(function () { return null; }); })
-        .then(function (b) { if (!b) { if (turned) throw new Error('the stop bar does not show stop ' + n); turned = true; dir = dir === 'next' ? 'prev' : 'next'; } return step(); }); };
+      return tapQ('.qr1 #' + dir).then(function () { return until(function () { var b = atStop(); return b && b.n !== a.n ? b : null; }, 1500).catch(function () { return null; }); })
+        .then(function (b) { if (!b) { if (turned) throw new Error('the map does not pick stop ' + n); turned = true; dir = dir === 'nx' ? 'pv' : 'nx'; } return step(); }); };
     return Promise.resolve().then(step);
   }
-  // (2.1.73-2.1.74, Rich 16 Dec 12:16-15:34: "show the car driving from one place to another"; "you do not and should not need to select the map type
-  // between houses"; 2.1.78, 23:30: "you are still selecting the map type between houses") at a stop, while someone watches, the bot does what puts
-  // the stop on CarPlay: Go (the phone opens its maps app, walking or driving as it picks); it stays on the maps app until it is there (o.drive(n): the page's CarPlay says so; else a moment), then back to Red Shift.
-  // Hidden, it does not (nothing to see; the hidden runs' taps and loads stay as they were)
-  function drive(n) {
-    if (!H() || !q('[data-act="go"]')) return Promise.resolve();
-    var st = atStop(), how = '', L0 = (ph.log || []).length;
-    // (2.1.78) Go opens the maps app at once (no card); walking or driving read off the maps link it opened (dirflg=w / travelmode=walking)
-    // (Rich 17 Dec 16:00) with the car's screen on (ph.car) the link goes to the car and the phone stays on its map: no maps app to come back from;
-    // the stop is the one Go went to (the bar moves there: 1.0's Go)
-    return tapQ('[data-act="go"]').then(function () { return until(function () { return ph.car ? ((ph.log || []).length > L0 ? 1 : null) : ph.os.hidden ? null : ph.os.querySelector('[data-os="back"]'); }); })
-      .then(function () { how = /dirflg=w|travelmode=walking/.test((ph.car ? ph.log[ph.log.length - 1] : txt(ph.os.querySelector('small'))) || '') ? 'walking' : 'driving'; st = atStop() || st; n = st && st.n || n; })
-      .then(function () { say(how + ' to stop ' + n); ev('p', how + ' to stop ' + n); return o.drive ? o.drive(n, how) : sleep(1500); })
-      .then(function () { return ph.car ? null : tapOS('[data-os="back"]'); }).then(function () { say('at stop ' + n + (st && st.addr ? ', ' + st.addr : '')); });
+  // (Rich 17 Dec 16:00: "the sequence should be door score, back to map, go. that's it. that is how 1.0 worked") Go is tapped for the book's first door
+  // (and a door the bot went to with ◀ ▶); after a door, Back to Map opens the maps app at the next door by itself (1.0's Auto, closeSheet), so the bot
+  // does not tap Go again: it follows the drive the app started (auto). Watched (H), it stays with the drive until it is there (o.drive: the page's
+  // CarPlay); the maps app's own screen (no car screen) is left with back, as a person comes back to Red Shift. Hidden, Go is not tapped (nothing to see)
+  var AUTO1 = false;   // the last Back to Map opened the maps app
+  function drive(n, auto) {
+    var L0 = (ph.log || []).length, how = '';
+    var go = auto || !H() || !q('.qr1 #go') ? Promise.resolve() : tapQ('.qr1 #go').then(function () { return until(function () { return (ph.log || []).length > L0 ? 1 : null; }); });
+    return go.then(function () { if (!H() || !(auto || (ph.log || []).length > L0)) return; var u = (ph.log || [])[ph.log.length - 1] || ''; how = /dirflg=w|travelmode=walking/.test(u) ? 'walking' : 'driving';
+        var st = atStop(); n = st && st.n || n; say(how + ' to stop ' + n); ev('p', how + ' to stop ' + n); return o.drive ? o.drive(n, how) : sleep(1500); })
+      .then(function () { return ph.os.hidden ? null : tapOS('[data-os="back"]'); })
+      .then(function () { if (H()) { var st = atStop(); say('at stop ' + n + (st && st.addr ? ', ' + st.addr : '')); } });
   }
-  // a walk door: Door Score, what the sheet says (no one home as it says; else the people talked to and their answers; a door the sheet has nothing
-  // for: No Lit Drop), Back to Map. -> doors counted (1)
-  // (e0: the entry already taken for this door, when the bot finishes the door it was on as Chrome reloaded its tab)
-  function door(e0) {
-    var st = atStop(), e = e0 !== undefined ? e0 : entry('walk', st.addr, null); pend({ key: st.n, e: e }); clock(e); ev('p', 'knocking stop ' + st.n + (st.addr ? ', ' + st.addr : ''));
-    return tapQ('[data-act="score"]').then(function () { return until(function () { return q('.rp-sheet:not([hidden])'); }); })
-      // (11 Nov 10:50: the phone keeps a door's last answer: a "not home" already on is not tapped again — a second tap takes it off — and is taken off
-      // before people are ticked)
-      .then(function () { var on = q('[data-nh].on'), nh = e ? e.nh : 'nolit', names = Object.keys(boxes());
-        if (e && !nh) { var any = Object.keys(e.ppl || {}).some(function (n) { return names.indexOf(n) >= 0; }); if (!any && !e.note) nh = 'nolit'; }
-        if (nh) return on && on.getAttribute('data-nh') === nh ? null : tapQ('[data-nh="' + nh + '"]');
-        return (on ? tap(on) : Promise.resolve()).then(function () { return answers(e); }); })
-      .then(function () { return tapQ('[data-act="close"]'); }).then(function () { return 1; });
+  // a walk door on 1.0's Door Score: what the sheet says (no one home as it says; else the people talked to and their answers; a door the sheet has
+  // nothing for: Lit Drop Only), Back to Map. Doors on one spot share a balloon and its Door Score opens the first: the bot goes to door n with the Door
+  // Score's ◀ ▶. -> doors counted (1). (e0: the entry already taken for this door, when the bot finishes the door it was on as Chrome reloaded its tab)
+  function door(e0, n0) {
+    var st = atStop(); if (!st) throw new Error('no balloon picked'); var n = n0 || st.n, e, L1 = 0;
+    return pops().then(function () { return q('.qr1 #sh:not([hidden])') ? null : tapQ('.qr1 #en'); }).then(function () { return until(function () { return q('.qr1 #sh:not([hidden]) .shh'); }); })
+      .then(function () { var k = 0, to = function () { var h = /Stop (\d+)/.exec(txt(q('.qr1 #sh h3'))), c = h ? Number(h[1]) : n; if (c === n || k++ > 20) return;
+        return tapQ('.qr1 #sh #' + (c < n ? 'sn' : 'sp')).then(function () { return sleep(200); }).then(to); }; return to(); })
+      .then(function () { var addr = txt(q('.qr1 #sh .shh small')); e = e0 !== undefined ? e0 : entry('walk', addr, null); pend({ key: n, e: e }); clock(e); ev('p', 'knocking stop ' + n + (addr ? ', ' + addr : ''));
+        // (Rich 17 Dec 18:00, "yes": every not-home door gets a lit drop, Abandoned and Bad Address none) a door the sheet has nothing for: Lit Drop Only
+        var on = q('.qr1 #sh [data-nhk].on'), nh = e ? e.nh : 'lit', names = Object.keys(boxes1());
+        if (e && !nh) { var any = Object.keys(e.ppl || {}).some(function (x) { return names.indexOf(x) >= 0; }); if (!any && !e.note) nh = 'lit'; }
+        if (nh) return on && on.getAttribute('data-nhk') === nh ? null : tapQ('.qr1 #sh [data-nhk="' + nh + '"]');
+        return (on ? tap(on) : Promise.resolve()).then(function () { return answers1(e); }); })
+      .then(function () { L1 = (ph.log || []).length; return tapQ('.qr1 #sh #sx'); })
+      .then(function () { return until(function () { return q('.qr1 #sh[hidden]') ? 1 : null; }); })
+      .then(function () { AUTO1 = (ph.log || []).length > L1; return 1; });
   }
-  // a household called: Call, the person the sheet says was dialed (else the first number), End, then No Answer or the people talked to.
-  // -> calls counted (1, and 1 for each further person talked to: section 13)
+  // a household called, on 1.0's call list (2.1.88): its row (the household's Call Score), the number of the person the sheet says was dialed (else the
+  // first number), End, then No Answer or the people talked to and their answers, Back to List. -> calls counted (1, and 1 for each further person
+  // talked to: section 13)
+  var key1 = function (x) { return txt(x.querySelector('b')); };   // "#12"
+  var addr1 = function (x) { var b = x.querySelector('b'), t = b && b.nextSibling; return t && t.nodeType === 3 ? String(t.textContent).trim() : ''; };
+  var todo1 = function (x) { var d = x.querySelector('.dot'); return !!d && /#e53935/i.test(d.getAttribute('style') || ''); };   // its dot red (1.0's colours: not called)
   function call(row, e0) {
-    var addr = txt(row.querySelector('.rp-hha b')), names = txt(row.querySelector('.rp-hha small')).split(', '), e = e0 !== undefined ? e0 : entry('call', addr, names); pend({ key: txt(row).replace(/Called$/, 'Call'), e: e }); clock(e); ev('p', 'calling ' + (names.filter(Boolean).join(', ') || 'a household') + (addr ? ' at ' + addr : ''));
-    return tap(row.querySelector('[data-cs]')).then(function () { return until(function () { return q('.rp-sheet:not([hidden])'); }); })
-      .then(function () { var b = e && e.dial && boxes()[e.dial], t = b && b.querySelector('[data-tel]') || q('.rp-sheet:not([hidden]) [data-tel]'); if (t) return tap(t).then(function () { return H() ? ring() : null; }).then(function () { return tapOS('[data-os="end"]'); }); })
-      // (11 Nov 10:50: "No Answer" from an earlier call stays ticked, and while it is the people's boxes are disabled; a second tap takes it off)
-      .then(function () { var na = q('[data-act="na"]'), on = !!(na && na.checked), talk = e && !e.nh && Object.keys(e.ppl || {}).some(function (n) { return boxes()[n]; });
+    var key = key1(row), addr = addr1(row), e, dialed = '';
+    return tap(row).then(function () { return until(function () { return q('.qr1 #sh:not([hidden]) .shh'); }); })
+      .then(function () { var names = Object.keys(boxes1()); e = e0 !== undefined ? e0 : entry('call', addr, names); pend({ key: key, e: e }); clock(e); ev('p', 'calling ' + (names.join(', ') || 'a household') + (addr ? ' at ' + addr : ''));
+        var b = e && e.dial && boxes1()[e.dial], t = b && b.querySelector('a[href^="tel:"]') || q('.qr1 #sh a[href^="tel:"]'); if (!t) return; dialed = t.getAttribute('href');
+        return tap(t).then(function () { return H() ? ring() : null; }).then(function () { return tapOS('[data-os="end"]'); }); })
+      // (No Answer from an earlier call stays on, and while it is the people's questions are closed: it is taken off first)
+      .then(function () { var na = q('.qr1 #sh #nh'), on = !!(na && na.classList.contains('on')), talk = e && !e.nh && Object.keys(e.ppl || {}).some(function (n) { return boxes1()[n]; });
         // (2.1.38) a household called again: the people ticked on its last call and not talked to this time are unticked first (the phone keeps the
         // last answer)
-        var keep = talk ? Object.keys(e.ppl || {}) : [], clear = function () { var B = boxes(); return Object.keys(B).reduce(function (p, n) { return p.then(function () { var ck = B[n].querySelector('[data-ck]'); if (ck && ck.checked && !ck.disabled && keep.indexOf(n) < 0) return tap(ck); }); }, Promise.resolve()); };
-        if (!talk) return (on ? Promise.resolve() : clear().then(function () { return tapQ('[data-act="na"]'); })).then(function () { return 0; });
-        return (on ? tap(na) : Promise.resolve()).then(clear).then(function () { return answers(e); }); })
-      .then(function (talked) { return tapQ('[data-act="close"]').then(function () { return Math.max(1, talked || 0); }); });
+        var keep = talk ? Object.keys(e.ppl || {}) : [], clear = function () { return Object.keys(boxes1()).reduce(function (p, n) { return p.then(function () { var B = boxes1(), ck = B[n] && B[n].querySelector('[data-ck]'); if (ck && ck.checked && keep.indexOf(n) < 0) return tap(ck); }); }, Promise.resolve()); };
+        // (1.0, Rich 10 Oct: "white = not called, amber = tried today, green = talked, red = wrong number. Tap the dot: not called -> tried -> wrong")
+        // no one talked to: the number dialed is marked tried (its dot tapped while white), then No Answer, as a 1.0 caller did; the household's
+        // record is the call
+        var dot = function () { var a = dialed && all('.qr1 #sh a[href="' + dialed + '"]')[0], d = a && a.parentNode.querySelector('[data-phs]'); return d && /#fff\b|rgb\(255, 255, 255\)/i.test(d.getAttribute('style') || '') ? d : null; };
+        if (!talk) return (dot() ? tap(dot()) : Promise.resolve()).then(function () { return on ? null : clear().then(function () { return tapQ('.qr1 #sh #nh'); }); }).then(function () { return 0; });
+        return (on ? tap(na) : Promise.resolve()).then(clear).then(function () { return answers1(e); }); })
+      .then(function (talked) { return tapQ('.qr1 #sh #sx').then(function () { return until(function () { return q('.qr1 #sh[hidden]') ? 1 : null; }); }).then(function () { return Math.max(1, talked || 0); }); });
   }
   // a call as a person sees it: calling for a moment, then connected with the seconds counting, then End (o.human)
   function ring() { var sub = ph.os.querySelector('.vp-sub'); return sleep(2000).then(function () { var t0 = Date.now();
@@ -1191,39 +1805,42 @@ var RS2_NET={"gas":function (api) { return { name: 'google.script.run', get: fun
     var t0 = Date.now(), add = function (n) { M.tally[P.m] += n || 0; if (M.cur) M.cur.made += n || 0; M.pend = null; keep(); o.progress && o.progress({ m: P.m, h: P.h, tally: M.tally, count: KW.count }); };
     say('finishing what it was on');
     return openBook(P.h, P.m).then(function () {
-      if (P.m === 'walk') return goStop(P.key).then(function () { return door(P.e); });
-      if (P.m === 'call') { var r = all('.rp-lst .rp-hh').filter(function (x) { return txt(x).replace(/Called$/, 'Call') === String(P.key); })[0]; return r ? call(r, P.e) : 0; }
+      if (P.m === 'walk') return pops().then(function () { return goStop(P.key); }).then(function () { return door(P.e, P.key); });
+      if (P.m === 'call') { var r = all('.qr1 .cl .ci').filter(function (x) { return key1(x) === String(P.key); })[0]; return r ? call(r, P.e) : 0; }
       var p = all('.hlm').filter(function (x) { return txt(x.querySelector('.hln')) === P.key; })[0]; return p && p.querySelector('.hltxd') ? 1 : 0; })
       .then(add, function (e) { if (e && e.stop) throw e; errs.push(P.m + ' ' + P.h + ' (after the reload): ' + (e && e.message || e)); M.pend = null; keep(); })
       .then(function () { if (o.timed) o.timed(P.m, Date.now() - t0); }); }
   function work(h, m) {
     var op = opened === h ? Promise.resolve() : openBook(h, m); opened = null;
     return op.then(function () {
-      if (m === 'walk') return (function next(first) {
-        if (full()) return true; var st = atStop(); if (!st) throw new Error('no stop bar');
-        // (the book opened again with doors already scored) the balloons show which: red to do (1.0's colours, 2.1.78); the bot goes to the lowest
-        // numbered red balloon with ◀ ▶ (2.1.80: no address list); none red: the book is done
-        return (first && !/^0 of/.test(txt(q('.rp-prog'))) ? (function () { var ns = all('.rp-pin.todo, .rp-g.todo').map(function (x) { return Number(txt(x)); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; });
-          return ns.length ? goStop(ns[0]) : 'end'; })() : Promise.resolve())
-          // (Rich 17 Dec 16:00: "the sequence should be door score, back to map, go. that's it. that is how 1.0 worked") after a door, Back to Map has put
-          // the next door not done in the stop bar (86 phone.js, 1.0's): the bot goes on with Go there, no ▶; no red balloon left: the book is done.
-          // (A bar left on a door already done: the next red balloon with ◀ ▶, as for a book opened again)
-          .then(function (x) { if (x === 'end') return false; var n = atStop().n; return contact(m, h, function () { return goStop(n).then(function () { return drive(n); }).then(function () { return door(); }); }).then(function () {
-            var ns = all('.rp-pin.todo, .rp-g.todo').map(function (x) { return Number(txt(x)); }).filter(function (v) { return v > 0; }).sort(function (x, y) { return x - y; }); if (!ns.length) return false;
-            var a = atStop(); return (a && ns.indexOf(a.n) >= 0 ? Promise.resolve() : goStop(ns.filter(function (v) { return v > n; })[0] || ns[0])).then(function () { return next(false); }); }); }); })(true);
+      // (2.1.88) the walk book is 1.0's walk app: the bot goes where its Go points ("Go to #14 ▶": the next door not done from the balloon picked on; the
+      // book opened again: from the first, 1.0's pick(0)): the first door with ◀ ▶ there, Go, then Door Score; after each door Back to Map has opened
+      // the maps app at the next door by itself (1.0's Auto) and the bot follows that drive, then Door Score. Its count at "N / N": the book is done
+      if (m === 'walk') { var tries = {};
+        return pops().then(function next() {
+          // (the book done is looked at before the count: its last door both finishes the book and reaches the count, and a finished book is not given
+          // back; 1.0's Congratulations stays for the person to see, 2.1.84; the next contact's tidy closes it)
+          var p = prog1(); if (!p) throw new Error('no count on the walk app');
+          if (p.k >= p.n) return false; if (full()) return true;
+          var n = goTo1(), a0 = AUTO1; AUTO1 = false; if (!n) throw new Error('no Go on the walk app');
+          if ((tries[n] = (tries[n] || 0) + 1) > 3) throw new Error('stop ' + n + ' could not be scored');
+          return contact(m, h, function () { return (a0 ? Promise.resolve() : goStop(n)).then(function () { return drive(n, a0); }).then(function () { return door(undefined, n); }); })
+            .then(next); });
+      }
       // (a person with one call left to make does not start on a household where two will talk: the bot leaves a household whose answers would take it
-      // past its count, and looks further down the list)
-      if (m === 'call') { var skip = [];
+      // past its count, and looks further down the list). (2.1.88) 1.0's call list: the households with a red dot (not called; 1.0's colours)
+      if (m === 'call') { var skip = [], tries = {};
         return (function next() { if (full()) return true;
-          var rows = all('.rp-lst .rp-hh').filter(function (x) { var b = x.querySelector('[data-cs]'); return b && !/\b(talk|nh|lit)\b/.test(x.className) && txt(b) === 'Call'; });
-          var row = rows.filter(function (x) { if (skip.indexOf(txt(x)) >= 0) return false; var e = peek('call', txt(x.querySelector('.rp-hha b')), txt(x.querySelector('.rp-hha small')).split(', '));
-            var n = e && !e.nh ? Object.keys(e.ppl || {}).length : 0; if (M.cur && M.cur.made + Math.max(1, n) > M.cur.limit) { skip.push(txt(x)); return false; } return true; })[0];
-          if (!row) return rows.length ? true : false; var key = txt(row), addr = txt(row.querySelector('.rp-hha b')), nms = txt(row.querySelector('.rp-hha small'));
+          var rows = all('.qr1 .cl .ci').filter(todo1);
+          var row = rows.filter(function (x) { if (skip.indexOf(key1(x)) >= 0) return false; var e = peek('call', addr1(x), null);
+            var n = e && !e.nh ? Object.keys(e.ppl || {}).length : 0; if (M.cur && M.cur.made + Math.max(1, n) > M.cur.limit) { skip.push(key1(x)); return false; } return true; })[0];
+          if (!row) return rows.length ? true : false; var key = key1(row), addr = addr1(row);
+          if ((tries[key] = (tries[key] || 0) + 1) > 3) throw new Error('the household ' + key + ' could not be called');
           // (2.1.38, Rich 15 Nov 22:41: "yes") a household is called once for each of the volunteer's own answers for it (1.0: called again on another
           // day), each on its own day, while the book's limit allows
-          var find = function () { return all('.rp-lst .rp-hh').filter(function (x) { return txt(x.querySelector('.rp-hha b')) === addr && txt(x.querySelector('.rp-hha small')) === nms; })[0]; };
-          var once = function () { return contact(m, h, function () { var r2 = find(); if (!r2) throw new Error('the household ' + key.slice(0, 40) + ' left the list'); return call(r2); }); };
-          var more = function () { if (full()) return; var e = peek('call', addr, nms.split(', ')); if (!e) return; var n = !e.nh ? Object.keys(e.ppl || {}).length : 0;
+          var find = function () { return all('.qr1 .cl .ci').filter(function (x) { return key1(x) === key; })[0]; };
+          var once = function () { return contact(m, h, function () { var r2 = find(); if (!r2) throw new Error('the household ' + key + ' left the list'); return call(r2); }); };
+          var more = function () { if (full()) return; var e = peek('call', addr, null); if (!e) return; var n = !e.nh ? Object.keys(e.ppl || {}).length : 0;
             if (M.cur && M.cur.made + Math.max(1, n) > M.cur.limit) return; return once().then(more); };
           return once().then(more).then(next); })(); }
       // (2.1.76, Rich 16 Dec 18:07: "can you change the text demo to use the autotext option") o.autoText: the bot texts as the Text Blast's own
@@ -1585,7 +2202,7 @@ function DEMO_ROADS(J) {
   return { snap: snap, route: route, start: start, near: near, size: { nodes: NA.length, segs: SEG.length, roads: ROADS.length } };
 }
 
-var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.87","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
+var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX89MEDutpPAJUQw1cNVfOpg5HzzPXRbdMvrNqglIY6xHt9Pg/exec","rel":"2.1.88","campaign":2,"kw":{"name":"Jake Anomy","key":"jake.anomy@example.com","count":{},"sheet":{"walk":{},"call":{},"text":{}}},"gcid":"40747318643-55gkq2jreqtaf9ec80qvtt35jrt81dpa.apps.googleusercontent.com"};
 (function () {
   'use strict';
   // (2.1.75, Rich 16 Dec 16:18-17:11: "think of it as basically redshift 2.0 connecting to two different data sources on demand"; "a datasource = a set
@@ -1615,7 +2232,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
   // a book picked: the first one starts here; another restarts the page clean (the app's timers belong to one run)
   var go = function (m) { if (!started && (!anonV() || CLAIMED)) { dash(false); return start(m); } location.replace(location.pathname + '?m=' + m); };
   all('[data-m]').forEach(function (b) { b.onclick = function () { var m = b.getAttribute('data-m'); if (!KEEP.name && !KEEP.skip) return who(m); go(m); }; });
-  // who is volunteering: a Google sign-in (redshift.vote's own client, as the pit stop's); Skip keeps Jake
+  // who is volunteering: a Google sign-in (redshift.vote's own client, as the pit stop's); Continue as guest keeps Jake (2.1.88, Rich 17 Dec 19:53-20:01:
+  // "add a continue as guest feature to the auth screen"; "im only referring to the demo": 1.0's words for it, 21 Oct, in place of Skip)
   var hex = function (s) { if (window.crypto && crypto.subtle && window.TextEncoder) return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); });
     var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return Promise.resolve(('0000000' + h.toString(16)).slice(-8)); };
   function who(m) { var c = $('who'); c.className = 'on'; $('whoskip').onclick = function () { KEEP.skip = 1; keep(); c.className = ''; go(m); };
@@ -1646,7 +2264,9 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     var nm = function (p) { return p['First Name'] + ' ' + p['Last Name']; };
     var ans = function (r) { var k = {}; cs.forEach(function (c) { k[c] = pick(r, [2, 3, 4, 4, 5, 5]); }); return { t: pick(r, [3, 4, 4, 5, 5, 5]), rep: pick(r, [2, 3, 4, 4, 5, 5]), k: k }; };
     (b.stops || []).forEach(function (s) { var r = rng(String(s.door || s.addr) + '|' + b.mode), ppl = {}, e;
-      if (b.mode === 'walk') { if (r() < 0.45) { s.people.forEach(function (p, j) { if (j === 0 || r() < 0.5) ppl[nm(p)] = ans(r); }); e = { ppl: ppl }; if (r() < 0.2) e.note = pick(r, NOTES); } else e = { nh: r() < 0.85 ? 'lit' : 'nolit' }; }
+      // (2.1.88, Rich 17 Dec 18:04: "your guidline should be the door answer rate") a door is answered at 2026's door answer rate: 117 of 336 doors on
+      // the 2026 walks (the case study's page 14, claude/CASE_STUDY_SOURCES.md: the walk records, p13\redshift_effect.py), 35%; 0.45 before
+      if (b.mode === 'walk') { if (r() < 117 / 336) { s.people.forEach(function (p, j) { if (j === 0 || r() < 0.5) ppl[nm(p)] = ans(r); }); e = { ppl: ppl }; if (r() < 0.2) e.note = pick(r, NOTES); } else e = { nh: 'lit' }; }   // (Rich 17 Dec 18:00, "yes": every not-home door gets a lit drop; Abandoned and Bad Address get none)
       else if (b.mode === 'call') { var tel = s.people.filter(function (p) { return (p.Mobile && !/true/i.test(String(p['Mobile DNC']))) || (p.Landline && !/true/i.test(String(p['Landline DNC']))); }), d = tel.length ? nm(tel[0]) : '';
         if (d && r() < 0.42) { ppl[d] = ans(r); s.people.forEach(function (p) { if (nm(p) !== d && r() < 0.3) ppl[nm(p)] = ans(r); }); e = { dial: d, ppl: ppl }; } else e = d ? { dial: d, nh: 'na' } : { nh: 'na' }; }
       if (e && s.addr) S[s.addr] = [e]; });
@@ -1852,7 +2472,8 @@ var DEMO={"url":"https://script.google.com/macros/s/AKfycbxSFl-QK9uRx4OGouTUUgX8
     round(); ORB.iv = setInterval(round, 19250); }
   function orbOff() { ORB.done = true; ORB.on = false; ORB.t.forEach(clearTimeout); clearInterval(ORB.iv); var b = $('nbbtn'); b.classList.remove('d-tap', 'd-push'); Array.prototype.forEach.call(b.querySelectorAll('.d-orb, .d-rip'), function (x) { x.remove(); }); }
   function homeRow(on) { if (on) all('#modes [data-m]').forEach(function (b) { b.hidden = true; }); $('mybtn').hidden = !on; $('nbbtn').hidden = !on; if (!on) { $('mybtn').classList.remove('on'); $('nbbtn').classList.remove('on'); } }
-  var cgok = function () { var b = ph && ph.app.querySelector('.rp-modal:not([hidden]) [data-act="cg-ok"]'); if (b) b.click(); };
+  // (2.1.88) the Congratulations closed with its OK: the Text Blast's (cg-ok), or 1.0's walk app's (its pop-up's OK)
+  var cgok = function () { if (!ph) return; var b = ph.app.querySelector('.rp-modal:not([hidden]) [data-act="cg-ok"]') || Array.prototype.filter.call(ph.app.querySelectorAll('.qr1 > div button'), function (x) { return /Congratulations/.test(x.parentNode.textContent); })[0]; if (b) b.click(); };
   $('mybtn').onclick = function () { if (BUSY) return; cgok(); dash(false); $('nbbtn').classList.remove('on'); $('mybtn').classList.add('on'); $('shield').hidden = false; app.show('books'); say('My Books: the books you have worked on this phone.'); };
   // New Books: the phone's own screen, the visitor's to tap; Get this book hands the book to the bot (the kind and size the visitor picked)
   var nbPick = null;
